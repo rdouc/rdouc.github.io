@@ -8,7 +8,7 @@ Sélection rédigée avec GitHub Copilot à partir des articles indiqués. Les p
 
 **Source** : A. Brown, J. S. Rosenthal, Q. Zhou, *Markov Chain CLTs: Resolving Open Problems*, arXiv (fichier `04_Brown_Rosenthal_Zhou.pdf`).
 
-**Notations communes.** $P$ est un noyau ergodique sur un espace polonais, de loi stationnaire $\pi$. $(X_n)$ est la chaîne stationnaire. $\Gamma(dx,dy)=\pi(dx)P(x,dy)$, $r(x)=P(x,\{x\})$, $S_n=\sum_{k<n}h(X_k)$ et $A_n=\operatorname{Var}_\pi(S_n)/n$.
+**Notations communes.** $P$ est un noyau de Markov ergodique sur un espace polonais, de loi stationnaire $\pi$. $(X_n)$ est la chaîne stationnaire. $\Gamma(dx,dy)=\pi(dx)P(x,dy)$, $r(x)=P(x,\{x\})$, $S_n=\sum_{k<n}h(X_k)$ et $A_n=\operatorname{Var}_\pi(S_n)/n$.
 
 **Énoncé.** Soit $P$ ergodique, $(X_n)$ stationnaire, $h\in L^1(\pi)$, et $S_n/\sqrt n\Rightarrow N(0,\sigma^2)$ avec $\sigma^2<\infty$. Alors $h=0$ $\pi$-p.p. sur $\{r=1\}$ et
 $$\int_{\{r<1\}}h(x)^2\,\frac{r(x)}{1-r(x)}\,\pi(dx)\le\sigma^2 .$$
