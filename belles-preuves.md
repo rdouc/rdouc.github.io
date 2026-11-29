@@ -1,4 +1,4 @@
-# A Few Beautiful Proofs
+## Some beautiful proofs to discover every day
 
 Selection written with GitHub Copilot based on the cited articles. The proofs and references should be verified.
 
