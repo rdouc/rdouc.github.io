@@ -14,11 +14,11 @@ Sélection rédigée avec GitHub Copilot à partir des articles indiqués. Les p
 $$\int_{\{r<1\}}h(x)^2\,\frac{r(x)}{1-r(x)}\,\pi(dx)\le\sigma^2 .$$
 Aucune réversibilité ni hypothèse $h\in L^2(\pi)$ n'est requise.
 
-**Preuve.** Prenons $u,d$ comme dans le résultat admis.
-
 **Résultat admis dans les preuves 1 et 2 (Théorème 2.1 de l'article, p. 4–5).** Soit $h\in L^1(\pi)$ avec $S_n/\sqrt n\Rightarrow N(0,\sigma^2)$, $\sigma^2<\infty$. Alors $\pi(h)=0$ et il existe $u$ mesurable, finie, avec $P|u|<\infty$ $\pi$-p.p., telle que $d(x,y)=u(y)-Pu(x)\in L^2(\Gamma)$ et :
 $$\|d\|_{L^2(\Gamma)}^2=\sigma^2,\qquad E[d(X_0,X_1)\mid X_0]=0,\qquad h(x)=d(x,y)+u(x)-u(y)\ \ \Gamma\text{-p.p.}$$
 Je ne redémontre pas ce théorème : sa preuve passe par le Lemme 2.2 (opérateur de Neveu), lui-même renvoyé à l'annexe.
+
+**Preuve.** Prenons $u,d$ comme dans le résultat admis.
 
 1. *Évaluation sur la diagonale.* L'ensemble $\{(x,x)\}$ a pour $\Gamma$-masse $\int r\,d\pi$. Pour $\pi$-presque tout $x$ tel que $r(x)>0$, la relation $h=d+u(x)-u(y)$ est donc vraie en $y=x$. Elle donne $h(x)=d(x,x)$, car $u(x)$ est fini.
 

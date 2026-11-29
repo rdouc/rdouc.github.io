@@ -57,7 +57,8 @@ test('le lendemain affiche la preuve du problème précédent, sans révéler ce
   assert.equal(vue.elements['statut-preuve'].textContent, '');
   assert.equal(numero(vue.elements['enonce-jour'].innerHTML), 1);
   assert.equal(numero(vue.elements['preuve-hier'].innerHTML), 3);
-  assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Preuve\.\*\*|Résultat admis dans les preuves/);
+  assert.match(vue.elements['enonce-jour'].innerHTML, /Résultat admis dans les preuves 1 et 2/);
+  assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Preuve\.\*\*/);
 
   for (let jour = 1; jour <= 70; jour++) {
     const precedent = numero(vue.elements['enonce-jour'].innerHTML);
