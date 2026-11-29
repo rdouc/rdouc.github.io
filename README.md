@@ -1,27 +1,28 @@
-# Ajouter une preuve
+# Adding a proof
 
-Ajoutez une preuve à la fin de `belles-preuves.md`, avec un numéro unique et
-une date de disponibilité au format `AAAA-MM-JJ` :
+Add a proof to the end of `belles-preuves.md`, using a unique number and an
+availability date in `YYYY-MM-DD` format:
 
 ```markdown
-### Preuve 29 — Titre
+### Proof 29 — Title
 
-**Disponible à partir du :** 2026-12-01
+**Available from:** 2026-12-01
 
-**Énoncé.** Le texte de l'énoncé.
+**Statement.** The problem statement.
 
-**Preuve.** La démonstration.
+**Proof.** The proof.
 ```
 
-Placez les éventuelles notations et références avant l'énoncé. Formulez les
-résultats des articles utilisés sans démonstration avant `**Preuve.**`, et
-placez les indications de preuve après ce marqueur. Choisissez une date au plus
-tôt le lendemain de la publication, à l'heure de Paris. Ne modifiez pas les
-numéros, dates ou contenus des preuves déjà publiées : cela pourrait modifier
-les énoncés ou corrections déjà affichés.
+Place any notation and references before the statement. State any results from
+the cited papers that are used without proof before `**Proof.**`, and put the
+proof after that marker. Choose an availability date no earlier than the day
+after publication, using Paris time. Do not change the numbers, dates, or
+contents of proofs that have already been published: doing so could change
+statements or solutions that have already been displayed.
 
-Puis exécutez `git add belles-preuves.md`, `git commit` et `git push`.
-La preuve ne sera proposée qu'à partir de sa date de disponibilité.
+Then run `git add belles-preuves.md`, `git commit`, and `git push`.
+The proof will only be selected starting on its availability date.
 
-Les corrections ne sont pas affichées le jour même sur la page, mais restent
-accessibles dans le fichier Markdown et l'historique de ce dépôt public.
+Solutions are not displayed on the page on the same day as their statements,
+but remain accessible in the Markdown file and this public repository's
+history.

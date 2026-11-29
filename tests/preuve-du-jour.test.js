@@ -51,18 +51,18 @@ async function page(texte, instant) {
 }
 
 function numero(texte) {
-  const titre = texte.match(/^### Preuve (\d+)/m);
+  const titre = texte.match(/^### Proof (\d+)/m);
   assert.ok(titre);
   return Number(titre[1]);
 }
 
-test('le lendemain affiche la preuve du problème précédent, sans révéler celle du jour', async () => {
+test("the next day shows the previous problem's proof without revealing today's proof", async () => {
   const vue = await page(source, '2026-11-29T12:00:00Z');
   assert.equal(vue.elements['statut-preuve'].textContent, '');
   assert.equal(numero(vue.elements['enonce-jour'].innerHTML), 1);
   assert.equal(numero(vue.elements['preuve-hier'].innerHTML), 3);
-  assert.match(vue.elements['enonce-jour'].innerHTML, /Résultat admis dans les preuves 1 et 2/);
-  assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Preuve\.\*\*/);
+  assert.match(vue.elements['enonce-jour'].innerHTML, /Admitted result in Proofs 1 and 2/);
+  assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Proof\.\*\*/);
 
   for (let jour = 1; jour <= 70; jour++) {
     const precedent = numero(vue.elements['enonce-jour'].innerHTML);
@@ -70,32 +70,32 @@ test('le lendemain affiche la preuve du problème précédent, sans révéler ce
     assert.equal(vue.elements['statut-preuve'].textContent, '');
     assert.equal(numero(vue.elements['preuve-hier'].innerHTML), precedent);
     assert.notEqual(numero(vue.elements['enonce-jour'].innerHTML), precedent);
-    assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Preuve\.\*\*/);
-    assert.match(vue.elements['preuve-hier'].innerHTML, /\*\*Preuve\.\*\*/);
+    assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Proof\.\*\*/);
+    assert.match(vue.elements['preuve-hier'].innerHTML, /\*\*Proof\.\*\*/);
   }
   assert.equal(vue.erreurs.length, 0);
 });
 
-test('les résultats admis des articles sont visibles avec les énoncés concernés', async () => {
+test('admitted results from the articles appear with the relevant statements', async () => {
   const vue = await page(source, '2026-11-29T12:00:00Z');
   const preuves = vue.extrairePreuves();
   for (const [numeroPreuve, resultats] of [
-    [2, [/Résultats admis pour cette preuve/, /TCL de martingale/, /critère d'intégrabilité uniforme/]],
-    [10, [/Résultat admis : TCL de martingale/]],
-    [19, [/Résultat admis : lemme 2\.2/, /\\mathcal U\[\(I-P\)v\]/]],
-    [23, [/Résultat admis : décomposition de Poisson/, /\\mathbb E_\\pi\[D_1\^2\]/]],
-    [26, [/Résultats admis : convergence/, /proposition 3\.1 de \[8\]/]]
+    [2, [/Results assumed for this proof/, /martingale CLT/, /uniform integrability criterion/]],
+    [10, [/Admitted result: martingale CLT/]],
+    [19, [/Admitted result: Lemma 2\.2/, /\\mathcal U\[\(I-P\)v\]/]],
+    [23, [/Admitted result: Poisson decomposition/, /\\mathbb E_\\pi\[D_1\^2\]/]],
+    [26, [/Admitted results: convergence/, /Proposition 3\.1 of \[8\]/]]
   ]) {
     const preuve = preuves.find(p => p.numero === numeroPreuve);
     assert.ok(preuve);
     for (const resultat of resultats) assert.match(preuve.enonce, resultat);
-    assert.doesNotMatch(preuve.enonce, /\*\*Preuve\.\*\*/);
-    assert.match(preuve.complet, /\*\*Preuve\.\*\*/);
+    assert.doesNotMatch(preuve.enonce, /\*\*Proof\.\*\*/);
+    assert.match(preuve.complet, /\*\*Proof\.\*\*/);
   }
 });
 
-test('un ajout futur ne modifie pas les choix déjà publiés', async () => {
-  const ajout = '\n### Preuve 29 — Exemple\n\n**Disponible à partir du :** 2026-12-01\n\n**Énoncé.** Question.\n\n**Preuve.** Réponse.\n';
+test('a future addition does not change previously published selections', async () => {
+  const ajout = '\n### Proof 29 — Example\n\n**Available from:** 2026-12-01\n\n**Statement.** Question.\n\n**Proof.** Answer.\n';
   const avant = await page(source, '2026-11-30T12:00:00Z');
   const apres = await page(source + ajout, '2026-11-30T12:00:00Z');
   assert.equal(numero(apres.elements['enonce-jour'].innerHTML), numero(avant.elements['enonce-jour'].innerHTML));
@@ -114,15 +114,15 @@ test('un ajout futur ne modifie pas les choix déjà publiés', async () => {
   assert.ok(nouvellePreuveVue);
 });
 
-test('une preuve mal formatée signale une erreur sans afficher de contenu incomplet', async () => {
-  const vue = await page(source + '\n### Preuve 29 — Exemple\n\n**Énoncé.** Question.\n', '2026-11-30T12:00:00Z');
-  assert.match(vue.elements['statut-preuve'].textContent, /Impossible/);
+test('a malformed proof reports an error without displaying incomplete content', async () => {
+  const vue = await page(source + '\n### Proof 29 — Example\n\n**Statement.** Question.\n', '2026-11-30T12:00:00Z');
+  assert.match(vue.elements['statut-preuve'].textContent, /Unable/);
   assert.equal(vue.elements['enonce-jour'].innerHTML, '');
   assert.equal(vue.elements['preuve-hier'].innerHTML, '');
   assert.equal(vue.erreurs.length, 1);
 });
 
-test('le changement de jour suit minuit à Paris, y compris au changement d’heure', async () => {
+test('the day changes at midnight in Paris, including the daylight-saving transition', async () => {
   const vue = await page(source, '2027-03-27T22:59:00Z');
   const precedent = numero(vue.elements['enonce-jour'].innerHTML);
   await vue.avancer('2027-03-27T23:01:00Z');

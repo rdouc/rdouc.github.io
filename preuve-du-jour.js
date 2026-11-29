@@ -3,7 +3,7 @@
 const statut = document.getElementById('statut-preuve');
 const enonceJour = document.getElementById('enonce-jour');
 const preuveHier = document.getElementById('preuve-hier');
-// Les deux premiers jours conservent les choix de l'ancienne page.
+// The first two days preserve the choices from the previous page.
 const debutRotation = '2026-11-30';
 const dateParis = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Paris',
@@ -37,15 +37,15 @@ function dateDuJourNumero(jour) {
 function choisirPreuve(date, preuves) {
   const disponibles = preuves.filter(preuve => preuve.disponible <= date);
   if (date < debutRotation) {
-    if (disponibles.length === 0) throw new Error(`Aucune preuve disponible le ${date}.`);
+    if (disponibles.length === 0) throw new Error(`No proof is available on ${date}.`);
     return disponibles[choixDuJour(date, disponibles.length)];
   }
-  // Alterner les numéros pairs et impairs évite de révéler la preuve du jour.
+  // Alternating even and odd proof numbers avoids revealing today's proof.
   const parite = (jourNumero(date) + 1) % 2;
   const candidates = disponibles.filter(preuve => preuve.numero % 2 === parite)
     .sort((a, b) => a.numero - b.numero);
   if (candidates.length === 0) {
-    throw new Error(`Aucune preuve de la parité nécessaire disponible le ${date}.`);
+    throw new Error(`No proof with the required parity is available on ${date}.`);
   }
   return candidates[choixDuJour(date, candidates.length)];
 }
@@ -65,31 +65,31 @@ function convertirMarkdown(texte) {
 }
 
 function extrairePreuves(texte) {
-  const titres = [...texte.matchAll(/^### Preuve \d+\s+—.*$/gm)];
+  const titres = [...texte.matchAll(/^### Proof \d+\s+—.*$/gm)];
   if (titres.length === 0) {
-    throw new Error('Le fichier doit contenir au moins un titre de preuve.');
+    throw new Error('The file must contain at least one proof heading.');
   }
   const introduction = texte.slice(0, titres[0].index);
   const numeros = new Set();
   const preuves = titres.map((titre, index) => {
     const fin = index + 1 < titres.length ? titres[index + 1].index : texte.length;
-    let contenu = texte.slice(titre.index, fin).split('\n**Remarque sur le choix.**')[0];
-    const numero = Number(titre[0].match(/^### Preuve (\d+)/)[1]);
-    const disponibilite = contenu.match(/^\*\*Disponible à partir du :\*\* (\d{4}-\d{2}-\d{2})[ \t]*\r?$/m);
+    let contenu = texte.slice(titre.index, fin).split('\n**Note on the selection.**')[0];
+    const numero = Number(titre[0].match(/^### Proof (\d+)/)[1]);
+    const disponibilite = contenu.match(/^\*\*Available from:\*\* (\d{4}-\d{2}-\d{2})[ \t]*\r?$/m);
     if (!Number.isSafeInteger(numero) || numeros.has(numero)) {
-      throw new Error(`Numéro de preuve invalide ou en double : ${numero}.`);
+      throw new Error(`Invalid or duplicate proof number: ${numero}.`);
     }
     numeros.add(numero);
     if (!disponibilite || dateDuJourNumero(jourNumero(disponibilite[1])) !== disponibilite[1]) {
-      throw new Error(`Date de disponibilité invalide pour la preuve ${numero}.`);
+      throw new Error(`Invalid availability date for proof ${numero}.`);
     }
     contenu = contenu.replace(disponibilite[0], '');
-    const enonce = contenu.search(/^\*\*Énoncé\.\*\*/m);
-    const correction = contenu.search(/^\*\*Preuve\.\*\*/m);
+    const enonce = contenu.search(/^\*\*Statement\.\*\*/m);
+    const correction = contenu.search(/^\*\*Proof\.\*\*/m);
     if (enonce < 0 || correction <= enonce ||
-        !contenu.slice(enonce + '**Énoncé.**'.length, correction).trim() ||
-        !contenu.slice(correction + '**Preuve.**'.length).trim()) {
-      throw new Error(`Énoncé ou preuve manquant pour la preuve ${numero}.`);
+        !contenu.slice(enonce + '**Statement.**'.length, correction).trim() ||
+        !contenu.slice(correction + '**Proof.**'.length).trim()) {
+      throw new Error(`Statement or proof missing for proof ${numero}.`);
     }
     return { numero, disponible: disponibilite[1], enonce: contenu.slice(0, correction), complet: contenu };
   });
@@ -99,7 +99,7 @@ function extrairePreuves(texte) {
 async function initialiserPreuve() {
   try {
     if (typeof window.markdownit !== 'function' || !window.MathJax?.startup?.promise) {
-      throw new Error('Les outils de mise en forme ne sont pas disponibles.');
+      throw new Error('The formatting tools are unavailable.');
     }
     await window.MathJax.startup.promise;
     let dateAffichee;
@@ -116,7 +116,7 @@ async function initialiserPreuve() {
         const aujourdHui = choisirPreuve(date, preuves);
         const precedente = choisirPreuve(hier, preuves);
         if (aujourdHui.numero === precedente.numero) {
-          throw new Error('Les énoncés du jour et de la veille doivent être différents.');
+          throw new Error("Today's and yesterday's problems must be different.");
         }
         window.MathJax.typesetClear([enonceJour, preuveHier]);
         enonceJour.innerHTML = convertirMarkdown(introduction + aujourdHui.enonce);
@@ -134,14 +134,14 @@ async function initialiserPreuve() {
         console.error(erreur);
         enonceJour.innerHTML = '';
         preuveHier.innerHTML = '';
-        statut.textContent = 'Impossible de mettre à jour la preuve du jour. Rechargez la page.';
+        statut.textContent = "Unable to update today's proof. Please reload the page.";
       });
     }, 60000);
   } catch (erreur) {
     console.error(erreur);
     enonceJour.innerHTML = '';
     preuveHier.innerHTML = '';
-    statut.textContent = 'Impossible de charger les énoncés. Vérifiez le fichier de preuves et rechargez la page.';
+    statut.textContent = 'Unable to load the problems. Check the proofs file and reload the page.';
   }
 }
 
