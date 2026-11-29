@@ -13,11 +13,12 @@ une date de disponibilité au format `AAAA-MM-JJ` :
 **Preuve.** La démonstration.
 ```
 
-Placez les éventuelles notations et références avant l'énoncé, mais les
-indications de preuve après `**Preuve.**`. Choisissez une date au plus tôt le
-lendemain de la publication, à l'heure de Paris. Ne modifiez pas les numéros,
-dates ou contenus des preuves déjà publiées : cela pourrait modifier les
-énoncés ou corrections déjà affichés.
+Placez les éventuelles notations et références avant l'énoncé. Formulez les
+résultats des articles utilisés sans démonstration avant `**Preuve.**`, et
+placez les indications de preuve après ce marqueur. Choisissez une date au plus
+tôt le lendemain de la publication, à l'heure de Paris. Ne modifiez pas les
+numéros, dates ou contenus des preuves déjà publiées : cela pourrait modifier
+les énoncés ou corrections déjà affichés.
 
 Puis exécutez `git add belles-preuves.md`, `git commit` et `git push`.
 La preuve ne sera proposée qu'à partir de sa date de disponibilité.

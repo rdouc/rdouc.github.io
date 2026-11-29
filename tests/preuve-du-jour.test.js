@@ -38,6 +38,10 @@ async function page(texte, instant) {
   return {
     elements, erreurs,
     remplacerSource(nouveauTexte) { texte = nouveauTexte; },
+    extrairePreuves() {
+      contexte.texteSource = texte;
+      return vm.runInNewContext('extrairePreuves(texteSource).preuves', contexte);
+    },
     async avancer(instantSuivant) {
       maintenant = instantSuivant;
       actualiser();
@@ -70,6 +74,24 @@ test('le lendemain affiche la preuve du problème précédent, sans révéler ce
     assert.match(vue.elements['preuve-hier'].innerHTML, /\*\*Preuve\.\*\*/);
   }
   assert.equal(vue.erreurs.length, 0);
+});
+
+test('les résultats admis des articles sont visibles avec les énoncés concernés', async () => {
+  const vue = await page(source, '2026-11-29T12:00:00Z');
+  const preuves = vue.extrairePreuves();
+  for (const [numeroPreuve, resultats] of [
+    [2, [/Résultats admis pour cette preuve/, /TCL de martingale/, /critère d'intégrabilité uniforme/]],
+    [10, [/Résultat admis : TCL de martingale/]],
+    [19, [/Résultat admis : lemme 2\.2/, /\\mathcal U\[\(I-P\)v\]/]],
+    [23, [/Résultat admis : décomposition de Poisson/, /\\mathbb E_\\pi\[D_1\^2\]/]],
+    [26, [/Résultats admis : convergence/, /proposition 3\.1 de \[8\]/]]
+  ]) {
+    const preuve = preuves.find(p => p.numero === numeroPreuve);
+    assert.ok(preuve);
+    for (const resultat of resultats) assert.match(preuve.enonce, resultat);
+    assert.doesNotMatch(preuve.enonce, /\*\*Preuve\.\*\*/);
+    assert.match(preuve.complet, /\*\*Preuve\.\*\*/);
+  }
 });
 
 test('un ajout futur ne modifie pas les choix déjà publiés', async () => {

@@ -55,6 +55,10 @@ On ne suppose pas $h\in L^2(\pi)$.
 $$\|d\|_{L^2(\Gamma)}^2=\sigma^2,\qquad E[d(X_0,X_1)\mid X_0]=0,\qquad h(x)=d(x,y)+u(x)-u(y)\ \ \Gamma\text{-p.p.}$$
 Je ne redémontre pas ce théorème : sa preuve passe par le Lemme 2.2 (opérateur de Neveu), lui-même renvoyé à l'annexe.
 
+**Résultats admis pour cette preuve.** On peut utiliser le TCL de martingale (Lemme A.1 de l'article) : si $(D_k)$ est une suite stationnaire et ergodique de différences de martingale de carré intégrable pour sa filtration naturelle, alors
+$$\frac1{\sqrt n}\sum_{k=1}^n D_k\Rightarrow N(0,E[D_1^2]).$$
+On peut aussi utiliser le critère d'intégrabilité uniforme cité dans l'article : si $Y_n\ge0$, $Y_n\Rightarrow Y$ et $E[Y_n]\to E[Y]<\infty$, alors $(Y_n)$ est uniformément intégrable.
+
 **Preuve.** Prenons $u,d$ comme dans le résultat admis.
 
 
@@ -407,6 +411,11 @@ S_n=M_n+u(X_0)-u(X_n),\qquad
 \mathbb E_\pi[D_1^2]=\|u\|_2^2-\|Pu\|_2^2.
 $$
 Si la chaîne est en outre ergodique, le TCL pour les différences de martingale stationnaires ergodiques donne $S_n/\sqrt n\Rightarrow\mathcal N(0,\mathbb E[D_1^2])$.
+
+**Résultat admis : TCL de martingale.** Si $(D_k)$ est une suite stationnaire et ergodique de différences de martingale de carré intégrable pour sa filtration naturelle, alors
+$$
+\frac1{\sqrt n}\sum_{k=1}^n D_k\Rightarrow\mathcal N(0,\mathbb E[D_1^2]).
+$$
 **Preuve.**
 
 #### Preuve
@@ -671,6 +680,12 @@ Dans [4], seule l'équicontinuité en $0$ est nécessaire : $\varphi_i(0)=1$, do
 **Conventions.** Pour une probabilité $\pi$ et un noyau de Markov $P$, on note $Pf(x)=\int f(y)P(x,dy)$, $\pi(f)=\int f\,d\pi$ et $\langle f,g\rangle_\pi=\int fg\,d\pi$ pour des fonctions réelles. La notation $\Pi f=\pi(f)$ désigne le projecteur sur les constantes, et $L^2_0(\pi)$ l'espace des fonctions de moyenne nulle. Un noyau est réversible lorsque $\pi(dx)P(x,dy)=\pi(dy)P(y,dx)$.
 
 **Énoncé.** L'espace d'états est polonais et « ergodique » signifie $\phi$-irréductible et apériodique. Soit $(X_n)$ une chaîne de Markov stationnaire ergodique de noyau $P$ et de loi $\pi$. Soit $h\in L^1(\pi)$ et $S_n=\sum_{k=0}^{n-1}h(X_k)$. Supposons $(S_n/\sqrt n)$ tendue. Alors $\pi(h)=0$ et il existe une fonction mesurable finie $u$ telle que $P|u|<\infty$ et $(I-P)u=h$, $\pi$-presque partout, tandis que $d(x,y)=u(y)-Pu(x)$ est dans $L^2(\Gamma)$, avec $\Gamma(dx,dy)=\pi(dx)P(x,dy)$.
+
+**Résultat admis : lemme 2.2 de [4].** Il existe une fonction mesurable $a$ vérifiant $0<a\le1$, une probabilité $\rho(dx)=a(x)\pi(dx)/\pi(a)$ et un opérateur linéaire $\mathcal U$ défini sur les fonctions centrées de $L^1(\pi)$. Pour toute telle fonction $f$, $\mathcal Uf$ est finie $\pi$-presque partout, $P|\mathcal Uf|<\infty$, $(I-P)\mathcal Uf=f$ et $\rho(\mathcal Uf)=0$. De plus, $\mathcal U$ est continu de $L^1(\pi)$ vers $L^1(a\pi)$ et, pour toute fonction $v\in L^1(\pi)$,
+$$
+\mathcal U[(I-P)v]=v-\rho(v).
+$$
+
 **Preuve.**
 
 #### Lemme préliminaire : tension et équicontinuité
@@ -685,10 +700,6 @@ Pour $\varepsilon>0$, la tension permet de choisir $R\ge1$ avec $\sup_i\mathbb P
 Dans [4], seule l'équicontinuité en $0$ est nécessaire : $\varphi_i(0)=1$, donc elle fournit un petit $t\ne0$ pour lequel toutes les $\varphi_i(t)$ restent proches de $1$. C'est cette propriété qui permet de diviser par leurs moyennes sans risquer un dénominateur nul.
 
 #### L'outil extérieur : l'inverse de Poisson normalisé
-Le lemme 2.2 de [4] fournit une fonction mesurable $a$ vérifiant $0<a\le1$, une probabilité $\rho(dx)=a(x)\pi(dx)/\pi(a)$ et un opérateur linéaire $\mathcal U$ défini sur les fonctions centrées de $L^1(\pi)$. Pour toute telle fonction $f$, $\mathcal Uf$ est finie $\pi$-presque partout, $P|\mathcal Uf|<\infty$, $(I-P)\mathcal Uf=f$ et $\rho(\mathcal Uf)=0$. De plus, $\mathcal U$ est continu de $L^1(\pi)$ vers $L^1(a\pi)$ et, pour toute fonction $v\in L^1(\pi)$,
-$$
-\mathcal U[(I-P)v]=v-\rho(v).
-$$
 Ces propriétés restent vraies pour une fonction complexe en les appliquant à ses parties réelle et imaginaire. Comme $a>0$ presque partout, $a\pi$ et $\pi$ sont équivalentes. La convergence dans $L^1(a\pi)$ implique donc la convergence en $\pi$-probabilité : sur $\{a\ge\eta\}$ elle se déduit de Markov, tandis que $\pi(a<\eta)\to0$ lorsque $\eta\downarrow0$.
 #### Étape 1 : arrêter la somme à un temps géométrique
 Pour $p\in(0,1)$, prenons $N_p$ indépendante de la chaîne avec $\mathbb P(N_p=n)=p(1-p)^{n-1}$. Posons $Y_n=S_n/\sqrt n$. Puisque $\mathbb E[pN_p]=1$, Markov donne $\mathbb P(pN_p>K)\le1/K$ pour tout $K>0$. Par indépendance, $Y_{N_p}$ est un mélange des lois des $Y_n$ et la famille $(Y_{N_p})_{0<p<1}$ est tendue. Le produit de deux familles de variables tendues est tendu, car
@@ -880,11 +891,8 @@ Cette preuve explique à la fois la similitude et la différence avec McDiarmid 
 **Conventions.** Pour une probabilité $\pi$ et un noyau de Markov $P$, on note $Pf(x)=\int f(y)P(x,dy)$, $\pi(f)=\int f\,d\pi$ et $\langle f,g\rangle_\pi=\int fg\,d\pi$ pour des fonctions réelles. La notation $\Pi f=\pi(f)$ désigne le projecteur sur les constantes, et $L^2_0(\pi)$ l'espace des fonctions de moyenne nulle. Un noyau est réversible lorsque $\pi(dx)P(x,dy)=\pi(dy)P(y,dx)$.
 
 **Énoncé.** Sur $\{-1,1\}$, soit $P(x,x)=\delta$ et $P(x,-x)=1-\delta$, avec $0<\delta<1$. La loi invariante est uniforme et la chaîne $(X_n)$ est stationnaire. Pour $h(x)=x$ et $S_n=\sum_{k=0}^{n-1}h(X_k)$, le TCL a pour variance $\sigma^2=\delta/(1-\delta)$, tandis que $\operatorname{Var}(S_2)=4\delta$. Par conséquent, $\operatorname{Var}(S_2)/\sigma^2=4(1-\delta)\to4$ quand $\delta\downarrow0$.
-**Preuve.**
 
-#### Résultat utilisé : décomposition de Poisson et TCL de martingale
-
-Nous utilisons le résultat suivant, présenté notamment dans [10].
+**Résultat admis : décomposition de Poisson et TCL de martingale**, présenté notamment dans [10].
 
 Soit une chaîne stationnaire de loi $\pi$, de noyau $P$, et $u\in L^2(\pi)$. Pour $h=(I-P)u$ et $S_n=\sum_{k=0}^{n-1}h(X_k)$, posons
 $$
@@ -896,6 +904,8 @@ S_n=M_n+u(X_0)-u(X_n),\qquad
 \mathbb E_\pi[D_1^2]=\|u\|_2^2-\|Pu\|_2^2.
 $$
 Si la chaîne est en outre ergodique, le TCL pour les différences de martingale stationnaires ergodiques donne $S_n/\sqrt n\Rightarrow\mathcal N(0,\mathbb E[D_1^2])$.
+
+**Preuve.**
 
 #### Preuve
 La matrice de transition est symétrique, donc la loi uniforme est invariante et la chaîne est réversible. L'espace est fini, la chaîne est irréductible et apériodique. Puis
@@ -979,6 +989,12 @@ Le résultat exprime l'interprétation de la fonction de taux : pour voir une lo
 **Conventions.** Pour une probabilité $\pi$ et un noyau de Markov $P$, on note $Pf(x)=\int f(y)P(x,dy)$, $\pi(f)=\int f\,d\pi$ et $\langle f,g\rangle_\pi=\int fg\,d\pi$ pour des fonctions réelles. La notation $\Pi f=\pi(f)$ désigne le projecteur sur les constantes, et $L^2_0(\pi)$ l'espace des fonctions de moyenne nulle. Un noyau est réversible lorsque $\pi(dx)P(x,dy)=\pi(dy)P(y,dx)$.
 
 **Énoncé.** Construire une chaîne de Markov ergodique de loi invariante $\pi$ telle que $P^k f\to\pi(f)$ dans $L^2(\pi)$ pour toute fonction $f$ fixée, mais que $\|P^k-\Pi\|_{2\to2}=1$ pour tout $k$.
+
+**Résultats admis : convergence.** Pour une chaîne irréductible et apériodique sur un espace dénombrable, ayant une probabilité invariante $\pi$, les lois de transition convergent vers $\pi$ en variation totale depuis tout état. De plus, si $P$ est un noyau invariant pour $\pi$ tel que $P^k(x,\cdot)\to\pi$ en variation totale pour $\pi$-presque tout $x$, alors, pour toute $f\in L^2(\pi)$,
+$$
+\|P^k f-\pi(f)\|_{L^2(\pi)}\longrightarrow0.
+$$
+Cette dernière propriété est la partie analytique de la proposition 3.1 de [8].
 
 **Preuve.**
 
