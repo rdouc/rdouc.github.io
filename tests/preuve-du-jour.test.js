@@ -72,7 +72,7 @@ test('le lendemain affiche la preuve du problème précédent, sans révéler ce
 });
 
 test('un ajout futur ne modifie pas les choix déjà publiés', async () => {
-  const ajout = '\n### Preuve 5 — Exemple\n\n**Disponible à partir du :** 2026-12-01\n\n**Énoncé.** Question.\n\n**Preuve.** Réponse.\n';
+  const ajout = '\n### Preuve 29 — Exemple\n\n**Disponible à partir du :** 2026-12-01\n\n**Énoncé.** Question.\n\n**Preuve.** Réponse.\n';
   const avant = await page(source, '2026-11-30T12:00:00Z');
   const apres = await page(source + ajout, '2026-11-30T12:00:00Z');
   assert.equal(numero(apres.elements['enonce-jour'].innerHTML), numero(avant.elements['enonce-jour'].innerHTML));
@@ -86,13 +86,13 @@ test('un ajout futur ne modifie pas les choix déjà publiés', async () => {
   let nouvellePreuveVue = false;
   for (let jour = 1; jour <= 70; jour++) {
     await apres.avancer(new Date(Date.UTC(2026, 11, jour, 12)).toISOString());
-    nouvellePreuveVue ||= numero(apres.elements['enonce-jour'].innerHTML) === 5;
+    nouvellePreuveVue ||= numero(apres.elements['enonce-jour'].innerHTML) === 29;
   }
   assert.ok(nouvellePreuveVue);
 });
 
 test('une preuve mal formatée signale une erreur sans afficher de contenu incomplet', async () => {
-  const vue = await page(source + '\n### Preuve 5 — Exemple\n\n**Énoncé.** Question.\n', '2026-11-30T12:00:00Z');
+  const vue = await page(source + '\n### Preuve 29 — Exemple\n\n**Énoncé.** Question.\n', '2026-11-30T12:00:00Z');
   assert.match(vue.elements['statut-preuve'].textContent, /Impossible/);
   assert.equal(vue.elements['enonce-jour'].innerHTML, '');
   assert.equal(vue.elements['preuve-hier'].innerHTML, '');

@@ -4,7 +4,7 @@ Ajoutez une preuve à la fin de `belles-preuves.md`, avec un numéro unique et
 une date de disponibilité au format `AAAA-MM-JJ` :
 
 ```markdown
-### Preuve 5 — Titre
+### Preuve 29 — Titre
 
 **Disponible à partir du :** 2026-12-01
 
