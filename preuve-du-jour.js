@@ -48,8 +48,8 @@ async function initialiserPreuve() {
     }
     const texte = await reponse.text();
     const titres = [...texte.matchAll(/^### Preuve \d+\s+—.*$/gm)];
-    if (titres.length !== 4) {
-      throw new Error('Le fichier doit contenir quatre titres de preuve.');
+    if (titres.length === 0) {
+      throw new Error('Le fichier doit contenir au moins un titre de preuve.');
     }
     const introduction = texte.slice(0, titres[0].index);
     const preuves = titres.map((titre, index) => {

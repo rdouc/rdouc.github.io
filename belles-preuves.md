@@ -2,9 +2,7 @@
 
 Sélection rédigée avec GitHub Copilot à partir des articles indiqués. Les preuves et références doivent être vérifiées.
 
-## Article 1 : 04_Brown_Rosenthal_Zhou.pdf
-
-## Preuves choisies dans « Markov Chain CLTs: Resolving Open Problems »
+### Preuve 1 — Minoration de $\sigma^2$ par les probabilités de maintien (Théorème 2.5, p. 8)
 
 **Source** : A. Brown, J. S. Rosenthal, Q. Zhou, *Markov Chain CLTs: Resolving Open Problems*, arXiv (fichier `04_Brown_Rosenthal_Zhou.pdf`).
 
@@ -13,8 +11,6 @@ Sélection rédigée avec GitHub Copilot à partir des articles indiqués. Les p
 **Résultat admis dans les preuves 1 et 2 (Théorème 2.1 de l'article, p. 4–5).** Soit $h\in L^1(\pi)$ avec $S_n/\sqrt n\Rightarrow N(0,\sigma^2)$, $\sigma^2<\infty$. Alors $\pi(h)=0$ et il existe $u$ mesurable, finie, avec $P|u|<\infty$ $\pi$-p.p., telle que $d(x,y)=u(y)-Pu(x)\in L^2(\Gamma)$ et :
 $$\|d\|_{L^2(\Gamma)}^2=\sigma^2,\qquad E[d(X_0,X_1)\mid X_0]=0,\qquad h(x)=d(x,y)+u(x)-u(y)\ \ \Gamma\text{-p.p.}$$
 Je ne redémontre pas ce théorème : sa preuve passe par le Lemme 2.2 (opérateur de Neveu), lui-même renvoyé à l'annexe.
-
-### Preuve 1 — Minoration de $\sigma^2$ par les probabilités de maintien (Théorème 2.5, p. 8)
 
 **Énoncé.** Soit $P$ ergodique, $(X_n)$ stationnaire, $h\in L^1(\pi)$, et $S_n/\sqrt n\Rightarrow N(0,\sigma^2)$ avec $\sigma^2<\infty$. Alors $h=0$ $\pi$-p.p. sur $\{r=1\}$ et
 $$\int_{\{r<1\}}h(x)^2\,\frac{r(x)}{1-r(x)}\,\pi(dx)\le\sigma^2 .$$
@@ -42,6 +38,14 @@ Cette borne est triviale si $r(x)=0$.
 **Pourquoi c'est une belle preuve.** Une seule observation (les atomes de $P(x,\cdot)$ en $x$) transforme la décomposition martingale en une minoration explicite de la variance asymptotique. Le calcul est élémentaire : une identité sur la diagonale, puis Cauchy–Schwarz. La borne est la même que dans le cas réversible $L^2$, obtenue ici sans ces hypothèses.
 
 ### Preuve 2 — Variance des sommes paires sous réversibilité (Théorème 2.6, p. 8–9)
+
+**Source** : A. Brown, J. S. Rosenthal, Q. Zhou, *Markov Chain CLTs: Resolving Open Problems*, arXiv (fichier `04_Brown_Rosenthal_Zhou.pdf`).
+
+**Notations communes.** $P$ est un noyau ergodique sur un espace polonais, de loi stationnaire $\pi$. $(X_n)$ est la chaîne stationnaire. $\Gamma(dx,dy)=\pi(dx)P(x,dy)$, $r(x)=P(x,\{x\})$, $S_n=\sum_{k<n}h(X_k)$ et $A_n=\operatorname{Var}_\pi(S_n)/n$.
+
+**Résultat admis dans les preuves 1 et 2 (Théorème 2.1 de l'article, p. 4–5).** Soit $h\in L^1(\pi)$ avec $S_n/\sqrt n\Rightarrow N(0,\sigma^2)$, $\sigma^2<\infty$. Alors $\pi(h)=0$ et il existe $u$ mesurable, finie, avec $P|u|<\infty$ $\pi$-p.p., telle que $d(x,y)=u(y)-Pu(x)\in L^2(\Gamma)$ et :
+$$\|d\|_{L^2(\Gamma)}^2=\sigma^2,\qquad E[d(X_0,X_1)\mid X_0]=0,\qquad h(x)=d(x,y)+u(x)-u(y)\ \ \Gamma\text{-p.p.}$$
+Je ne redémontre pas ce théorème : sa preuve passe par le Lemme 2.2 (opérateur de Neveu), lui-même renvoyé à l'annexe.
 
 **Énoncé.** Soit $P$ réversible et ergodique, $h\in L^1(\pi)$, avec $S_n/\sqrt n\Rightarrow N(0,\sigma^2)$ et $\sigma^2<\infty$. Alors
 $$\sup_{n\ge1}\frac{\operatorname{Var}_\pi(S_{2n})}{2n}\le2\sigma^2,\qquad\lim_{n\to\infty}\frac{\operatorname{Var}_\pi(S_{2n})}{2n}=\sigma^2 .$$
@@ -76,6 +80,8 @@ D'où $\operatorname{Var}(S_{2n})/(2n)\le2\sigma^2$.
 
 ### Preuve 3 — Décomposition d'une fonction positive en sommes de carrés de polynômes trigonométriques (Lemme 4.2, énoncé p. 15, preuve annexe B.2 p. 21–22)
 
+**Source** : A. Brown, J. S. Rosenthal, Q. Zhou, *Markov Chain CLTs: Resolving Open Problems*, arXiv (fichier `04_Brown_Rosenthal_Zhou.pdf`).
+
 **Énoncé.** Soit $f$ continue, paire, $2\pi$-périodique et strictement positive. Il existe des vecteurs réels finis $a^{(q)}=(a_{q,0},\dots,a_{q,\ell_q-1})$, $q\ge1$, tels que
 $$f(\theta)=\sum_{q\ge1}\Big|\sum_{j<\ell_q}a_{q,j}e^{ij\theta}\Big|^2,\qquad\hat f(k)=\sum_{q\ge1}\sum_{j=0}^{\ell_q-1-k}a_{q,j}a_{q,j+k}\quad(k\ge0),$$
 avec $\hat v(k)=\frac1{2\pi}\int_{-\pi}^{\pi}v(\theta)e^{-ik\theta}d\theta$. Le résultat admis ici est le théorème de Fejér (Lemme B.1) : si $v$ est continue, $M_Nv\to v$ uniformément, où $M_Nv=\sum_{|k|\le N}(1-\frac{|k|}{N+1})\hat v(k)e^{ik\cdot}$.
@@ -98,6 +104,10 @@ $$T_m^2/r_{m-1}=(T_m/s)^2/2\in(0{,}32;0{,}72)\subset[\tfrac14,\tfrac34].$$
 **Pourquoi c'est une belle preuve.** C'est une approximation gloutonne : à chaque pas, on retire environ la moitié du résidu, avec un contrôle uniforme et une décroissance géométrique. Le noyau de Fejér, positif, fournit à la fois la régularité et le contrôle sur $T_m$. Le résultat transforme un fait d'analyse de Fourier (« une fonction positive est une somme de $|\text{polynôme}|^2$ ») en un dictionnaire entre coefficients de Fourier et autocovariances d'excursions finies.
 
 ### Preuve 4 — Une chaîne réversible qui satisfait la condition de Roberts mais où $B$ est indéfini (Théorème 3.6, p. 13–14)
+
+**Source** : A. Brown, J. S. Rosenthal, Q. Zhou, *Markov Chain CLTs: Resolving Open Problems*, arXiv (fichier `04_Brown_Rosenthal_Zhou.pdf`).
+
+**Notations communes.** $P$ est un noyau ergodique sur un espace polonais, de loi stationnaire $\pi$. $(X_n)$ est la chaîne stationnaire. $\Gamma(dx,dy)=\pi(dx)P(x,dy)$, $r(x)=P(x,\{x\})$, $S_n=\sum_{k<n}h(X_k)$ et $A_n=\operatorname{Var}_\pi(S_n)/n$.
 
 **Énoncé.** Soit $w_k\in(0,\infty)$ et $r_k\in[0,1)$ pour $k\ge1$. Il existe une chaîne réversible, irréductible, apériodique, récurrente positive sur un espace dénombrable, et $h\in L^1(\pi)\setminus L^2(\pi)$ centrée, telles que :
 
