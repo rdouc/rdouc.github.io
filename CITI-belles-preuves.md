@@ -1,4 +1,4 @@
-## Beautiful proofs from the CITI department
+## Some proofs from the CITI department
 
 This selection was written with GitHub Copilot from the cited papers. The proofs and references should be verified. Each problem is an invitation to think independently before discovering its proof.
 
