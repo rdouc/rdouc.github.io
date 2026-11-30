@@ -95,7 +95,7 @@ test('admitted results from the articles appear with the relevant statements', a
 });
 
 test('a future addition does not change previously published selections', async () => {
-  const ajout = '\n### Proof 29 — Example\n\n**Available from:** 2026-12-01\n\n**Statement.** Question.\n\n**Proof.** Answer.\n';
+  const ajout = '\n### Proof 33 — Example\n\n**Available from:** 2026-12-01\n\n**Statement.** Question.\n\n**Proof.** Answer.\n';
   const avant = await page(source, '2026-11-30T12:00:00Z');
   const apres = await page(source + ajout, '2026-11-30T12:00:00Z');
   assert.equal(numero(apres.elements['enonce-jour'].innerHTML), numero(avant.elements['enonce-jour'].innerHTML));
@@ -109,13 +109,13 @@ test('a future addition does not change previously published selections', async 
   let nouvellePreuveVue = false;
   for (let jour = 1; jour <= 70; jour++) {
     await apres.avancer(new Date(Date.UTC(2026, 11, jour, 12)).toISOString());
-    nouvellePreuveVue ||= numero(apres.elements['enonce-jour'].innerHTML) === 29;
+    nouvellePreuveVue ||= numero(apres.elements['enonce-jour'].innerHTML) === 33;
   }
   assert.ok(nouvellePreuveVue);
 });
 
 test('a malformed proof reports an error without displaying incomplete content', async () => {
-  const vue = await page(source + '\n### Proof 29 — Example\n\n**Statement.** Question.\n', '2026-11-30T12:00:00Z');
+  const vue = await page(source + '\n### Proof 33 — Example\n\n**Statement.** Question.\n', '2026-11-30T12:00:00Z');
   assert.match(vue.elements['statut-preuve'].textContent, /Unable/);
   assert.equal(vue.elements['enonce-jour'].innerHTML, '');
   assert.equal(vue.elements['preuve-hier'].innerHTML, '');

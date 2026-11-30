@@ -1088,3 +1088,159 @@ $$
 $$
 Impose $s_1s_2=s$, then take the infimum over all possible decompositions of $s$. If the infimum is not attained, take a sequence of decompositions whose costs converge to it; the inequality passes to the limit because the energy term no longer depends on the decomposition.
 This operation is useful when it is easy to study an auxiliary chain using energy $\mathcal E_1$ and compare that energy with $\mathcal E_2$ for the chain actually used. The two errors do not simply add: the second is multiplied by the parameter from the first step, hence the optimization.
+
+### Proof 29 — Semiconcavity from a minimum of quadratics
+
+**Available from:** 2026-12-01
+
+**Source.** Éloi Tanguy, Rémi Flamary, and Julie Delon, [*Properties of discrete Sliced Wasserstein losses*](https://arxiv.org/abs/2307.10352), Propositions 2.3 and 2.4.
+
+**Notation.** Let $n,d,p\ge1$, let $Z=(z_1,\ldots,z_n)\in\mathbb R^{n\times d}$ be fixed, and let $\theta_1,\ldots,\theta_p$ be unit vectors. For $Y=(y_1,\ldots,y_n)$, let
+$$
+w_\theta(Y)=\min_{\pi\in\mathfrak S_n}\frac1n\sum_{k=1}^n
+\bigl(\theta^T y_k-\theta^T z_{\pi(k)}\bigr)^2,\quad
+E_p(Y)=\frac1p\sum_{i=1}^p w_{\theta_i}(Y),\quad
+E(Y)=\int_{S^{d-1}}w_\theta(Y)\,d\sigma(\theta),
+$$
+where $\sigma$ is the uniform probability measure on the sphere. The minimum is the squared one-dimensional Wasserstein distance between the projected uniform empirical measures.
+
+**Statement.** Prove that $E_p(Y)-\frac1n\|Y\|_F^2$ and $E(Y)-\frac1n\|Y\|_F^2$ are concave.
+
+**Proof.**
+
+For $m=(m_1,\ldots,m_p)\in\mathfrak S_n^p$, define
+$$
+q_m(Y)=\frac1{np}\sum_{i=1}^p\sum_{k=1}^n
+\bigl(\theta_i^T y_k-\theta_i^T z_{m_i(k)}\bigr)^2.
+$$
+The minimizations over the permutations are independent, so $E_p=\min_m q_m$. Put $A=p^{-1}\sum_i\theta_i\theta_i^T$. Expanding the squares shows that
+$$
+q_m(Y)=\frac1n\sum_k y_k^T A y_k+\ell_m(Y)+c,
+$$
+where $\ell_m$ is linear and $c$ is independent of $m$ and $Y$. Thus
+$$
+E_p(Y)-\frac1n\|Y\|_F^2
+=\frac1n\sum_k y_k^T(A-I)y_k+\min_m(\ell_m(Y)+c).
+$$
+The minimum of affine functions is concave. The quadratic term is also concave: for every $u$, $u^TAu=p^{-1}\sum_i(\theta_i^Tu)^2\le\|u\|^2$.
+
+For $E$, apply the same argument with $p=1$: each function $w_\theta(Y)-\|Y\|_F^2/n$ is concave. Integrating its concavity inequality with respect to $\sigma$ proves the result for $E$. The decisive observation is that the quadratic part does not depend on the matching.
+
+### Proof 30 — From pointwise to uniform convergence of sliced energies
+
+**Available from:** 2026-12-01
+
+**Source.** Tanguy, Flamary, and Delon, [*Properties of discrete Sliced Wasserstein losses*](https://arxiv.org/abs/2307.10352), Theorem 2.3.
+
+**Notation.** Fix $Z=(z_1,\ldots,z_n)\in\mathbb R^{n\times d}$. For a unit vector $\theta$, let
+$$
+w_\theta(Y)=\min_{\pi\in\mathfrak S_n}\frac1n\sum_{k=1}^n
+\bigl(\theta^T(y_k-z_{\pi(k)})\bigr)^2.
+$$
+Let $\theta_1,\theta_2,\ldots$ be independent and uniformly distributed on $S^{d-1}$, and define $E_p(Y)=p^{-1}\sum_{i=1}^p w_{\theta_i}(Y)$ and $E(Y)=\mathbb E[w_{\theta_1}(Y)]$.
+
+**Statement.** For every compact $K\subset\mathbb R^{n\times d}$, prove that $\sup_{Y\in K}|E_p(Y)-E(Y)|\to0$ almost surely.
+
+**Proof.**
+
+Choose $R$ such that $\|y_k\|,\|y'_k\|\le R$ for every $Y,Y'\in K$, and put $M=\max_l\|z_l\|$. For each matching $\pi$, the difference of the corresponding squared costs satisfies
+$$
+\left|\frac1n\sum_k(\theta^T(y_k-z_{\pi(k)}))^2
+-\frac1n\sum_k(\theta^T(y'_k-z_{\pi(k)}))^2\right|
+\le\frac{2(R+M)}n\sum_k\|y_k-y'_k\|
+\le\frac{2(R+M)}{\sqrt n}\|Y-Y'\|_F.
+$$
+The same bound holds for the minima over $\pi$. Consequently $w_\theta$, $E_p$, and $E$ have a common Lipschitz constant $L$ on $K$, independently of $\theta$ and $p$.
+
+Choose a countable dense subset $D$ of $K$. For every $Y\in D$, the random variables $w_{\theta_i}(Y)$ are bounded and independent, so the strong law gives $E_p(Y)\to E(Y)$ almost surely. By countability, all these convergences hold simultaneously outside one null set.
+
+Fix an outcome outside that null set and $\varepsilon>0$. Compactness gives a finite $\delta$-net of $K$ with centers in $D$, where $2L\delta<\varepsilon/2$ (any positive $\delta$ works if $L=0$). For large $p$, the error at every center is less than $\varepsilon/2$. For any $Y\in K$, comparing it with a nearby center bounds its error by $\varepsilon/2+2L\delta<\varepsilon$. Thus convergence is uniform.
+
+The common Lipschitz bound upgrades a countable family of strong laws to uniform convergence, without a concentration inequality.
+
+### Proof 31 — Why local minima cannot lie on a matching boundary
+
+**Available from:** 2026-12-01
+
+**Source.** Tanguy, Flamary, and Delon, [*Properties of discrete Sliced Wasserstein losses*](https://arxiv.org/abs/2307.10352), Theorem 3.2. The following formulation explicitly assumes the nondegeneracy properties used in its proof.
+
+**Notation.** For $m=(m_1,\ldots,m_p)\in\mathfrak S_n^p$, put
+$$
+q_m(Y)=\frac1{np}\sum_{i=1}^p\sum_{k=1}^n
+\bigl(\theta_i^T y_k-\theta_i^T z_{m_i(k)}\bigr)^2,
+\qquad E_p(Y)=\min_m q_m(Y).
+$$
+Here the $\theta_i$ are fixed unit vectors and $Z=(z_1,\ldots,z_n)$ is fixed. Identifying $Y$ with a vector $y\in\mathbb R^{nd}$, write $q_m(y)=\frac12y^TBy-a_m^Ty+b$, where $B$ and $b$ do not depend on $m$.
+
+**Statement.** Assume that $B$ is positive definite and that $a_m\ne a_{m'}$ whenever $m\ne m'$. Prove that every local minimum of $E_p$ has a unique minimizing matching $m$. Show also that, on the open set where the minimizing matching is unique, local minima, zero-gradient points, and points minimizing their active quadratic coincide.
+
+**Proof.**
+
+Let $Y$ be a local minimum and let $m$ be an active matching: $E_p(Y)=q_m(Y)$. If $g=\nabla q_m(Y)\ne0$, then for small $t>0$,
+$$
+E_p\!\left(Y-t\frac g{\|g\|}\right)
+\le q_m\!\left(Y-t\frac g{\|g\|}\right)
+=E_p(Y)-t\|g\|+o(t)<E_p(Y),
+$$
+contradicting local minimality. Thus every active quadratic has gradient zero at $Y$.
+
+If two matchings $m,m'$ were active, their gradients would both vanish, so $By=a_m=a_{m'}$. The assumed distinctness forces $m=m'$. There is therefore a unique active matching.
+
+Because there are finitely many quadratics, a unique active matching remains active in a neighborhood of $Y$. On that neighborhood, $E_p=q_m$. Since $B$ is positive definite, $\nabla q_m(Y)=0$ holds exactly when $Y$ is the unique global minimizer of $q_m$; such a point is a local minimum of $E_p$. Conversely, any local minimum has zero gradient by the first part.
+
+The touching quadratic supplies a descent direction whenever its gradient is nonzero. The distinctness assumption is essential to this argument and is not automatic for arbitrary samples or repeated points in $Z$.
+
+### Proof 32 — A Lyapunov drift for noisy sliced-Wasserstein SGD
+
+**Available from:** 2026-12-01
+
+**Source.** Tanguy, Flamary, and Delon, [*Properties of discrete Sliced Wasserstein losses*](https://arxiv.org/abs/2307.10352), Proposition 4.2.
+
+**Notation.** Fix $Z=(z_1,\ldots,z_n)\in\mathbb R^{n\times d}$, $a\ge0$, and $0<\alpha_0<1$. Given $Y$, draw $\theta$ uniformly on $S^{d-1}$ and independently draw $\varepsilon\sim\mathcal N(0,I_{nd})$. Choose a permutation $\pi_\theta$ that matches the projections of $Y$ and $Z$ in sorted order, with a fixed tie-breaking rule, and set
+$$
+\varphi(Y,\theta)_k=\frac2n\theta\theta^T(y_k-z_{\pi_\theta(k)}),
+\qquad Y'=Y-\alpha\varphi(Y,\theta)+\alpha a\varepsilon.
+$$
+Let $P_\alpha V(Y)=\mathbb E[V(Y')\mid Y]$ and $V(Y)=\|Y\|_F^2$.
+
+**Statement.** Prove that there are constants $R>0$ and $C\ge0$, independent of $0<\alpha\le\alpha_0$, such that
+$$
+P_\alpha V(Y)\le V(Y)-\alpha\frac{2(1-\alpha_0)}{dn}\|Y\|_F^2
++C\alpha\mathbf1_{\{\|Y\|_F\le R\}}.
+$$
+
+**Proof.**
+
+Expanding the square and using the independence and centering of $\varepsilon$ gives
+$$
+P_\alpha V(Y)-V(Y)
+=\alpha^2a^2nd+\alpha^2\sum_k\mathbb E_\theta\|\varphi_k\|^2
+-2\alpha\sum_k\mathbb E_\theta[y_k^T\varphi_k].
+$$
+For fixed $Y$, let $\Theta_{k,l}$ be the set of directions for which $k$ is matched to $l$, and set $S_{k,l}=d\int_{\Theta_{k,l}}\theta\theta^T\,d\sigma(\theta)$. These sets partition the sphere for each $k$. By isotropy,
+$$
+\sum_lS_{k,l}=I,\qquad 0\preceq S_{k,l}\preceq I.
+$$
+Writing $M=\max_l\|z_l\|$, the squared-gradient term is bounded by
+$$
+\begin{aligned}
+\alpha^2\sum_k\mathbb E_\theta\|\varphi_k\|^2
+&=\frac{4\alpha^2}{dn^2}\sum_{k,l}(y_k-z_l)^TS_{k,l}(y_k-z_l)\\
+&\le\frac{4\alpha\alpha_0}{dn^2}
+\sum_{k,l}\bigl(\|y_k\|^2+2M\|y_k\|+M^2\bigr).
+\end{aligned}
+$$
+The linear term is
+$$
+-2\alpha\sum_k\mathbb E_\theta[y_k^T\varphi_k]
+=-\frac{4\alpha}{dn}\sum_k\|y_k\|^2
++\frac{4\alpha}{dn}\sum_{k,l}y_k^TS_{k,l}z_l.
+$$
+Its last term is bounded above by $\frac{4\alpha M}{d}\sum_k\|y_k\|$. Combining the bounds, including $\alpha^2a^2nd\le\alpha\alpha_0a^2nd$, yields
+$$
+P_\alpha V(Y)-V(Y)\le
+-\alpha\frac{4(1-\alpha_0)}{dn}\|Y\|_F^2+\alpha r(Y),
+$$
+where $r(Y)$ is bounded by a constant plus a constant times $\|Y\|_F$. Outside a sufficiently large ball, $r(Y)\le 2(1-\alpha_0)\|Y\|_F^2/(dn)$. On that ball, the excess over the desired negative quadratic bound is uniformly bounded. Choosing $C$ accordingly proves the drift inequality.
+
+The identity $\sum_lS_{k,l}=I$ produces the negative quadratic term despite the matching depending on the direction.
