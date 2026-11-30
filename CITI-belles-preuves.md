@@ -500,3 +500,414 @@ $$
 The sequence is not eventually stationary, so a sufficiently late $\tilde\Delta_{n_0}$ is nonzero. Iteration gives $\|\tilde\Delta_n\|_{\tilde A_\star}\ge c r^n$ for some $c>0$. Take logarithms, divide by $n$, use equivalence of norms, and let $r\uparrow\check\rho_\star$.
 
 **Why this is a beautiful proof.** Relative interior turns the previous variational inequality into an exact linear relation. Inverting that relation gives a lower rate bound, complementing the upper bound through the smallest generalized Rayleigh quotient.
+
+---
+
+## Further proofs from Baptiste's collection
+
+### Proof 15 — A stationary finite-memory method is cyclic if its first memory block repeats
+
+**Available from:** 2026-12-01
+
+**Source.** Goujaud, Dieuleveut, Taylor, [*Counter-examples in first-order optimization: a constructive approach*](https://arxiv.org/abs/2303.10503), Proposition 3.1.
+
+**Assumptions.** A stationary first-order method of memory $\ell$ generates its iterates by
+$$
+x_t=A\big((x_{t-s},\mathcal O(f)(x_{t-s}))_{s=1}^{\ell}\big),\qquad t\ge\ell,
+$$
+where the oracle is deterministic and $A$ does not depend on $t$.
+
+**Statement.** If, for some $K\ge2$, $x_t=x_{t+K}$ for $0\le t<\ell$, then $x_t=x_{t+K}$ for every $t\ge0$. The converse is immediate.
+
+**Proof.** Set $\tilde x_t=x_{t+K}$. For every $t\ge\ell$, stationarity and determinism imply
+$$
+\tilde x_t
+=A\big((x_{t+K-s},\mathcal O(f)(x_{t+K-s}))_{s=1}^{\ell}\big)
+=A\big((\tilde x_{t-s},\mathcal O(f)(\tilde x_{t-s}))_{s=1}^{\ell}\big).
+$$
+Thus $x$ and $\tilde x$ obey the same recurrence. They agree for $0\le t<\ell$ by assumption. Strong induction now gives $\tilde x_t=x_t$: if they agree at every earlier index, their $\ell$ inputs to the same map $A$ agree at index $t$. Hence $x_{t+K}=x_t$ for all $t$. $\square$
+
+**Why this is a beautiful proof.** An infinite periodicity condition reduces to just $\ell$ equalities. The whole argument is the uniqueness principle for a deterministic finite-memory recurrence; stationarity is precisely what lets the shifted sequence obey that same recurrence.
+
+### Proof 16 — A zero infimum yields a cycle (with a nontriviality caveat)
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Theorem 3.3.
+
+**Framework.** The paper reformulates its problem as minimizing $\langle u,v_{\rm obj}\rangle$ over a closed convex cone $C$ (the positive-semidefinite Gram matrices), subject to homogeneous inequalities $\langle u,v_i\rangle\ge0$ and an affine normalization $\langle u,v_{\rm aff}\rangle\ge1$. The equivalence with the original problem is admitted. The objective is nonnegative and represents a sum of squared cycle gaps.
+
+**Statement.** If the infimum is zero, a feasible cycle exists. The following compactness argument proves existence of a nonzero homogeneous feasible limit with zero objective; by itself it does not establish that the resulting cycle is nontrivial.
+
+**Proof.** Choose admissible $u_i$ with $\langle u_i,v_{\rm obj}\rangle\to0$. The normalization implies $u_i\ne0$ and, by Cauchy–Schwarz, $\|u_i\|\ge1/\|v_{\rm aff}\|$. Normalize $s_i=u_i/\|u_i\|$. Since $C$ is a cone, $s_i\in C$, and all homogeneous inequalities remain true. Moreover,
+$$
+0\le\langle s_i,v_{\rm obj}\rangle
+=\frac{\langle u_i,v_{\rm obj}\rangle}{\|u_i\|}
+\le \|v_{\rm aff}\|\langle u_i,v_{\rm obj}\rangle\longrightarrow0.
+$$
+The unit sphere is compact in finite dimension. A subsequence converges to $s$ with $\|s\|=1$. Closedness of $C$ and of the half-spaces preserves the homogeneous constraints, while continuity gives $\langle s,v_{\rm obj}\rangle=0$. Thus $s$ is nonzero and has zero cycle objective. The objective forces the first $\ell$ gaps to vanish, and Proof 15 propagates those equalities to a cycle.
+
+**Caveat.** The affine normalization is lost upon normalizing. A nonzero Gram matrix need not, without further argument, imply $\|x_1-x_0\|\ne0$. Thus the source's additional assertion that this is a nontrivial cycle is not justified by this compactness argument alone; the nontriviality step remains open here.
+
+**Why this is a beautiful proof.** Normalization turns a possibly unattained infimum into a compactness argument, linking an SDP value of zero to an exact zero-objective limit. The caveat is instructive too: compactness gives a nonzero vector, but the intended geometric nontriviality requires a separate normalization argument.
+
+### Proof 17 — Minimal memory for current-sum recurrences
+
+**Available from:** 2026-12-01
+
+**Source.** Vernimmen, Glineur, Goujaud and Taylor, *Limited-Memory First-Order Methods: Identification, Reconstruction, H-Duality and Application to Optimized Methods*, Theorem 2.5(ii). The construction is also given in Algorithm 1. The theorem is attributed to Woerdeman.
+
+**Setup.** Let $H\in\mathbb R^{N\times N}$ be lower triangular. A current-sum implementation with $r$ stored vectors has
+$$
+S_{k+1}=S_k+u_kb_k^\top,\quad S_0=0,\qquad
+x_{k+1}=x_k-\frac1{\bar L}(S_kc_k+d_ku_k).
+$$
+Expanding $S_k$ gives $H_{k,i}=c_k^\top b_i$ for $i<k$; the diagonal is unrestricted because $d_k=H_{k,k}$. Let $K_k=H_{k:N-1,\,0:k-1}$ and let $K_k^-$ omit its last column.
+
+**Statement.** Then
+$$
+r_{\rm sum}(H)=\sum_{k=1}^{N-1}\big(\operatorname{rank}K_k-\operatorname{rank}K_k^-\big).
+$$
+Each summand is zero or one; it is one exactly when the tail of column $i=k-1$ is not in the span of earlier column tails. Call such a column new, and let their number be $n$.
+
+**Proof.**
+
+**Upper bound.** Construct a matrix $C$ with one row per new column, processing columns $i=0,\ldots,N-2$. Maintain vectors $b_j$ so that
+$$
+C_{:,\,j+1:N-1}^{\top}b_j=H_{j+1:N-1,\,j}.
+\tag{*}
+$$
+If column $i$ is not new, express its tail as $\sum_{j<i}\omega_jH_{i+1:N-1,j}$ and set $b_i=\sum_{j<i}\omega_jb_j$; restricting (*) to the relevant rows proves the invariant. If it is new, append to $C$ the row $(0,\ldots,0,H_{i+1,i},\ldots,H_{N-1,i})$, extend earlier $b_j$ by zero, and set $b_i$ to the new coordinate vector. This establishes (*) for column $i$ without altering it for previous columns. At the end take $c_k=C_{:,k}$ and $d_k=H_{k,k}$. This realizes $H$ with $n$ stored vectors.
+
+**Lower bound.** In any $r$-vector realization, set $C_k=[c_k\ \cdots\ c_{N-1}]$. Then $K_k=C_k^\top[b_0\ \cdots\ b_{k-1}]$ and $K_k^-=C_k^\top[b_0\ \cdots\ b_{k-2}]$. A rank increase therefore requires $b_{k-1}$ to increase the span of the stored vectors. This can happen at most $r$ times in $\mathbb R^r$, so $n\le r$. The two bounds prove the formula. $\square$
+
+**Why this is a beautiful proof.** A global minimum-memory problem becomes a greedy, column-by-column construction. The same invariant gives an optimal implementation, while a simple dimension count proves that no smaller one can exist.
+
+### Proof 18 — H-duality preserves recurrence memory
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Proposition 2.4.
+
+**Setup.** A general $r$-memory recurrence has $S_{k+1}=S_kA_k+u_kb_k^\top$ and update $x_{k+1}=x_k-\bar L^{-1}(S_kc_k+d_ku_k)$. Expanding gives
+$$
+H_{k,i}=b_i^\top A_{i+1}\cdots A_{k-1}c_k\quad(i<k),\qquad H_{k,k}=d_k.
+\tag{5}
+$$
+The empty product is the identity. Define the anti-transpose by $H^A_{k,i}=H_{N-1-i,N-1-k}$.
+
+**Statement.** If $H$ has a realization with $r$ stored vectors, then so does $H^A$. Consequently $r(H^A)=r(H)$; current-sum memory is also preserved.
+
+**Proof.** Given a realization of $H$, define
+$$
+\tilde A_k=A_{N-1-k}^{\top},\quad
+\tilde b_k=c_{N-1-k},\quad
+\tilde c_k=b_{N-1-k},\quad
+\tilde d_k=d_{N-1-k}.
+$$
+The resulting recurrence has the same memory size. By (5), its coefficient for $i<k$ is
+$$
+\tilde H_{k,i}
+=c_{N-1-i}^{\top}A_{N-2-i}^{\top}\cdots A_{N-k}^{\top}b_{N-1-k}
+=b_{N-1-k}^{\top}A_{N-k}\cdots A_{N-2-i}c_{N-1-i}
+=H^A_{k,i}.
+$$
+The middle equality transposes a scalar; the last is (5) with reversed indices. The diagonal also matches, so $H^A$ has an $r$-memory realization. Applying the same argument to $(H^A)^A=H$ gives $r(H^A)=r(H)$. If $A_k=I$, the transformed recurrence also has identity state transitions, proving $r_{\rm sum}(H^A)=r_{\rm sum}(H)$. $\square$
+
+**Why this is a beautiful proof.** The H-dual is the same state-space system read backwards: storage and readout exchange, and the transition matrices are transposed and reversed. The inverse inequality follows immediately from the involution $(H^A)^A=H$.
+
+### Proof 19 — Gradient contraction in one dimension without a 2-cycle
+
+**Available from:** 2026-12-01
+
+**Source.** Meng, Goujaud, Orvieto and De Sa, [*Gradient Descent on Logistic Regression: Do Large Step-Sizes Work with Data on the Sphere?*](https://arxiv.org/abs/2507.11228), Appendix D, Proposition 3 and Corollary 1.
+
+**Assumptions.** Let $g:\mathbb R\to\mathbb R$ be $C^1$, strictly increasing, with unique zero $x^*$ and $g'(x^*)>0$. Its range is an open interval containing zero. Suppose, for some $\Lambda>0$,
+$$
+g^{-1}(q)-g^{-1}(-q)\ge\frac{2q}{\Lambda}
+\quad\text{whenever }\pm q\in\operatorname{Range}(g),
+\tag{H}
+$$
+and take $0<\eta<2/\Lambda$. Set $F(x)=x-\eta g(x)$.
+
+**Statement.** For $x\ne x^*$, $|g(F(x))|<|g(x)|$. The decrease is uniform on every compact set, and along any orbit $|g(x_t)|\le\rho^t|g(x_0)|$ for some $\rho<1$. If additionally $g'>0$ everywhere and $(g^{-1})'$ is convex, the conclusion holds whenever $0<\eta<2/g'(x^*)$.
+
+**Proof.** Suppose $x>x^*$ and $q=g(x)>0$. Since $F(x)<x$, strict monotonicity gives $g(F(x))<q$. To bound it below by $-q$, there is nothing to prove if $F(x)\ge x^*$. If $F(x)<x^*$ but $-q$ is outside the range, the range interval containing zero implies $g(F(x))>-q$. Otherwise put $x_-=g^{-1}(-q)$. By (H),
+$$
+x-x_-\ge2q/\Lambda>\eta q,
+$$
+so $F(x)=x-\eta q>x_-$ and again $g(F(x))>-q$. The case $x<x^*$ follows symmetrically. This proves strict contraction of $|g|$.
+
+For $x\ne x^*$ let $R(x)=|g(F(x))|/|g(x)|$. Taylor expansion at $x^*$ gives $R(x)\to|1-\eta g'(x^*)|$. Taking $q\downarrow0$ in (H) yields $g'(x^*)\le\Lambda$, so this limit is strictly below one. Extend $R$ continuously at $x^*$; its maximum on a compact set is some $\rho_I<1$. Finally, the strict decrease keeps the orbit in the compact interval between $x_0$ and the points at distance $\eta|g(x_0)|$ from $x^*$. Applying the compact bound there at every step proves geometric decay.
+
+If additionally $g'>0$ everywhere and $\phi=(g^{-1})'$ is convex, Jensen gives
+$$
+g^{-1}(q)-g^{-1}(-q)=\int_{-q}^{q}\phi(s)\,ds
+\ge2q\phi(0)=\frac{2q}{g'(x^*)}.
+$$
+Thus (H) holds with $\Lambda=g'(x^*)$, proving the stated criterion. $\square$
+
+**Why this is a beautiful proof.** The absence of a two-cycle is a geometric barrier: one step cannot cross past the point with the opposite gradient of equal magnitude. Convexity of the inverse derivative supplies exactly the step-size threshold, without requiring the iterates themselves to contract monotonically.
+
+### Proof 20 — Global convergence on the one-dimensional sphere
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Theorem 5 implying Theorem 1.
+
+**Assumptions.** Let $d=1$, all data satisfy $|x_i|=1$, and the logistic-regression problem be nonseparable. After absorbing labels, suppose there are $m,n\ge1$ observations of signs $+1,-1$. Put $N=m+n$, $p=m/N$, $\sigma(w)=(1+e^{-w})^{-1}$ and use step size $\eta=\gamma/\lambda^*$ with $0<\gamma<2$, where $\lambda^*=L''(w^*)$.
+
+**Statement.** Gradient descent converges globally to $w^*$, with geometric decay of $|L'(w_t)|$.
+
+**Proof.** The loss derivative simplifies to
+$$
+L'(w)=\frac1N[-m(1-\sigma(w))+n\sigma(w)]=\sigma(w)-p=:g(w).
+$$
+This is strictly increasing, has range $(-p,1-p)$ and unique zero $w^*=\sigma^{-1}(p)$. Its derivative at the zero is $\lambda^*=p(1-p)$, so the step satisfies $0<\eta<2/g'(w^*)$. For $s\in(-p,1-p)$,
+$$
+g^{-1}(s)=\log\frac{p+s}{1-p-s},\qquad
+\phi(s)=(g^{-1})'(s)=\frac1{p+s}+\frac1{1-p-s}.
+$$
+Both denominators are positive and $\phi''(s)=2/(p+s)^3+2/(1-p-s)^3>0$. The criterion in Proof 19 applies: $|g(w_t)|$ decays geometrically to zero. Continuity of $g^{-1}$ then gives $w_t=g^{-1}(g(w_t))\to g^{-1}(0)=w^*$. $\square$
+
+**Why this is a beautiful proof.** A global convergence theorem all the way up to the local stability threshold reduces to explicit convexity of a one-dimensional inverse derivative. Working with the gradient, rather than the possibly oscillating iterates, exposes the contraction.
+
+### Proof 21 — Propagating an activation approximation through a network
+
+**Available from:** 2026-12-01
+
+**Source.** Ferbach, Goujaud, Gidel and Dieuleveut, [*Proving Linear Mode Connectivity of Neural Networks via Optimal Transport*](https://arxiv.org/abs/2310.19103), Lemma 4.1.
+
+**Assumptions.** Suppose at layer $\ell$ there is an activation $\bar\phi^\ell$ constant on blocks of an equal-size partition, with
+$$
+\mathbb E\|\bar\phi^\ell\|^2\le\bar E_\ell m_\ell,\qquad
+\mathbb E\|\phi_A^\ell-\bar\phi^\ell\|^2,\quad
+\mathbb E\|\tilde\phi_B^\ell-\bar\phi^\ell\|^2,\quad
+\mathbb E\|\phi_{M_t}^\ell-\bar\phi^\ell\|^2\le E_\ell m_\ell.
+$$
+Assume the empirical row measures can be coupled in squared Wasserstein distance at expected cost at most $C_1$, the random weight matrices satisfy $\mathbb E\|WX\|^2\le C_2(m_{\ell+1}/m_\ell)\|X\|^2$, and $\sigma$ is 1-Lipschitz with $\sigma(0)=0$.
+
+**Statement.** The same approximation property holds at the next layer with
+$$
+\bar E_{\ell+1}=C_2\bar E_\ell,\qquad
+E_{\ell+1}=2C_2E_\ell+2C_1\tilde m_\ell\bar E_\ell.
+$$
+
+**Proof.** For empirical measures with equal weights, optimal transport can be realized by a permutation: a linear cost over the Birkhoff polytope attains its minimum at a permutation matrix. Repeat each of the $\tilde m_{\ell+1}$ target rows equally often to lift the coupling to a matrix $W_{\tilde m}$ with repeated rows. The expected squared Frobenius discrepancy from each network's block-summed weights is at most $C_1m_{\ell+1}$. The repeated rows define the next partition. Set $\bar\phi^{\ell+1}=\sigma(W_{\tilde m}\bar\phi^\ell)$; it is constant on the new blocks.
+
+Since $|\sigma(u)|\le|u|$, the weight-moment bound gives $\mathbb E\|\bar\phi^{\ell+1}\|^2\le C_2\bar E_\ell m_{\ell+1}$. For network $A$, Lipschitzness and $(a+b)^2\le2a^2+2b^2$ yield
+$$
+\|\phi_A^{\ell+1}-\bar\phi^{\ell+1}\|^2
+\le2\|W_A(\phi_A^\ell-\bar\phi^\ell)\|^2
++2\|(W_A-W_{\tilde m})\bar\phi^\ell\|^2.
+$$
+The first expected term is at most $2C_2E_\ell m_{\ell+1}$. As $\bar\phi^\ell$ is block-constant, write its block values as $\phi'$, so $\|\phi'\|^2=(\tilde m_\ell/m_\ell)\|\bar\phi^\ell\|^2$. The second expected term is bounded by the squared Frobenius discrepancy times $\|\phi'\|^2$, hence by $2C_1\tilde m_\ell\bar E_\ell m_{\ell+1}$. The same estimate holds for the permuted network. For the interpolated network use convexity of squared norm:
+$$
+\|W_{M_t}\phi_{M_t}^\ell-W_{\tilde m}\bar\phi^\ell\|^2
+\le t\|W_A\phi_{M_t}^\ell-W_{\tilde m}\bar\phi^\ell\|^2
++(1-t)\|\tilde W_B\phi_{M_t}^\ell-W_{\tilde m}\bar\phi^\ell\|^2.
+$$
+The same bounds apply uniformly in $t$, proving the recurrence. $\square$
+
+**Caveats.** The source leaves implicit the lift from block-summed weights to $W_{\tilde m}$ outside the Gaussian case, independence needed when factoring expectations across layers, and divisibility of block sizes. These are assumptions behind the reconstruction above.
+
+**Why this is a beautiful proof.** A common, lower-width “ghost” network mediates between two large networks. Optimal transport aligns its rows, and a simple Lipschitz estimate propagates the approximation layer by layer; convexity handles every point on the interpolating path.
+
+### Proof 22 — A loss barrier along the linear path between networks
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Theorem 5.2, proof in Appendix B.8.
+
+**Assumptions.** Use the activation approximation from the preceding result at the last hidden layer, with $\bar E_L=1$ and $E_L=\varepsilon^2$. Assume the last layer is linear, its weight moment bound has $C_2=1$, and the loss is convex and 1-Lipschitz in its prediction. The cited approximation lemma and Gaussian initialization estimates are admitted.
+
+**Statement.** For each fixed $t\in[0,1]$, with probability at least $1-\delta_Q$ over networks $A,B$,
+$$
+\mathbb E_P L(\hat f_{M_t}(x),y)
+\le t\,\mathbb E_PL(\hat f_A(x),y)
++(1-t)\,\mathbb E_PL(\hat f_B(x),y)
++\frac{2\varepsilon\sqrt{m_{L+1}}}{\delta_Q}.
+$$
+This reconstruction gives constant $2$; the source's displayed constants are ambiguous. The probability assertion is for each fixed $t$, not simultaneously for all $t$.
+
+**Proof.** Permuting hidden units leaves $B$'s function unchanged. Let $\Delta_t=f_{M_t}-tf_A-(1-t)f_B$. Linearity of the last layer gives
+$$
+\Delta_t=tW_A^{L+1}(\phi_{M_t}^L-\phi_A^L)
++(1-t)\tilde W_B^{L+1}(\phi_{M_t}^L-\tilde\phi_B^L).
+$$
+Convexity of squared norm, the weight moment bound, and the common activation approximation imply
+$$
+\mathbb E\|\Delta_t\|^2\le4\varepsilon^2m_{L+1},
+\qquad \mathbb E\|\Delta_t\|\le2\varepsilon\sqrt{m_{L+1}}.
+$$
+For $Z_t(A,B)=\mathbb E_{x\sim P}\|\Delta_t\|$, Markov's inequality gives $Z_t\le2\varepsilon\sqrt{m_{L+1}}/\delta_Q$ except on an event of probability at most $\delta_Q$. Finally, Lipschitzness and convexity of the loss yield
+$$
+L(f_{M_t},y)\le L(tf_A+(1-t)f_B,y)+\|\Delta_t\|
+\le tL(f_A,y)+(1-t)L(f_B,y)+\|\Delta_t\|.
+$$
+Taking expectations proves the claim. $\square$
+
+**Why this is a beautiful proof.** Once hidden activations are aligned, the output error is controlled by a second-moment estimate and the last layer's linearity. Convexity and Lipschitzness of the loss then turn this small prediction error directly into a loss barrier bound.
+
+### Proof 23 — The generic dual certificate for first-order optimization
+
+**Available from:** 2026-12-01
+
+**Source.** Goujaud, Dieuleveut and Taylor, [*On Fundamental Proof Structures in First-Order Optimization*](https://arxiv.org/abs/2310.02015), Section 4.1.
+
+**Setup.** In a Gram-matrix formulation, let $F$ and $G\succeq0$ satisfy the initial bound $\langle F,v_I\rangle+\langle G,M_I\rangle\le R^2$, class inequalities $\langle F,v_F^{(k)}\rangle+\langle G,M_F^{(k)}\rangle\le0$, and algorithm equalities $\langle F,v_A^{(l)}\rangle+\langle G,M_A^{(l)}\rangle=0$. Suppose $\tau\ge0$, $\lambda_F^{(k)}\ge0$, and
+$$
+v_P-\tau v_I-\sum_k\lambda_F^{(k)}v_F^{(k)}-\sum_l\lambda_A^{(l)}v_A^{(l)}=0,
+$$
+$$
+N:=M_P-\tau M_I-\sum_k\lambda_F^{(k)}M_F^{(k)}
+-\sum_l\lambda_A^{(l)}M_A^{(l)}\preceq0.
+$$
+The multipliers for equality constraints may have either sign.
+
+**Statement.** Under these conditions, the performance $\langle F,v_P\rangle+\langle G,M_P\rangle$ is at most $\tau R^2$.
+
+**Proof.** Subtract $\tau$ times the initial expression and the indicated multiplier-weighted constraints from the performance expression. The vector part vanishes, leaving
+$$
+\Delta=\langle G,N\rangle
+=\operatorname{tr}(G^{1/2}NG^{1/2})\le0,
+$$
+since congruence preserves negative semidefiniteness. Recover performance by adding back the subtracted terms. The initial contribution is at most $\tau R^2$, each class contribution is nonpositive, and each algorithm contribution is zero. Therefore performance is at most $\tau R^2$. $\square$
+
+**Why this is a beautiful proof.** Weak duality becomes a proof recipe: take a nonnegative combination of available inequalities and leave a negative-semidefinite Gram residual. The multipliers make explicit which assumptions the convergence argument actually needs.
+
+### Proof 24 — Exact line search for strongly convex smooth functions
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Section 5; result attributed to De Klerk, Glineur and Taylor, Theorem 1.2.
+
+**Assumptions.** Let $0<\mu<L$ and $f\in\mathcal F_{\mu,L}$. Set $x_1=\arg\min_{x\in x_0+\mathbb R\nabla f(x_0)}f(x)$ and $\tau=((L-\mu)/(L+\mu))^2$. The case $\mu=L$ is immediate. We use the necessary smooth/strongly-convex interpolation inequalities of Taylor, Hendrickx and Glineur.
+
+**Statement.** Then
+$$
+f(x_1)-f_\star\le\tau(f(x_0)-f_\star).
+$$
+
+**Proof.** Write $s=L+\mu$, $d=L-\mu$, $a=\mu L/(2d)$, $f_i=f(x_i)$, $g_i=\nabla f(x_i)$, and $g_\star=0$. The interpolation inequalities are
+$$
+C_{ij}:=f_j-f_i+\langle g_j,x_i-x_j\rangle
++\Phi(x_i-x_j,g_i-g_j)\le0,
+\quad
+\Phi(u,h)=\frac{\|h\|^2}{2L}+a\|u-h/L\|^2.
+$$
+Exact line-search optimality gives $\langle g_1,g_0\rangle=0$ and $\langle g_1,x_1-x_0\rangle=0$. Take
+$$
+S=\lambda_1C_{\star0}+\lambda_2C_{\star1}+\lambda_3C_{01}
++\frac2s\langle g_1,g_0\rangle+\langle g_1,x_1-x_0\rangle,
+$$
+where $\lambda_1=2\mu d/s^2$, $\lambda_2=2\mu/s$, $\lambda_3=d/s$. Then $S\le0$. Collecting function values gives
+$$
+S=(f_1-f_\star)-\tau(f_0-f_\star)+Q,
+$$
+where, after translating $x_\star=0$, expansion of $\Phi$ and completion of squares yields
+$$
+Q=A\|w_a\|^2+C\langle w_a,w_b\rangle+B\|w_b\|^2,
+$$
+with
+$$
+w_a=x_1-x_0+\frac2s g_0,\quad
+w_b=g_1-\frac{2\mu L}{s}x_1+\frac{d^2}{s^2}g_0,
+\quad A=\frac{\mu L(L+3\mu)}{2s^2},\ B=\frac1{2d},\ C=\frac\mu s.
+$$
+Indeed, coefficient comparison gives this identity, and
+$$
+AB-\frac{C^2}{4}=\frac{\mu}{4d}>0.
+$$
+Thus $Q=A\|w_a+\frac C{2A}w_b\|^2+(B-\frac{C^2}{4A})\|w_b\|^2\ge0$. Since $S\le0$, the claimed bound follows. $\square$
+
+**Why this is a beautiful proof.** SDP-derived interpolation multipliers reduce the rate bound to a single positive quadratic form. Completing two squares certifies the exact rate and reveals why the proof is tight.
+
+### Proof 25 — Proximal-point bounds on residual and objective value
+
+**Available from:** 2026-12-01
+
+**Source.** Thomsen, Upadhyaya, Goujaud, Dieuleveut and Taylor, [*Finding Simple Proofs for First-Order Optimization*](https://arxiv.org/abs/2607.08753), Theorem 2.
+
+**Assumptions.** Let $F$ be proper, closed and convex, with minimizer $x_\star$. Let $B\succ0$, $\|x\|_B^2=\langle Bx,x\rangle$, and let $x_k$ minimize $F(x)+\|x-x_{k-1}\|_B^2/(2\alpha_k)$ for $\alpha_k>0$. Define $g_k=B(x_{k-1}-x_k)/\alpha_k\in\partial F(x_k)$, $A_k=\sum_{i=1}^k\alpha_i$, and $\|x_0-x_\star\|_B\le\Delta_0$.
+
+**Statement.** For every $N\ge1$,
+$$
+\|g_N\|_{B^{-1}}\le\frac{\Delta_0}{A_N},
+\qquad F(x_N)-F_\star\le\frac{\Delta_0^2}{4A_N}.
+$$
+
+**Proof.** For $g_j\in\partial F(x_j)$ define nonnegative convexity gaps
+$$
+C_{i,j}=F(x_i)-F(x_j)-\langle g_j,x_i-x_j\rangle,\quad
+C_{\star,j}=F_\star-F(x_j)-\langle g_j,x_\star-x_j\rangle.
+$$
+Use the potential
+$$
+V_k=\|x_k-x_\star\|_B^2+2A_k(F(x_k)-F_\star)+A_k^2\|g_k\|_{B^{-1}}^2.
+$$
+The identity $x_{k-1}-x_k=\alpha_kB^{-1}g_k$ gives $V_1\le\|x_0-x_\star\|_B^2$. For $k\ge1$, set $A=A_k$, $a=\alpha_{k+1}$, $h=g_{k+1}$. Expanding squared distances and using $F(x_k)-F(x_{k+1})=C_{k,k+1}+a\|h\|_{B^{-1}}^2$ gives
+$$
+V_k-V_{k+1}=2aC_{\star,k+1}+2AC_{k,k+1}
++A^2(\|g_k\|_{B^{-1}}^2-\|g_{k+1}\|_{B^{-1}}^2).
+$$
+The gradient-norm difference has no sign, but
+$$
+\|g_k\|_{B^{-1}}^2-\|g_{k+1}\|_{B^{-1}}^2
+=\|g_k-g_{k+1}\|_{B^{-1}}^2
++\frac2a(C_{k,k+1}+C_{k+1,k}).
+$$
+Substitution expresses $V_k-V_{k+1}$ as a sum of nonnegative convexity gaps and a squared norm; hence $V_N\le V_1\le\Delta_0^2$. The residual bound follows from the last term of $V_N$. Also convexity and Young's inequality imply
+$$
+2A_N(F(x_N)-F_\star)
+\le\|x_N-x_\star\|_B^2+A_N^2\|g_N\|_{B^{-1}}^2,
+$$
+so $4A_N(F(x_N)-F_\star)\le V_N\le\Delta_0^2$. $\square$
+
+**Why this is a beautiful proof.** One potential proves both a residual bound and an objective bound. The apparently unsigned change in gradient norm is converted into convexity gaps plus a square, exposing the exact mechanism behind monotonicity.
+
+### Proof 26 — An operator estimate for accelerated proximal point
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Lemma 1.
+
+**Assumptions.** Let $H$ be a real Hilbert space, $M:H\rightrightarrows H$ maximal monotone, and $x_\star\in\operatorname{zer}M$. For $\beta>0$, start with $x_0=y_0=y_{-1}$ and iterate
+$$
+x_{k+1}=(\mathrm{Id}+\beta M)^{-1}(y_k),\quad
+y_{k+1}=x_{k+1}+\frac{k}{k+2}(x_{k+1}-x_k)-\frac{k}{k+2}(x_k-y_{k-1}).
+$$
+Put $r_k=y_{k-1}-x_k$.
+
+**Statement.** For every $N\ge1$,
+$$
+\langle x_N-x_\star,y_{N-1}-x_N\rangle
+\le\frac{\|y_0-x_\star\|^2}{4N}.
+$$
+
+**Proof.** Set $z=y_0-x_\star$, $d_k=x_k-x_\star$, and $A_k=\sum_{\ell=1}^k\ell r_\ell$. Induction in the update gives
+$$
+y_k=y_0-\frac2{k+1}A_k,\qquad
+x_k=y_0-\frac2kA_{k-1}-r_k\quad(k\ge1).
+$$
+Define $V_k=k\langle d_k,r_k\rangle+\|kr_k-z/2\|^2$. Substitution of the explicit iterates gives
+$$
+V_k=\frac14\|z\|^2-F_k,\qquad
+F_k=2\langle A_{k-1},r_k\rangle-k(k-1)\|r_k\|^2,
+$$
+and directly $V_1=\|z\|^2/4$. For $k\ge2$, the same iterate identities give
+$$
+k(k-1)(x_{k-1}-x_k)=k(k-1)(r_{k-1}+r_k)-2A_{k-1}.
+$$
+Taking the inner product with $r_{k-1}-r_k$ and using $A_{k-2}=A_{k-1}-(k-1)r_{k-1}$ yields
+$$
+F_k-F_{k-1}=k(k-1)\langle x_{k-1}-x_k,r_{k-1}-r_k\rangle.
+$$
+The resolvent relation gives $q_k=r_k/\beta\in Mx_k$. Consequently
+$$
+V_k-V_{k-1}
+=-\beta k(k-1)\langle x_{k-1}-x_k,q_{k-1}-q_k\rangle\le0
+$$
+by monotonicity of $M$. Therefore $V_N\le\|z\|^2/4$. Dropping the nonnegative square in $V_N$ proves the assertion. $\square$
+
+**Why this is a beautiful proof.** A complicated inertial recurrence hides an exact potential decrement. Once the iterates are written explicitly, monotonicity is the only property of the operator needed, and the constant $1/(4N)$ comes directly from the initial potential.

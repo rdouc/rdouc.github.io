@@ -143,10 +143,13 @@ test('the CITI page uses its own collection and reveals the first proof only the
   assert.deepEqual(vue.fichiersDemandes, ['CITI-belles-preuves.md']);
   assert.equal(vue.elements['statut-preuve'].textContent, '');
   const premieres = vue.extrairePreuves();
-  assert.equal(premieres.length, 14);
+  assert.equal(premieres.length, 26);
   for (const preuve of premieres) {
     assert.match(preuve.complet, /\*\*Why this is a beautiful proof\.\*\*/);
     assert.doesNotMatch(preuve.enonce, /\*\*Proof\.\*\*|Why this is a beautiful proof/);
+  }
+  for (const preuve of premieres.filter(({ numero }) => numero >= 15)) {
+    assert.equal(preuve.disponible, '2026-12-01');
   }
   const premiere = numero(vue.elements['enonce-jour'].innerHTML);
   assert.match(vue.elements['preuve-hier'].innerHTML, /first solution will be available tomorrow/);
