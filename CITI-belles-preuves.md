@@ -911,3 +911,77 @@ $$
 by monotonicity of $M$. Therefore $V_N\le\|z\|^2/4$. Dropping the nonnegative square in $V_N$ proves the assertion. $\square$
 
 **Why this is a beautiful proof.** A complicated inertial recurrence hides an exact potential decrement. Once the iterates are written explicitly, monotonicity is the only property of the operator needed, and the constant $1/(4N)$ comes directly from the initial potential.
+
+### Proof 27 — A rational minimum as a linear optimization problem over measures
+
+**Available from:** 2026-12-01
+
+**Source.** Castella, Pesquet and Marmin, [*Rational Optimization for Nonlinear Reconstruction with Approximate $\ell_0$ Penalization*](https://arxiv.org/abs/1808.00724), Equations (6)–(10), Section III.
+
+**Assumptions.** Let $K\subset\mathbb R^T$ be compact and let $f$ be lower semicontinuous on $K$. Write
+$$
+f^\star=\inf_{x\in K}f(x),\qquad
+(f^\star)_{\rm gpm}=\inf_{\mu\in\mathcal P(K)}\int_K f\,d\mu,
+$$
+where $\mathcal P(K)$ is the set of Borel probability measures on $K$.
+
+**Statement.** We have $(f^\star)_{\rm gpm}=f^\star$. If, in addition, $f=p/q$ for polynomials $p,q$ with $q>0$ on $K$, then
+$$
+f^\star=\inf_{\nu\in\mathcal M(K)}
+\left\{\int_Kp\,d\nu:\ \int_Kq\,d\nu=1\right\},
+$$
+where $\mathcal M(K)$ denotes finite positive Borel measures on $K$.
+
+**Proof.** Since $f(x)\ge f^\star$ on $K$, every probability measure satisfies $\int f\,d\mu\ge f^\star$, so $(f^\star)_{\rm gpm}\ge f^\star$. Lower semicontinuity on a compact set ensures that $f$ attains its minimum at some $x^\star$. The Dirac measure $\delta_{x^\star}$ is a probability measure and satisfies $\int f\,d\delta_{x^\star}=f^\star$, proving the reverse inequality.
+
+Now suppose $f=p/q$ with $q>0$ on $K$. Since $q$ is continuous and positive on a compact set, $1/q$ is bounded and positive. Map each probability measure $\mu$ to the finite positive measure $\nu$ defined by $d\nu=d\mu/q$. Then
+$$
+\int_Kp\,d\nu=\int_K\frac pq\,d\mu,\qquad
+\int_Kq\,d\nu=\mu(K)=1.
+$$
+Conversely, from any finite positive $\nu$ satisfying $\int q\,d\nu=1$, define $d\mu=q\,d\nu$. This is a probability measure and recovers $\nu=d\mu/q$. The correspondence is bijective, and the two optimization problems have the same value. $\square$
+
+**Why this is a beautiful proof.** A minimum is realized by a point mass, while a change of measure removes the denominator of a rational function. Together, these elementary ideas turn rational optimization into a linear optimization problem over measures.
+
+### Proof 28 — Moment and localizing matrices are positive semidefinite
+
+**Available from:** 2026-12-01
+
+**Source.** Same article, Equations (14)–(20), Section III.
+
+**Assumptions.** Let $\nu$ be a finite positive measure supported on the compact semialgebraic set $K=\{x:g_i(x)\ge0\}$. Define moments $y_\alpha=\int_Kx^\alpha\,d\nu$. For a polynomial $p(x)=\sum_{|\alpha|\le k}p_\alpha x^\alpha$, let $\mathbf p$ be its coefficient vector and define
+$$
+[M_k(y)]_{\alpha,\beta}=y_{\alpha+\beta},\qquad
+[M_k^{g_i}(y)]_{\alpha,\beta}
+=\sum_\gamma (g_i)_\gamma y_{\gamma+\alpha+\beta}.
+$$
+Assume the indices are chosen so the required moments exist.
+
+**Statement.** For every such $p$, $M_k(y)\succeq0$ and $M_k^{g_i}(y)\succeq0$. Also, if $K=[\underline B,\overline B]^T$ is a box, its defining polynomials satisfy the Archimedean compactness condition A1.
+
+**Proof.** Expanding the square and integrating gives
+$$
+\int_Kp(x)^2\,d\nu
+=\sum_{\alpha,\beta}p_\alpha p_\beta y_{\alpha+\beta}
+=\mathbf p^\top M_k(y)\mathbf p\ge0.
+$$
+Since this holds for every coefficient vector $\mathbf p$, $M_k(y)\succeq0$. Similarly, writing $g_i(x)=\sum_\gamma(g_i)_\gamma x^\gamma$,
+$$
+\int_Kg_i(x)p(x)^2\,d\nu
+=\sum_{\alpha,\beta,\gamma}(g_i)_\gamma p_\alpha p_\beta
+y_{\gamma+\alpha+\beta}
+=\mathbf p^\top M_k^{g_i}(y)\mathbf p\ge0,
+$$
+because $g_i\ge0$ on the support. Thus each localizing matrix is positive semidefinite as well.
+
+For the box, let $g_t(x)=(x_t-\underline B)(\overline B-x_t)$ and $u=\frac{\underline B+\overline B}{2}\mathbf1$. Completing the square gives
+$$
+g_t(x)=\left(\frac{\overline B-\underline B}{2}\right)^2-(x_t-u_t)^2,
+\qquad
+\sum_{t=1}^Tg_t(x)
+=T\left(\frac{\overline B-\underline B}{2}\right)^2-\|x-u\|^2.
+$$
+The constant $0$ and each constant polynomial $1$ are sums of squares. Hence the set where $0+\sum_t1\cdot g_t(x)\ge0$ is the closed ball centered at $u$ with radius $\sqrt T(\overline B-\underline B)/2$, which is compact. This verifies A1. $\square$
+
+**Why this is a beautiful proof.** Positivity of a measure becomes a semidefinite constraint through the identity $\int p^2\,d\nu=\mathbf p^\top M_k(y)\mathbf p$. For a box, the required compactness certificate is just a sum of completed squares.
+

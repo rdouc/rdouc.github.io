@@ -143,7 +143,7 @@ test('the CITI page uses its own collection and reveals the first proof only the
   assert.deepEqual(vue.fichiersDemandes, ['CITI-belles-preuves.md']);
   assert.equal(vue.elements['statut-preuve'].textContent, '');
   const premieres = vue.extrairePreuves();
-  assert.equal(premieres.length, 26);
+  assert.equal(premieres.length, 28);
   for (const preuve of premieres) {
     assert.match(preuve.complet, /\*\*Why this is a beautiful proof\.\*\*/);
     assert.doesNotMatch(preuve.enonce, /\*\*Proof\.\*\*|Why this is a beautiful proof/);
