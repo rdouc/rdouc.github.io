@@ -215,6 +215,8 @@ W_\rho(P^n(x_\star,\cdot),\pi)=a^nD.
 $$
 For the upper bound, construct a coupling as follows: with probability $1-a^n$, take two equal copies with distribution $\pi$; with probability $a^n$, take $x_\star$ and a random variable with distribution $\pi$. Its expected cost is $a^nD$. For the lower bound, the function $y\mapsto\rho(x_\star,y)$ is 1-Lipschitz. For any coupling $(U,V)$ of the two distributions, $\mathbb E[\rho(U,V)]\ge|\mathbb E[\rho(x_\star,U)]-\mathbb E[\rho(x_\star,V)]|=a^nD$. The bounds coincide. There was no need to assume the existence of an optimal coupling.
 
+**Why this is a beautiful proof.** At the point where the target-to-proposal ratio is largest, an accepted proposal already has exactly the target distribution. This turns the entire evolution into an explicit mixture and makes even the Wasserstein distance exactly computable.
+
 ### Proof 6 — Perturbing a measure without losing its spectral gap
 
 **Available from:** 2026-11-30
@@ -265,6 +267,8 @@ For the upper bound, use the other two inequalities. Taking the infimum over the
 #### Takeaway
 The normalization constant $Z$, unknown a priori, cancels in the ratio of energy to variance. The proof relies on two simultaneous changes of measure: flows are compared using the minimum of the two weights, and variances using their variational formula. Note that this is the **right** spectral gap, not automatically the absolute spectral gap, which also controls spectral values near $-1$.
 
+**Why this is a beautiful proof.** Comparing both the accepted flows and the variances makes the unknown normalizing constant disappear. The result translates a simple bound on the perturbation into a quantitative comparison of spectral gaps.
+
 ### Proof 7 — From a weak Poincaré inequality to a polynomial rate
 
 **Available from:** 2026-11-30
@@ -310,6 +314,8 @@ This is the claimed rate. The idea is to choose the free parameter $s$ at each s
 #### Comparison with the classical Poincaré inequality
 If we have directly $v_n\le C_0(v_n-v_{n+1})$, the same calculation gives $v_{n+1}\le(1-C_0^{-1})v_n$ and a geometric rate. By contrast, the weak inequality allows an oscillation remainder, so optimizing yields a subgeometric rate. The Markov property, through $\operatorname{osc}(T^nf)\le B$, prevents this remainder from growing over time.
 
+**Why this is a beautiful proof.** Choosing the free parameter in terms of the current energy turns an abstract weak inequality into a concrete recurrence. Solving that recurrence reveals how a polynomial convergence rate emerges without reversibility.
+
 ### Proof 8 — Strong convergence without uniform operator convergence
 
 **Available from:** 2026-11-30
@@ -345,6 +351,8 @@ $$
 First choose $M$ to make the first term arbitrarily small, then let $n$ tend to infinity for the second. This proves the statement.
 #### Why does the strong/uniform distinction matter?
 Consider the Hilbert space $\ell^2(\mathbb N)$ and the operator $Ae_k=(1-1/k)e_k$. For each fixed vector $x$, the series $\sum_k(1-1/k)^{2n}|x_k|^2$ tends to zero by dominated convergence, so $A^nx\to0$. Yet $\|A^n\|=1$ for every $n$, since the factors $(1-1/k)^n$ approach $1$ as $k\to\infty$. This is an abstract operator, not necessarily a Markov kernel: it simply shows that strong convergence alone does not establish a spectral gap.
+
+**Why this is a beautiful proof.** The argument first proves convergence for bounded functions, then extends it to all of $L^2$ using truncation and the Markov contraction. The diagonal-operator example makes the distinction between convergence for each function and uniform convergence especially vivid.
 
 ### Proof 9 — Averaging over symmetries: contraction can only help
 
@@ -389,6 +397,8 @@ $$
 Thus, averaging over a larger group can improve, but never worsen, this measure. This says nothing about the computational cost of averaging or whether the improvement is strict in every problem.
 #### Two-state example
 On $\{0,1\}$ with uniform $\pi$, take $P(0,0)=P(1,1)=p$ and $P(0,1)=P(1,0)=1-p$. The centered space is spanned by $f=(1,-1)$ and $Pf=(2p-1)f$. If $G$ contains the identity and the swap of the two states, then $Qf=0$: on the centered space, $QPQ=0$. The multiplicative gap increases from $1-|2p-1|$ to $1$.
+
+**Why this is a beautiful proof.** Averaging over a group becomes an orthogonal projection. Once this is recognized, the improvement follows from the elementary fact that placing a contraction on either side of an operator cannot increase its norm.
 
 ### Proof 10 — Poisson telescoping constructs a martingale
 
@@ -441,6 +451,8 @@ Finally, the martingale differences are stationary and ergodic whenever the chai
 #### The subtle point
 In Theorem 2.1 of [4], the solution $u$ may not belong to $L^2(\pi)$, or even to $L^1(\pi)$. If it is finite almost surely, stationarity gives $u(X_n)/\sqrt n\to0$ in probability; but one must then separately justify that the increment $D_{k+1}$ belongs to $L^2$. This is precisely one of the difficulties resolved by [4]. The proof above does not claim to establish that general theorem.
 
+**Why this is a beautiful proof.** The Poisson equation splits a dependent sum into a martingale and a telescoping boundary term. The boundary becomes negligible at the central-limit scale, revealing the variance through a conditional variance identity.
+
 ### Proof 11 — Why a Metropolis kernel is reversible
 
 **Available from:** 2026-11-30
@@ -468,6 +480,8 @@ $$
 The right-hand side is unchanged when $x$ and $y$ are exchanged, so the accepted flows are symmetric. Rejections form a measure supported on the diagonal $(x,x)$, which is also symmetric. Thus the full flow $\pi(dx)P(x,dy)$ is symmetric, which is exactly reversibility. Integrating over the first coordinate gives $\pi P=\pi$.
 The beauty of this identity is that although the acceptance ratio may look complicated, multiplying it by the proposed flow reduces it to a minimum. The algorithm retains only the part common to the proposed flows in both directions.
 
+**Why this is a beautiful proof.** Multiplying the acceptance probability by the proposed flow turns a complicated ratio into the minimum of the two opposite flows. Symmetry, and hence reversibility, is then visible at a glance.
+
 ### Proof 12 — A Metropolis kernel with a fixed proposal is Feller
 
 **Available from:** 2026-11-30
@@ -490,6 +504,8 @@ $$
 Take a sequence $x_j\to x$. For each $y$, $\alpha(x_j,y)\to\alpha(x,y)$ and $|\alpha(x_j,y)|\le1$. The integrands are dominated by $\|f\|_\infty q(y)$ and $q(y)$, respectively, both of which are integrable. The dominated convergence theorem therefore gives convergence of both integrals. Since $f(x_j)\to f(x)$, we obtain $Pf(x_j)\to Pf(x)$. Finally, $|Pf|\le\|f\|_\infty$ since $P$ is a probability kernel.
 The proof separates the two mechanisms of the algorithm: accepted moves and rejections that stay in place. In particular, it avoids assuming without verification that the rejection probability is continuous: here this continuity follows from the second application of dominated convergence.
 
+**Why this is a beautiful proof.** Splitting the transition into acceptance and rejection exposes exactly what must be continuous. The same dominated convergence argument controls both pieces, including the otherwise easily overlooked rejection probability.
+
 ### Proof 13 — Stopping times: a submartingale exit bound
 
 **Available from:** 2026-11-30
@@ -509,6 +525,8 @@ $$
 #### Proof
 For every $n$, the submartingale property gives $\mathbb E_z[Z_{n\wedge\tau}]\ge z$. Since $Z_{n\wedge\tau}\in[a,b]$ and $\tau<\infty$ almost surely, dominated convergence allows us to pass to the limit: $\mathbb E_z[Z_\tau]\ge z$. If $p=\mathbb P_z(Z_\tau=b)$, then $Z_\tau$ takes only the values $a$ and $b$, so $\mathbb E_z[Z_\tau]=bp+a(1-p)$. Rearranging gives $p\ge(z-a)/(b-a)$.
 This reasoning shows why a positive gap between the initial value and the lower level forces a certain chance of exiting through the upper boundary. In [7], the argument must also control the value when the process overshoots the upper threshold; an overshoot bound is essential and must not be ignored when jumps are possible.
+
+**Why this is a beautiful proof.** A submartingale inequality for the stopped process becomes a bound on an exit probability because the terminal value has only two possible values. The proof turns a pathwise question into a single expectation.
 
 ### Proof 14 — The Cesàro formula for variances
 
@@ -532,6 +550,8 @@ Also show that if $B_m\to B\in\mathbb R$, then $\operatorname{Var}(S_n)/n\to B$.
 
 To verify the first equality, expand the square. There are $n$ diagonal covariance terms, each equal to $\gamma_0$. For each lag $k\ge1$, there are exactly $n-k$ pairs $(i,i+k)$, each appearing twice in the square. For the second equality, the covariance $\gamma_k$ appears in $B_k,B_{k+1},\ldots,B_{n-1}$, that is, $n-k$ times.
 If $B_m\to B\in\mathbb R$, the Cesàro theorem therefore gives $\operatorname{Var}(S_n)/n\to B$. To see this directly, split the average into its first $M$ terms and the remainder. For fixed $M$, the contribution of the first $M$ differences $(B_m-B)$ divided by $n$ tends to zero; for sufficiently large $M$, all remaining differences are uniformly small. It is important not to reverse the reasoning: convergence of the Cesàro means does not in general guarantee convergence of the sequence $(B_m)$ itself.
+
+**Why this is a beautiful proof.** Counting pairs with the same lag reveals that normalized variances are Cesàro averages of partial covariance sums. A probabilistic limit is thus explained by a simple triangular pattern in the covariance expansion.
 
 ### Proof 15 — Uniformizing estimates using the Baire category theorem
 
@@ -573,6 +593,8 @@ $$
 \sup_n\mathbb P\!\left(|Z_n(f)|>\frac{4m}{r}\|f\|_2\right)\le2\varepsilon.
 $$
 Finally, define $c(a)$ as the supremum of these probabilities over $n$ and all functions $f\ne0$. This function is decreasing and, since $\varepsilon$ is arbitrary, tends to zero. The case $f=0$ is immediate. The proof is a probabilistic analogue of the uniform boundedness principle: Baire turns a pointwise property into an estimate valid on a ball, and linearity extends it to the whole space.
+
+**Why this is a beautiful proof.** Baire's theorem turns tightness for each individual function into a uniform estimate on a ball. Linearity and rescaling then extend that local estimate to the entire space, in the spirit of uniform boundedness.
 
 ### Proof 16 — Comparing the energies of $T$ and $T^*T$
 
@@ -617,6 +639,8 @@ $$
 $$
 The scalar inequality used is simply $1-\lambda^2\ge1-\lambda$ for $\lambda\in[0,1]$. Without positivity, it can fail: for an eigenmode with eigenvalue $-1$, the energy of $T$ is $2$ times the squared norm, while that of $T^2$ is zero. This explains the precise role of the positivity assumption.
 
+**Why this is a beautiful proof.** The first comparison is not merely an inequality: its exact remainder is the square $\|f-Tf\|_2^2$. The second reduces an operator statement to a scalar inequality on the spectrum and shows why positivity matters.
+
 ### Proof 17 — A uniform convergence bound via minorization
 
 **Available from:** 2026-11-30
@@ -648,6 +672,8 @@ $$
 This is a Markov kernel and $P=\varepsilon\Pi+(1-\varepsilon)R$. Since $\mu\Pi=\nu\Pi=\pi$, we obtain $\mu P-\nu P=(1-\varepsilon)(\mu R-\nu R)$. Every Markov kernel contracts total variation: for every set $A$, $0\le R(x,A)\le1$, so $|\int R(x,A)(\mu-\nu)(dx)|\le\|\mu-\nu\|_{\mathrm{TV}}$. Iterating gives the bound.
 This proof can be viewed as regeneration: at each step, a common component of weight $\varepsilon$ erases dependence on the current state. The decomposition is an analytical tool; it does not assume that the algorithm knows or actually computes $M$.
 
+**Why this is a beautiful proof.** A lower bound on every transition reveals a common component shared by all starting states. That component erases the difference between initial distributions, leaving a geometric contraction at each step.
+
 ### Proof 18 — Tightness yields equicontinuous characteristic functions
 
 **Available from:** 2026-11-30
@@ -668,6 +694,8 @@ $$
 $$
 For $\varepsilon>0$, tightness lets us choose $R\ge1$ such that $\sup_i\mathbb P(|Z_i|>R)<\varepsilon/4$. Then $\delta=\varepsilon/(2R)$ makes the first term strictly less than $\varepsilon/2$ whenever $|t-s|<\delta$. The second term is also less than $\varepsilon/2$. These choices are independent of $i,s,t$.
 In [4], only equicontinuity at $0$ is needed: $\varphi_i(0)=1$, so it provides a small $t\ne0$ for which all $\varphi_i(t)$ remain close to $1$. This property allows division by their means without risking a zero denominator.
+
+**Why this is a beautiful proof.** Splitting into a bounded region and a small tail converts tightness directly into equicontinuity. No moment assumption is needed: the characteristic functions are controlled using only boundedness and the probability of the tail.
 
 ### Proof 19 — Constructing a Poisson solution from tightness alone
 
@@ -775,6 +803,8 @@ $$
 $$
 The other properties of $u$ follow from the Poisson inverse. This completes the proof: tightness of the sums has produced a square-integrable martingale increment without assuming $h\in L^2(\pi)$.
 
+**Why this is a beautiful proof.** A random geometric stopping time and characteristic functions turn tightness of normalized sums into approximations to a Poisson solution. The square-root scaling gives a uniform quadratic bound, which survives the limit through Fatou's lemma; the construction relies on the admitted Poisson inverse.
+
 ### Proof 20 — From bounded differences to concentration: the independent case
 
 **Available from:** 2026-11-30
@@ -810,6 +840,8 @@ $$
 For $\lambda>0$, Markov's inequality applied to the exponential gives an upper-tail bound. Choosing $\lambda=4r/\sum_i c_i^2$ yields $\mathbb P(F-\mathbb EF\ge r)\le e^{-2r^2/\sum_i c_i^2}$. The same proof applied to $-F$ controls the other tail.
 The idea generalized in [1] is to retain the martingale decomposition while controlling the influence of a coordinate on a dependent future. In the independent case, this influence is bounded exactly by $c_i$; for a chain, it can propagate and requires further analysis.
 
+**Why this is a beautiful proof.** Revealing the coordinates one at a time turns the function into a sum of martingale differences. Bounded differences control each increment, and their exponential bounds combine into a Gaussian tail.
+
 ### Proof 21 — Why an excessively large importance weight slows convergence
 
 **Available from:** 2026-11-30
@@ -835,6 +867,8 @@ $$
 Now $\Pi(A_L)=\int_{A_L}w\,dQ\ge LQ(A_L)$, so $Q(A_L)\le1/L$. Evaluating the difference between the two distributions on $A_L$ gives the bound.
 Now suppose that, for a sequence of problems, $H_n\to\infty$ and $\log w_n/H_n\to1$ in $\Pi_n$-probability. For $\eta\in(0,1/2)$, take $L_n=e^{(1-\eta)H_n}$ and $T_n=\lfloor e^{(1-2\eta)H_n}\rfloor$. Then $\Pi_n(A_{L_n})\to1$ and $(T_n+1)/L_n\to0$. Thus the total variation distance at time $T_n$ tends to $1$.
 The mechanism is transparent: the target concentrates on points with exponentially large importance weights, while these points are exponentially rare under the proposal. With too few proposals, there is almost no chance of seeing one. This lower bound proves neither the upper bound nor the cutoff profile studied in [6].
+
+**Why this is a beautiful proof.** A region important to the target is rare under the proposal precisely because its importance weights are large. A union bound on the proposed points then gives a lower bound on the mixing time without analyzing the acceptance decisions.
 
 ### Proof 22 — A dependent chain that remains concentrated
 
@@ -879,6 +913,8 @@ $$
 Taking expectations, the difference between the two conditional expectations is at most $b_i$. Thus, conditional on the past, $D_i$ is centered and lies in an interval of length at most $b_i$. The exponential lemma above gives $\mathbb E[e^{\lambda D_i}\mid\mathcal F_{i-1}]\le e^{\lambda^2b_i^2/8}$. Iterate this estimate and optimize over $\lambda$, exactly as in the independent case.
 This proof explains both the similarity to and the difference from McDiarmid's inequality: a change at time $i$ can affect all future times, but coupling makes its influence decay geometrically. Theorem [1] goes beyond this uniform contraction.
 
+**Why this is a beautiful proof.** Coupling measures how a change at one time propagates into the future, while the martingale decomposition converts those influences into concentration. Geometric contraction makes the effect of dependence explicit through the coefficients $b_i$.
+
 ### Proof 23 — A two-state chain for which the constant $4$ is optimal
 
 **Available from:** 2026-11-30
@@ -922,6 +958,8 @@ $$
 Moreover, $S_2=X_0+X_1$ equals $2X_0$ if the chain stays in the same state and $0$ if it switches states. Since the first case has probability $\delta$, $\mathbb E[S_2^2]=4\delta$; the mean is zero, so this is indeed its variance.
 When $\delta$ is small, the chain almost always alternates between the two states. Two consecutive observations almost always cancel, but the rare repetitions produce a nonzero variance. The calculation shows that the constant $4$ in the bound of Brown, Rosenthal, and Zhou cannot be replaced by a smaller universal constant.
 
+**Why this is a beautiful proof.** A two-state chain makes a sharp constant visible through an elementary calculation. Near-perfect alternation causes successive observations to cancel, while rare repetitions determine both variances and make their ratio approach $4$.
+
 ### Proof 24 — Conjugating a kernel by symmetries does not decrease the right spectral gap
 
 **Available from:** 2026-11-30
@@ -954,6 +992,8 @@ $$
 By unitarity, the inner product equals $\langle f,U_gPU_g^{-1}f\rangle_\pi$. Averaging over $g$ gives $1-\langle f,\overline Pf\rangle_\pi\ge\operatorname{Gap}_R(P)$. Taking the infimum over $f$ completes the proof.
 The argument is a form of the variational principle: every conjugate kernel has the same right spectral gap as $P$, and an average of energies cannot fall below their common lower bound. This conclusion does not guarantee strict improvement; for example, if $P$ commutes with every symmetry, then $\overline P=P$.
 
+**Why this is a beautiful proof.** Each symmetry merely changes coordinates and preserves the variational lower bound. Averaging these bounds shows that symmetrization cannot decrease the right spectral gap, without requiring strict improvement.
+
 ### Proof 25 — Zero entropy cost characterizes stationarity
 
 **Available from:** 2026-11-30
@@ -977,6 +1017,8 @@ For two distributions $q,p$ on a finite set, $D(q\|p)=\sum_{y:q(y)>0}q(y)\log(q(
 Conversely, suppose $I(\nu)=0$. The set of stochastic matrices $Q$ satisfying $\nu Q=\nu$ is closed in a finite product of simplices, hence compact; it is nonempty, for example by taking $Q(x,\cdot)=\nu$. The cost is lower semicontinuous, with the convention above. Thus it attains its infimum at some matrix $Q_\star$.
 Since each term in the cost is nonnegative, zero cost forces $D(Q_\star(x,\cdot)\|P(x,\cdot))=0$ for every $x$ such that $\nu(x)>0$. For these $x$, the rows of $Q_\star$ and $P$ coincide. The other rows do not contribute to $\nu Q_\star$, so $\nu P=\nu Q_\star=\nu$. Uniqueness of the invariant probability measure for a finite irreducible matrix gives $\nu=\pi$.
 The result expresses the interpretation of the rate function: to observe an atypical empirical distribution $\nu$, one pays the entropy cost of modifying the kernel to make it invariant. This cost is zero only when the original kernel already suffices. The proof alone does not establish the large deviations principle of [2].
+
+**Why this is a beautiful proof.** Compactness makes the infimum attainable, and nonnegativity forces every relevant row of a zero-cost kernel to agree with the original one. An optimization statement thereby becomes the simple invariant-measure equation $\nu P=\nu$.
 
 ### Proof 26 — An ergodic chain without uniform convergence in $L^2$
 
@@ -1026,6 +1068,8 @@ $$
 $$
 Each fixed function eventually forgets its starting point, but for every time $k$ one can choose a state $n$ so sticky that a function concentrated around that state has barely changed. The order of quantifiers is what changes: “for every $f$, then $k$ large” does not mean “for large $k$, uniformly over $f$.”
 
+**Why this is a beautiful proof.** An explicit chain separates two easily confused notions of convergence. Every fixed function eventually converges, yet increasingly sticky states provide a new slowly converging test function at every time.
+
 ### Proof 27 — The exponential formula for relative entropy
 
 **Available from:** 2026-11-30
@@ -1056,6 +1100,8 @@ D(q\|q_F)
 $$
 Nonnegativity of relative entropy gives $\sum qF-D(q\|p)\le\log Z$. For $q=q_F$, the entropy $D(q_F\|q_F)$ is zero, so the bound is attained, proving the identity. The maximizer is unique because relative entropy is zero only when its two arguments coincide.
 This formula replaces the logarithm of an exponential expectation with an optimization over alternative distributions, offset by an entropy cost. In large deviations, the choice of $q$ describes a way to make the event under study more likely; the cost $D(q\|p)$ measures the price of this change of distribution.
+
+**Why this is a beautiful proof.** One change of measure rewrites the gap between the proposed variational expression and its bound as a relative entropy. Its nonnegativity proves the inequality and identifies the optimizer at the same time.
 
 ### Proof 28 — Two weak inequalities combine into one
 
@@ -1088,6 +1134,8 @@ $$
 $$
 Impose $s_1s_2=s$, then take the infimum over all possible decompositions of $s$. If the infimum is not attained, take a sequence of decompositions whose costs converge to it; the inequality passes to the limit because the energy term no longer depends on the decomposition.
 This operation is useful when it is easy to study an auxiliary chain using energy $\mathcal E_1$ and compare that energy with $\mathcal E_2$ for the chain actually used. The two errors do not simply add: the second is multiplied by the parameter from the first step, hence the optimization.
+
+**Why this is a beautiful proof.** Substitution combines two estimates into one, while optimizing over the split of the parameter keeps track of how the two errors interact. This simple mechanism lets an auxiliary energy transfer a weak inequality to another.
 
 ### Proof 29 — Semiconcavity from a minimum of quadratics
 
@@ -1124,7 +1172,9 @@ E_p(Y)-\frac1n\|Y\|_F^2
 $$
 The minimum of affine functions is concave. The quadratic term is also concave: for every $u$, $u^TAu=p^{-1}\sum_i(\theta_i^Tu)^2\le\|u\|^2$.
 
-For $E$, apply the same argument with $p=1$: each function $w_\theta(Y)-\|Y\|_F^2/n$ is concave. Integrating its concavity inequality with respect to $\sigma$ proves the result for $E$. The decisive observation is that the quadratic part does not depend on the matching.
+For $E$, apply the same argument with $p=1$: each function $w_\theta(Y)-\|Y\|_F^2/n$ is concave. Integrating its concavity inequality with respect to $\sigma$ proves the result for $E$.
+
+**Why this is a beautiful proof.** A useful regularity property for nonsmooth optimization follows from a simple algebraic observation: the matching changes only the linear part of each quadratic. Integration then transfers semiconcavity to the continuous energy without differentiating it.
 
 ### Proof 30 — From pointwise to uniform convergence of sliced energies
 
@@ -1156,7 +1206,7 @@ Choose a countable dense subset $D$ of $K$. For every $Y\in D$, the random varia
 
 Fix an outcome outside that null set and $\varepsilon>0$. Compactness gives a finite $\delta$-net of $K$ with centers in $D$, where $2L\delta<\varepsilon/2$ (any positive $\delta$ works if $L=0$). For large $p$, the error at every center is less than $\varepsilon/2$. For any $Y\in K$, comparing it with a nearby center bounds its error by $\varepsilon/2+2L\delta<\varepsilon$. Thus convergence is uniform.
 
-The common Lipschitz bound upgrades a countable family of strong laws to uniform convergence, without a concentration inequality.
+**Why this is a beautiful proof.** A Lipschitz constant uniform in the direction upgrades pointwise convergence to uniform convergence without a concentration inequality. The countable dense subset lets us work outside a single null set, avoiding an uncountable union of exceptional sets.
 
 ### Proof 31 — Why local minima cannot lie on a matching boundary
 
@@ -1188,7 +1238,9 @@ If two matchings $m,m'$ were active, their gradients would both vanish, so $By=a
 
 Because there are finitely many quadratics, a unique active matching remains active in a neighborhood of $Y$. On that neighborhood, $E_p=q_m$. Since $B$ is positive definite, $\nabla q_m(Y)=0$ holds exactly when $Y$ is the unique global minimizer of $q_m$; such a point is a local minimum of $E_p$. Conversely, any local minimum has zero gradient by the first part.
 
-The touching quadratic supplies a descent direction whenever its gradient is nonzero. The distinctness assumption is essential to this argument and is not automatic for arbitrary samples or repeated points in $Z$.
+The distinctness assumption is essential to this argument and is not automatic for arbitrary samples or repeated points in $Z$.
+
+**Why this is a beautiful proof.** A smooth quadratic touching the energy from above supplies a descent direction whenever its gradient is nonzero. Thus, at a local minimum, every active quadratic must be stationary. The distinctness assumption then rules out several active matchings, leaving no local minima hidden on matching boundaries.
 
 ### Proof 32 — A Lyapunov drift for noisy sliced-Wasserstein SGD
 
@@ -1243,4 +1295,4 @@ P_\alpha V(Y)-V(Y)\le
 $$
 where $r(Y)$ is bounded by a constant plus a constant times $\|Y\|_F$. Outside a sufficiently large ball, $r(Y)\le 2(1-\alpha_0)\|Y\|_F^2/(dn)$. On that ball, the excess over the desired negative quadratic bound is uniformly bounded. Choosing $C$ accordingly proves the drift inequality.
 
-The identity $\sum_lS_{k,l}=I$ produces the negative quadratic term despite the matching depending on the direction.
+**Why this is a beautiful proof.** The identity $\sum_lS_{k,l}=I$, obtained by partitioning directions according to the matching, provides both the negative quadratic drift and the bound $S_{k,l}\preceq I$ needed to control the squared-gradient term. The simple Lyapunov function $\|Y\|_F^2$ therefore controls a noisy, nonsmooth, nonconvex scheme despite the sorting permutations in its gradient.
