@@ -1,6 +1,6 @@
 ## Some beautiful proofs to discover every day
 
-Selection written with GitHub Copilot based on the cited articles. The proofs and references should be verified.
+This selection was written with GitHub Copilot based on the cited articles. The proofs and references should be verified. The idea behind *One Day, One Proof* is to use AI to encourage us to think independently, without relying on it. Using AI to become independent of AI! The proofs do not necessarily concern the most important results in the papers, but they are beautiful, elegant, or surprising. Of course, the papers contain many other treasures, and I invite you to read them and reflect on them for yourself.
 
 ### Proof 1 — Lower bound on $\sigma^2$ from holding probabilities (Theorem 2.5, p. 8)
 
