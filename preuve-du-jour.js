@@ -3,6 +3,7 @@
 const statut = document.getElementById('statut-preuve');
 const enonceJour = document.getElementById('enonce-jour');
 const preuveHier = document.getElementById('preuve-hier');
+const fichierPreuves = document.body?.dataset.proofSource || 'belles-preuves.md';
 // The first two days preserve the choices from the previous page.
 const debutRotation = '2026-11-30';
 const dateParis = new Intl.DateTimeFormat('en-CA', {
@@ -109,18 +110,22 @@ async function initialiserPreuve() {
       if (date === dateAffichee || miseAJourEnCours) return;
       miseAJourEnCours = true;
       try {
-        const reponse = await fetch('belles-preuves.md', { cache: 'no-store' });
+        const reponse = await fetch(fichierPreuves, { cache: 'no-store' });
         if (!reponse.ok) throw new Error(`Impossible de charger le fichier (${reponse.status}).`);
         const { introduction, preuves } = extrairePreuves(await reponse.text());
         const hier = dateDuJourNumero(jourNumero(date) - 1);
         const aujourdHui = choisirPreuve(date, preuves);
-        const precedente = choisirPreuve(hier, preuves);
-        if (aujourdHui.numero === precedente.numero) {
+        const precedente = preuves.some(preuve => preuve.disponible <= hier)
+          ? choisirPreuve(hier, preuves)
+          : null;
+        if (precedente && aujourdHui.numero === precedente.numero) {
           throw new Error("Today's and yesterday's problems must be different.");
         }
         window.MathJax.typesetClear([enonceJour, preuveHier]);
         enonceJour.innerHTML = convertirMarkdown(introduction + aujourdHui.enonce);
-        preuveHier.innerHTML = convertirMarkdown(precedente.complet);
+        preuveHier.innerHTML = precedente
+          ? convertirMarkdown(precedente.complet)
+          : '<p>The first solution will be available tomorrow.</p>';
         await window.MathJax.typesetPromise([enonceJour, preuveHier]);
         dateAffichee = date;
         statut.textContent = '';

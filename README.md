@@ -26,3 +26,14 @@ The proof will only be selected starting on its availability date.
 Solutions are not displayed on the page on the same day as their statements,
 but remain accessible in the Markdown file and this public repository's
 history.
+
+# CITI daily proofs
+
+`citi.html` uses the same daily rotation as the home page, but reads
+`CITI-belles-preuves.md`. Add new entries to that file using the same numbered
+format, including a `**Why this is a beautiful proof.**` section after the
+proof. Set the availability date no earlier than the day after publication.
+On the collection's first day, there is no previous proof to reveal.
+
+The full proofs remain accessible in the Markdown file and repository history
+even before they appear on the page.

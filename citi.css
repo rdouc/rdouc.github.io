@@ -1,0 +1,58 @@
+.citi-page {
+  --citi-ink: #172f36;
+  --citi-teal: #154e4b;
+  --citi-gold: #b46c3f;
+  background: #f7f5ef;
+  color: var(--citi-ink);
+}
+.citi-header { background: #fbfaf6; border-bottom: 1px solid #e5e3db; }
+.citi-header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.citi-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: .12em; }
+.citi-brand-mark { display: grid; place-items: center; width: 39px; height: 39px; background: var(--citi-teal); color: white; font: 400 1.5rem Georgia, serif; }
+.citi-brand small { display: block; color: #647575; font-size: .55rem; letter-spacing: .13em; }
+.citi-header nav { gap: 26px; }
+.citi-header nav a:hover { color: var(--citi-gold); }
+.citi-hero { position: relative; overflow: hidden; background: #e8eee8; }
+.citi-hero-inner { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 70px; padding-top: 85px; padding-bottom: 90px; }
+.citi-kicker { display: flex; align-items: center; gap: 12px; color: #865335; font-size: .67rem; font-weight: 800; letter-spacing: .17em; }
+.citi-kicker span { width: 29px; height: 1px; background: var(--citi-gold); }
+.citi-hero h1 { margin: 20px 0 24px; font: 400 clamp(3.6rem, 7vw, 6.8rem)/.99 Georgia, serif; letter-spacing: -.055em; }
+.citi-hero h1 em { color: var(--citi-teal); font-weight: 400; }
+.citi-hero-description { max-width: 470px; color: #526565; font-size: 1.08rem; line-height: 1.8; }
+.citi-button { display: inline-flex; gap: 28px; align-items: center; margin-top: 12px; padding: 14px 19px; background: var(--citi-teal); color: #fff; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.citi-button:hover { background: #216561; }
+.citi-art { position: relative; display: grid; place-items: center; min-height: 360px; overflow: hidden; background: #173d3b; color: #f4e4cb; }
+.citi-art-label, .citi-art-number { position: absolute; z-index: 1; color: #c4d6c9; font-size: .59rem; font-weight: 700; letter-spacing: .17em; }
+.citi-art-label { top: 24px; left: 25px; }
+.citi-art-number { bottom: 23px; right: 25px; }
+.citi-orbit { position: absolute; width: 220px; height: 220px; border: 1px solid #88a99a; border-radius: 50%; }
+.citi-orbit-one { transform: rotate(35deg) scaleX(1.38); }
+.citi-orbit-two { transform: rotate(-35deg) scaleX(1.38); }
+.citi-symbol { position: relative; font: 400 8rem/1 Georgia, serif; }
+.citi-daily { padding: 88px 0 100px; }
+.citi-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+.citi-section-heading h2 { margin: 0; font: 400 clamp(2.2rem, 4vw, 3.4rem)/1.1 Georgia, serif; letter-spacing: -.04em; }
+.citi-section-heading > p { margin: 0; color: #647575; font-size: .9rem; }
+.citi-card { border: 1px solid #e0e6dc; background: #fffefa; box-shadow: 0 18px 48px rgba(27, 55, 49, .06); scroll-margin-top: 24px; }
+.citi-card + .citi-card { margin-top: 22px; }
+.citi-card-top { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 22px; margin-bottom: 30px; border-bottom: 1px solid #e6e9e2; color: #85543a; font-size: .63rem; font-weight: 800; letter-spacing: .14em; }
+.citi-card-top span:last-child { color: #637a72; text-align: right; }
+.citi-card .proof-card-title { color: var(--citi-teal); font-size: clamp(2rem, 3vw, 2.7rem); }
+.citi-card-intro { margin: 12px 0 0; color: #657675; font-size: .9rem; }
+.citi-solution { border-top: 4px solid #93ad98; }
+.citi-footer { padding: 30px 0; background: #173d3b; color: #f1eee1; }
+.citi-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.citi-footer p { margin: 0; font: 400 1.25rem Georgia, serif; }
+.citi-footer p span { color: #d29d74; }
+.citi-footer a { color: #d4e2d7; font-size: .8rem; }
+@media (max-width: 700px) {
+  .citi-header-inner { align-items: flex-start; flex-direction: column; padding: 18px 0; gap: 15px; }
+  .citi-header nav { gap: 15px; }
+  .citi-hero-inner { grid-template-columns: 1fr; gap: 38px; padding-top: 60px; padding-bottom: 60px; }
+  .citi-art { min-height: 245px; }
+  .citi-orbit { width: 155px; height: 155px; }
+  .citi-symbol { font-size: 6rem; }
+  .citi-daily { padding: 60px 0; }
+  .citi-section-heading, .citi-footer-inner { align-items: flex-start; flex-direction: column; }
+  .citi-card-top { font-size: .57rem; }
+}

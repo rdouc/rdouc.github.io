@@ -92,7 +92,7 @@ h1, h2, h3, p { margin-top: 0; }
 .section-heading .eyebrow { margin-bottom: 10px; }
 .section-heading h2, .daily-heading h2 { margin-bottom: 0; font: 400 clamp(2rem, 3vw, 2.8rem)/1.15 Georgia, serif; letter-spacing: -.035em; }
 .section-heading > p { margin-bottom: 4px; color: var(--muted); font-size: .85rem; }
-.link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .link-card {
   display: block;
   min-height: 220px;

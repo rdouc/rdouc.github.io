@@ -9,10 +9,12 @@ const vm = require('node:vm');
 const racine = path.join(__dirname, '..');
 const script = fs.readFileSync(path.join(racine, 'preuve-du-jour.js'), 'utf8');
 const source = fs.readFileSync(path.join(racine, 'belles-preuves.md'), 'utf8');
+const sourceCiti = fs.readFileSync(path.join(racine, 'CITI-belles-preuves.md'), 'utf8');
 
-async function page(texte, instant) {
+async function page(texte, instant, fichierPreuves) {
   let maintenant = instant;
   let actualiser;
+  const fichiersDemandes = [];
   const elements = {
     'statut-preuve': { textContent: '' },
     'enonce-jour': { innerHTML: '' },
@@ -23,20 +25,26 @@ async function page(texte, instant) {
     constructor(...args) { super(...(args.length ? args : [maintenant])); }
   }
   const contexte = {
-    document: { getElementById: id => elements[id] },
+    document: {
+      body: { dataset: fichierPreuves ? { proofSource: fichierPreuves } : {} },
+      getElementById: id => elements[id]
+    },
     window: {
       markdownit: () => ({ render: texteMarkdown => texteMarkdown }),
       MathJax: { startup: { promise: Promise.resolve() }, typesetClear() {}, async typesetPromise() {} }
     },
     Date: DateSimulee, Intl, Math,
-    fetch: async () => ({ ok: true, async text() { return texte; } }),
+    fetch: async fichier => {
+      fichiersDemandes.push(fichier);
+      return { ok: true, async text() { return texte; } };
+    },
     console: { error: erreur => erreurs.push(erreur) },
     setInterval: callback => { actualiser = callback; }
   };
   vm.runInNewContext(script, contexte);
   await new Promise(resolve => setImmediate(resolve));
   return {
-    elements, erreurs,
+    elements, erreurs, fichiersDemandes,
     remplacerSource(nouveauTexte) { texte = nouveauTexte; },
     extrairePreuves() {
       contexte.texteSource = texte;
@@ -128,4 +136,31 @@ test('the day changes at midnight in Paris, including the daylight-saving transi
   await vue.avancer('2027-03-27T23:01:00Z');
   assert.equal(numero(vue.elements['preuve-hier'].innerHTML), precedent);
   assert.notEqual(numero(vue.elements['enonce-jour'].innerHTML), precedent);
+});
+
+test('the CITI page uses its own collection and reveals the first proof only the next day', async () => {
+  const vue = await page(sourceCiti, '2026-11-30T12:00:00Z', 'CITI-belles-preuves.md');
+  assert.deepEqual(vue.fichiersDemandes, ['CITI-belles-preuves.md']);
+  assert.equal(vue.elements['statut-preuve'].textContent, '');
+  const premieres = vue.extrairePreuves();
+  assert.equal(premieres.length, 14);
+  for (const preuve of premieres) {
+    assert.match(preuve.complet, /\*\*Why this is a beautiful proof\.\*\*/);
+    assert.doesNotMatch(preuve.enonce, /\*\*Proof\.\*\*|Why this is a beautiful proof/);
+  }
+  const premiere = numero(vue.elements['enonce-jour'].innerHTML);
+  assert.match(vue.elements['preuve-hier'].innerHTML, /first solution will be available tomorrow/);
+  await vue.avancer('2026-12-01T12:00:00Z');
+  assert.equal(numero(vue.elements['preuve-hier'].innerHTML), premiere);
+  assert.notEqual(numero(vue.elements['enonce-jour'].innerHTML), premiere);
+  assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Proof\.\*\*/);
+  assert.match(vue.elements['preuve-hier'].innerHTML, /\*\*Why this is a beautiful proof\.\*\*/);
+  for (let jour = 2; jour <= 70; jour++) {
+    const precedent = numero(vue.elements['enonce-jour'].innerHTML);
+    await vue.avancer(new Date(Date.UTC(2026, 11, jour, 12)).toISOString());
+    assert.equal(numero(vue.elements['preuve-hier'].innerHTML), precedent);
+    assert.notEqual(numero(vue.elements['enonce-jour'].innerHTML), precedent);
+    assert.doesNotMatch(vue.elements['enonce-jour'].innerHTML, /\*\*Proof\.\*\*/);
+  }
+  assert.equal(vue.erreurs.length, 0);
 });

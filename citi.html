@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A daily mathematical problem inspired by CITI research, with its proof the following day.">
+  <title>One Day, One Proof — CITI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="citi.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  <script defer src="preuve-du-jour.js"></script>
+</head>
+<body class="citi-page" data-proof-source="CITI-belles-preuves.md">
+  <header class="citi-header">
+    <div class="container citi-header-inner">
+      <a class="citi-brand" href="citi.html"><span class="citi-brand-mark">C</span><span>CITI <small>ONE DAY, ONE PROOF</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="#today">Today's problem</a>
+        <a href="#yesterday">Yesterday's proof</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="citi-hero">
+      <div class="container citi-hero-inner">
+        <div>
+          <p class="citi-kicker"><span></span> A DAILY MATHEMATICAL RITUAL</p>
+          <h1>One day.<br><em>One proof.</em></h1>
+          <p class="citi-hero-description">A collection of ideas from the CITI department. Take a moment to think today; discover the proof tomorrow.</p>
+          <a class="citi-button" href="#today">Explore today's problem <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="citi-art" aria-hidden="true">
+          <span class="citi-art-label">A LITTLE SPACE FOR CURIOSITY</span>
+          <div class="citi-orbit citi-orbit-one"></div>
+          <div class="citi-orbit citi-orbit-two"></div>
+          <span class="citi-symbol">∴</span>
+          <span class="citi-art-number">01 / ∞</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="citi-daily" aria-labelledby="daily-title">
+      <div class="container">
+        <div class="citi-section-heading">
+          <div>
+            <p class="citi-kicker"><span></span> THE DAILY EDITION</p>
+            <h2 id="daily-title">A little time to think.</h2>
+          </div>
+          <p>One question at a time.<br>One proof worth discovering.</p>
+        </div>
+        <p id="statut-preuve" role="status">Loading problems...</p>
+        <article class="proof-card citi-card" id="today" aria-labelledby="today-title">
+          <div class="citi-card-top"><span>01 / THE QUESTION</span><span>THINK FOR YOURSELF</span></div>
+          <h3 class="proof-card-title" id="today-title">Today's problem</h3>
+          <p class="citi-card-intro">The proof will be revealed tomorrow.</p>
+          <div id="enonce-jour" class="proof-content"></div>
+          <noscript>Enable JavaScript to display today's problem.</noscript>
+        </article>
+        <article class="proof-card citi-card citi-solution" id="yesterday" aria-labelledby="yesterday-title">
+          <div class="citi-card-top"><span>02 / THE REVEAL</span><span>AN IDEA TO KEEP</span></div>
+          <h3 class="proof-card-title" id="yesterday-title">Yesterday's proof</h3>
+          <p class="citi-card-intro">Return to the question, then discover the idea behind it.</p>
+          <div id="preuve-hier" class="proof-content"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="citi-footer">
+    <div class="container citi-footer-inner">
+      <p>One Day, One Proof <span>·</span> CITI</p>
+      <a href="index.html">Back to Randal Douc's website ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
