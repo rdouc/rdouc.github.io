@@ -501,10 +501,6 @@ The sequence is not eventually stationary, so a sufficiently late $\tilde\Delta_
 
 **Why this is a beautiful proof.** Relative interior turns the previous variational inequality into an exact linear relation. Inverting that relation gives a lower rate bound, complementing the upper bound through the smallest generalized Rayleigh quotient.
 
----
-
-## Further proofs from Baptiste's collection
-
 ### Proof 15 — A stationary finite-memory method is cyclic if its first memory block repeats
 
 **Available from:** 2026-12-01
