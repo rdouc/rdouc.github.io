@@ -898,7 +898,7 @@ In particular, Young's convolution inequality gives $\sum_i b_i^2\le(1-\delta)^{
 
 If a centered random variable $Y$ lies almost surely in an interval $[a,b]$ of length $c$, then $\mathbb E[e^{\lambda Y}]\le e^{\lambda^2c^2/8}$. To see this, set $\Lambda(\lambda)=\log\mathbb E[e^{\lambda Y}]$. Under the exponentially tilted distribution with density proportional to $e^{\lambda Y}$, $\Lambda''(\lambda)$ is the variance of $Y$. For any random variable $V\in[a,b]$, $\operatorname{Var}(V)\le(b-a)^2/4$: indeed, $\operatorname{Var}(V)\le\mathbb E[(V-(a+b)/2)^2]$. Thus $\Lambda''\le c^2/4$, and since $\Lambda(0)=\Lambda'(0)=0$, integrating twice gives the bound.
 
-: couple two futures
+#### Proof: couple two futures
 On a finite space, two distributions $\mu,\nu$ admit a maximal coupling $(U,V)$ such that $\mathbb P(U\ne V)=\|\mu-\nu\|_{\mathrm{TV}}$. Construct it by making the variables equal on their common mass $\min(\mu,\nu)$, then distributing the residual masses. For two chains started at states $x,y$, use a maximal coupling of their transitions at each step; once they meet, make them evolve together. If they are distinct, the probability they remain distinct at the next step is at most $\delta$. By induction,
 $$
 \mathbb P(X_j\ne X_j')\le\delta^{j-i},\qquad j\ge i,
