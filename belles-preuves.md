@@ -61,7 +61,6 @@ We may also use the uniform integrability criterion cited in the article: if $Y_
 
 **Proof.** Take $u,d$ as in the assumed result.
 
-
 1. *Symmetrization.* Reversibility means that $\Gamma$ is symmetric. Thus the relation $h(x)=d(x,y)+u(x)-u(y)$ also holds $\Gamma$-almost everywhere with $x,y$ exchanged: $h(y)=d(y,x)+u(y)-u(x)$. Adding the two equations cancels the $u$ terms:
 $$h(x)+h(y)=d(x,y)+d(y,x)\quad\Gamma\text{-a.e.}$$
 This is the heart of the argument: the part of $h$ that is not in $L^2$ cancels between neighboring observations.
@@ -186,7 +185,6 @@ $$
 In other words, starting from $x_\star$, the distribution at time $n$ is exactly a mixture of the target and the initial point mass.
 **Proof.**
 
-#### Proof
 **Step one: calculate the kernel at $x_\star$.** Since $w(y)\le M=w(x_\star)$, the acceptance probability is $\alpha(x_\star,y)=w(y)/M$. Thus the accepted part of the kernel is
 $$
 q(y)\alpha(x_\star,y)\,dy=\frac{q(y)w(y)}{M}\,dy=\frac1M\pi(y)\,dy.
@@ -208,6 +206,7 @@ P^{n+1}(x_\star,\cdot)=(1-a^n)\pi+a^n[(1-a)\pi+a\delta_{x_\star}]
 =(1-a^{n+1})\pi+a^{n+1}\delta_{x_\star}.
 $$
 The formula holds for $n=0$, and therefore for every $n$ by induction. Its value is that the chain's behavior is described exactly by a single constant $a$: until it leaves the extreme point, it stays there; after an accepted transition from that point, its distribution is already $\pi$.
+
 #### Consequence for Wasserstein distance
 Let $\rho$ be a measurable distance such that $D=\int\rho(x_\star,y)\pi(dy)<\infty$. If $a=1-M^{-1}$, then
 $$
@@ -239,7 +238,6 @@ $$
 $$
 **Proof.**
 
-#### Proof
 Set $m=\inf h$ and $M=\sup h$. Note that $e^m/Z\le d\pi/dq\le e^M/Z$, so the spaces $L^2(q)$ and $L^2(\pi)$ are identical as sets.
 The accepted-flow measure is
 $$
@@ -264,6 +262,7 @@ $$
 \ge e^{m-M}\frac{\mathcal E_K(f,f)}{\operatorname{Var}_q(f)}.
 $$
 For the upper bound, use the other two inequalities. Taking the infimum over the same nonconstant functions gives both sides of the statement.
+
 #### Takeaway
 The normalization constant $Z$, unknown a priori, cancels in the ratio of energy to variance. The proof relies on two simultaneous changes of measure: flows are compared using the minimum of the two weights, and variances using their variational formula. Note that this is the **right** spectral gap, not automatically the absolute spectral gap, which also controls spectral values near $-1$.
 
@@ -287,7 +286,6 @@ $$
 Then, for every bounded, centered $f$, $\|T^nf\|_2^2=O(n^{-\alpha})$. The result holds without assuming that $T$ is reversible: the energy term is that of $T^*T$.
 **Proof.**
 
-#### Proof
 Set $B=\operatorname{osc}(f)$. If $B=0$, the centered function is zero and there is nothing to prove. Otherwise, let $v_n=\|T^nf\|_2^2$. The kernel preserves constants and means, so $\pi(T^nf)=0$; it is also an averaging operator, so $\operatorname{osc}(T^nf)\le B$. Applying the assumption to $g=T^nf$ gives
 $$
 v_n\le s(v_n-v_{n+1})+Cs^{-\alpha}B^2.
@@ -311,7 +309,7 @@ $$
 v_n\le\bigl(v_0^{-1/\alpha}+An/\alpha\bigr)^{-\alpha}.
 $$
 This is the claimed rate. The idea is to choose the free parameter $s$ at each step as a function of the current energy: the loss $v_n-v_{n+1}$ then becomes a power of $v_n$.
-#### Comparison with the classical Poincaré inequality
+ Comparison with the classical Poincaré inequality
 If we have directly $v_n\le C_0(v_n-v_{n+1})$, the same calculation gives $v_{n+1}\le(1-C_0^{-1})v_n$ and a geometric rate. By contrast, the weak inequality allows an oscillation remainder, so optimizing yields a subgeometric rate. The Markov property, through $\operatorname{osc}(T^nf)\le B$, prevents this remainder from growing over time.
 
 **Why this is a beautiful proof.** Choosing the free parameter in terms of the current energy turns an abstract weak inequality into a concrete recurrence. Solving that recurrence reveals how a polynomial convergence rate emerges without reversibility.
@@ -333,7 +331,6 @@ $$
 This is strong convergence: the function $f$ is fixed. It does not assert that $\|P^n-\Pi\|_{2\to2}$ converges to zero.
 **Proof.**
 
-#### Proof
 First suppose $f$ is bounded. Convergence in total variation implies $P^nf(x)\to\pi(f)$ for $\pi$-almost every $x$. Moreover, $|P^nf(x)-\pi(f)|\le2\|f\|_\infty$. Since $\pi$ is a probability measure, dominated convergence gives
 $$
 \int|P^nf-\pi(f)|^2\,d\pi\longrightarrow0.
@@ -349,6 +346,7 @@ $$
 \le2\|f-f_M\|_2+\|P^nf_M-\Pi f_M\|_2.
 $$
 First choose $M$ to make the first term arbitrarily small, then let $n$ tend to infinity for the second. This proves the statement.
+
 #### Why does the strong/uniform distinction matter?
 Consider the Hilbert space $\ell^2(\mathbb N)$ and the operator $Ae_k=(1-1/k)e_k$. For each fixed vector $x$, the series $\sum_k(1-1/k)^{2n}|x_k|^2$ tends to zero by dominated convergence, so $A^nx\to0$. Yet $\|A^n\|=1$ for every $n$, since the factors $(1-1/k)^n$ approach $1$ as $k\to\infty$. This is an abstract operator, not necessarily a Markov kernel: it simply shows that strong convergence alone does not establish a spectral gap.
 
@@ -375,7 +373,6 @@ $$
 Thus the multiplicative spectral gap $1-\|P_G\|_{L^2_0\to L^2_0}$ is at least that of $P$.
 **Proof.**
 
-#### Proof
 Each transformation $U_g$ is unitary: invariance of $\pi$ gives $\|U_gf\|_2=\|f\|_2$. Since $U_g^*=U_{g^{-1}}$ and inversion permutes the elements of $G$, we have $Q^*=Q$. Moreover, the product of two uniformly chosen elements of $G$ is uniform, so
 $$
 Q^2=\frac1{|G|^2}\sum_{g,h}U_gU_h=\frac1{|G|}\sum_{k\in G}U_k=Q.
@@ -387,6 +384,7 @@ $$
 \le\|P\|_{L^2_0\to L^2_0}\|f\|_2.
 $$
 Take the supremum over centered $f$ of norm $1$. Reversibility of $P$ is not needed for this comparison of norms.
+
 #### Two nested groups
 If $G_1\subset G_2$, every function invariant under $G_2$ is invariant under $G_1$. The orthogonal projections then satisfy $Q_2Q_1=Q_1Q_2=Q_2$. Hence,
 $$
@@ -395,6 +393,7 @@ Q_2PQ_2=Q_2(Q_1PQ_1)Q_2
 \|Q_2PQ_2\|_{L^2_0\to L^2_0}\le\|Q_1PQ_1\|_{L^2_0\to L^2_0}.
 $$
 Thus, averaging over a larger group can improve, but never worsen, this measure. This says nothing about the computational cost of averaging or whether the improvement is strict in every problem.
+
 #### Two-state example
 On $\{0,1\}$ with uniform $\pi$, take $P(0,0)=P(1,1)=p$ and $P(0,1)=P(1,0)=1-p$. The centered space is spanned by $f=(1,-1)$ and $Pf=(2p-1)f$. If $G$ contains the identity and the swap of the two states, then $Qf=0$: on the centered space, $QPQ=0$. The multiplicative gap increases from $1-|2p-1|$ to $1$.
 
@@ -428,7 +427,6 @@ $$
 $$
 **Proof.**
 
-#### Proof
 With $\mathcal F_k=\sigma(X_0,\ldots,X_k)$, the Markov property gives $\mathbb E[u(X_{k+1})\mid\mathcal F_k]=Pu(X_k)$. Thus $\mathbb E[D_{k+1}\mid\mathcal F_k]=0$. Stationarity and Jensen's inequality ensure that $D_{k+1}\in L^2$.
 For each $k$, directly verify that
 $$
@@ -448,6 +446,7 @@ $$
 \le\frac{4\|u\|_2^2}{n\varepsilon^2}.
 $$
 Finally, the martingale differences are stationary and ergodic whenever the chain is. The martingale CLT cited in the statement applies to $M_n/\sqrt n$; Slutsky's lemma allows us to add the negligible remainder.
+
 #### The subtle point
 In Theorem 2.1 of [4], the solution $u$ may not belong to $L^2(\pi)$, or even to $L^1(\pi)$. If it is finite almost surely, stationarity gives $u(X_n)/\sqrt n\to0$ in probability; but one must then separately justify that the increment $D_{k+1}$ belongs to $L^2$. This is precisely one of the difficulties resolved by [4]. The proof above does not claim to establish that general theorem.
 
@@ -495,7 +494,6 @@ The beauty of this identity is that although the acceptance ratio may look compl
 **Statement.** On $\mathbb R^d$, suppose $\pi$ and $q$ are continuous, strictly positive densities, with independent proposal $q$. Then the independent Metropolis kernel $P$ maps every bounded continuous function $f$ to a bounded continuous function $Pf$.
 **Proof.**
 
-#### Proof
 Set $w=\pi/q$. By positivity and continuity, $w$ is continuous and strictly positive; for each $y$, the map $x\mapsto\alpha(x,y)=1\wedge w(y)/w(x)$ is continuous. The kernel satisfies
 $$
 Pf(x)=\int f(y)\alpha(x,y)q(y)\,dy
@@ -522,7 +520,6 @@ $$
 $$
 **Proof.**
 
-#### Proof
 For every $n$, the submartingale property gives $\mathbb E_z[Z_{n\wedge\tau}]\ge z$. Since $Z_{n\wedge\tau}\in[a,b]$ and $\tau<\infty$ almost surely, dominated convergence allows us to pass to the limit: $\mathbb E_z[Z_\tau]\ge z$. If $p=\mathbb P_z(Z_\tau=b)$, then $Z_\tau$ takes only the values $a$ and $b$, so $\mathbb E_z[Z_\tau]=bp+a(1-p)$. Rearranging gives $p\ge(z-a)/(b-a)$.
 This reasoning shows why a positive gap between the initial value and the lower level forces a certain chance of exiting through the upper boundary. In [7], the argument must also control the value when the process overshoots the upper threshold; an overshoot bound is essential and must not be ignored when jumps are possible.
 
@@ -571,7 +568,6 @@ $$
 The conclusion is much more uniform than the assumption: the same function simultaneously controls every $f$.
 **Proof.**
 
-#### Proof
 Fix $\varepsilon>0$. For $m\in\mathbb N$, consider
 $$
 F_m=\left\{f\in L^2_0(\pi):\sup_{n\ge1}\mathbb P(|Z_n(f)|>m)\le\varepsilon\right\}.
@@ -630,6 +626,7 @@ $$
 =\|f-Tf\|_2^2\ge0.
 $$
 The fact that $T$ is a contraction follows from Jensen's inequality and the invariance of $\pi$. Thus the energy of $T^*T$ is itself nonnegative. The identity above is more precise than the inequality: it states exactly what is lost in the comparison.
+
 #### Second inequality: when $T$ is reversible and positive
 Suppose $T=T^*$ and $\langle f,Tf\rangle_\pi\ge0$ for every $f$. Since $T$ is a contraction, the spectrum of $T$ lies in $[0,1]$. The spectral theorem gives a positive measure $\mu_f$ on $[0,1]$ such that
 $$
@@ -660,7 +657,6 @@ $$
 where $\|\mu-\nu\|_{\mathrm{TV}}=\sup_A|\mu(A)-\nu(A)|$. In particular, with $\nu=\pi$, convergence is geometric uniformly in $\mu$.
 **Proof.**
 
-#### Proof
 For every $x,y$, since $w(x)\le M$ and $w(y)\le M$,
 $$
 \alpha(x,y)=1\wedge\frac{w(y)}{w(x)}\ge\frac{w(y)}{M}.
@@ -729,6 +725,7 @@ In [4], only equicontinuity at $0$ is needed: $\varphi_i(0)=1$, so it provides a
 
 #### The external tool: the normalized Poisson inverse
 These properties remain true for a complex-valued function by applying them to its real and imaginary parts. Since $a>0$ almost everywhere, $a\pi$ and $\pi$ are equivalent measures. Convergence in $L^1(a\pi)$ therefore implies convergence in $\pi$-probability: on $\{a\ge\eta\}$ this follows from Markov's inequality, while $\pi(a<\eta)\to0$ as $\eta\downarrow0$.
+
 #### Step 1: stop the sum at a geometric time
 For $p\in(0,1)$, take $N_p$ independent of the chain with $\mathbb P(N_p=n)=p(1-p)^{n-1}$. Set $Y_n=S_n/\sqrt n$. Since $\mathbb E[pN_p]=1$, Markov's inequality gives $\mathbb P(pN_p>K)\le1/K$ for every $K>0$. By independence, $Y_{N_p}$ is a mixture of the distributions of $Y_n$, and the family $(Y_{N_p})_{0<p<1}$ is tight. The product of two tight families of random variables is tight, since
 $$
@@ -739,6 +736,7 @@ $$
 \left|\mathbb E_\pi[e^{it\sqrt p S_{N_p}}]-1\right|\le\frac12
 \qquad\text{for all }p\in(0,1).
 $$
+
 #### Step 2: a conditional characteristic function
 Write $\theta=t\sqrt p$, $g_p(x)=\mathbb E_x[e^{i\theta S_{N_p}}]$, and $c_p=\pi(g_p)$. We have $|g_p|\le1$ and $|c_p|\ge1/2$. Condition on the first step and on the event $\{N_p=1\}$. On its complement, the remaining duration is geometric with parameter $p$ and independent of the future. Thus,
 $$
@@ -753,6 +751,7 @@ $$
 u_p=\operatorname{Re}\!\left(\frac{g_p}{i\theta c_p}\right),\qquad h_p=(I-P)u_p,\qquad d_p(x,y)=u_p(y)-Pu_p(x).
 $$
 For every $p$, $u_p$ and $h_p$ are bounded and $\pi(h_p)=0$. However, one should not assume that the bounds on $u_p$ are uniform in $p$: the factor $1/\theta$ may diverge.
+
 #### Step 3: the residual converges to $h$
 First, the preceding equation and $|1-e^{-iz}|\le|z|$ give
 $$
@@ -778,6 +777,7 @@ h_p=\operatorname{Re}\left[
 \right].
 $$
 The first factor converges pointwise to $h$, the second converges to $1$ in probability, and the final term is bounded in absolute value by $4\sqrt p/|t|$. Thus $h_p\to h$ in $\pi$-probability. Moreover, $|h_p|\le2|h|+4/|t|$, an integrable bound independent of $p$. Hence the $h_p$ are uniformly integrable, and convergence in probability implies $h_p\to h$ in $L^1(\pi)$. Since each $h_p$ is centered, $\pi(h)=0$.
+
 #### Step 4: quadratic control of the increments
 Conditional variance and stationarity give
 $$
@@ -791,6 +791,7 @@ $$
 \le\frac4{t^2}.
 $$
 The factor $p$ in the variance exactly offsets the factor $\theta^2=t^2p$ in the denominator: this is where the $\sqrt p$ scaling plays its role.
+
 #### Step 5: pass to the limit without assuming $u\in L^1(\pi)$
 Set $u=\mathcal Uh$ and $v_p=\mathcal Uh_p$. The lemma gives $v_p\to u$ in $\pi$-probability and $v_p=u_p-\rho(u_p)$. Since $(I-P)u_p=h_p$, the constants cancel in the identity
 $$
@@ -825,6 +826,7 @@ with the obvious interpretation if all the constants are zero.
 
 #### An exponential lemma
 If a centered random variable $Y$ lies almost surely in an interval $[a,b]$ of length $c$, then $\mathbb E[e^{\lambda Y}]\le e^{\lambda^2c^2/8}$. To see this, set $\Lambda(\lambda)=\log\mathbb E[e^{\lambda Y}]$. Under the exponentially tilted distribution with density proportional to $e^{\lambda Y}$, $\Lambda''(\lambda)$ is the variance of $Y$. For any random variable $V\in[a,b]$, $\operatorname{Var}(V)\le(b-a)^2/4$: indeed, $\operatorname{Var}(V)\le\mathbb E[(V-(a+b)/2)^2]$. Hence $\Lambda''\le c^2/4$, and since $\Lambda(0)=\Lambda'(0)=0$, integrating twice gives the bound.
+
 #### Martingale proof
 Let $\mathcal F_i=\sigma(X_1,\ldots,X_i)$ and $M_i=\mathbb E[F\mid\mathcal F_i]$. Then $F-\mathbb EF=\sum_{i=1}^nD_i$, where $D_i=M_i-M_{i-1}$ and $\mathbb E[D_i\mid\mathcal F_{i-1}]=0$.
 Fix the first $i-1$ coordinates and consider the function of $x_i$ obtained by integrating out the future coordinates. Independence ensures that their distribution does not depend on $x_i$; the bounded-differences property therefore ensures that this function has oscillation at most $c_i$. Conditional on $\mathcal F_{i-1}$, $D_i$ is centered and lies in an interval of length at most $c_i$. Applying the preceding lemma conditionally gives
@@ -858,7 +860,6 @@ $$
 The bound may be negative; it is informative when the target places mass on a region $A_L$ that proposals visit too rarely.
 **Proof.**
 
-#### Proof
 Write $Y_0$ for the initial state and $Y_1,\ldots,Y_T$ for the successive proposals. All these variables have marginal distribution $Q$. By construction, $X_T$ belongs to the set of values $Y_0,\ldots,Y_T$, whether or not any rejections occurred. By the union bound,
 $$
 \mathbb P(X_T\in A_L)\le
@@ -897,12 +898,13 @@ In particular, Young's convolution inequality gives $\sum_i b_i^2\le(1-\delta)^{
 
 If a centered random variable $Y$ lies almost surely in an interval $[a,b]$ of length $c$, then $\mathbb E[e^{\lambda Y}]\le e^{\lambda^2c^2/8}$. To see this, set $\Lambda(\lambda)=\log\mathbb E[e^{\lambda Y}]$. Under the exponentially tilted distribution with density proportional to $e^{\lambda Y}$, $\Lambda''(\lambda)$ is the variance of $Y$. For any random variable $V\in[a,b]$, $\operatorname{Var}(V)\le(b-a)^2/4$: indeed, $\operatorname{Var}(V)\le\mathbb E[(V-(a+b)/2)^2]$. Thus $\Lambda''\le c^2/4$, and since $\Lambda(0)=\Lambda'(0)=0$, integrating twice gives the bound.
 
-#### Proof: couple two futures
+: couple two futures
 On a finite space, two distributions $\mu,\nu$ admit a maximal coupling $(U,V)$ such that $\mathbb P(U\ne V)=\|\mu-\nu\|_{\mathrm{TV}}$. Construct it by making the variables equal on their common mass $\min(\mu,\nu)$, then distributing the residual masses. For two chains started at states $x,y$, use a maximal coupling of their transitions at each step; once they meet, make them evolve together. If they are distinct, the probability they remain distinct at the next step is at most $\delta$. By induction,
 $$
 \mathbb P(X_j\ne X_j')\le\delta^{j-i},\qquad j\ge i,
 $$
 when the two chains are initialized at states $x,y$ at time $i$. At the initial time, the bound is $1$.
+
 #### Control a martingale difference
 Set $M_i=\mathbb E[F\mid X_1,\ldots,X_i]$ and $D_i=M_i-M_{i-1}$. Fix the history through time $i-1$ and compare two possible values $x,y$ at time $i$. Couple their futures using the construction above. Changing the coordinates one at a time gives
 $$
@@ -943,7 +945,6 @@ If the chain is also ergodic, the martingale CLT for stationary ergodic martinga
 
 **Proof.**
 
-#### Proof
 The transition matrix is symmetric, so the uniform distribution is invariant and the chain is reversible. The state space is finite, and the chain is irreducible and aperiodic. Then
 $$
 Ph(x)=\delta x+(1-\delta)(-x)=(2\delta-1)h(x).
@@ -1012,7 +1013,6 @@ $$
 where $D$ is relative entropy, infinite if a transition of $Q$ is impossible under $P$. Then $I(\nu)\ge0$ and $I(\nu)=0$ if and only if $\nu=\pi$.
 **Proof.**
 
-#### Proof
 For two distributions $q,p$ on a finite set, $D(q\|p)=\sum_{y:q(y)>0}q(y)\log(q(y)/p(y))$, with the convention $D=\infty$ if $q(y)>0=p(y)$. The inequality $\log t\le t-1$ implies $D(q\|p)\ge0$; equality holds exactly when $q=p$. It follows immediately that $I(\nu)\ge0$, and that $I(\pi)=0$ by choosing $Q=P$.
 Conversely, suppose $I(\nu)=0$. The set of stochastic matrices $Q$ satisfying $\nu Q=\nu$ is closed in a finite product of simplices, hence compact; it is nonempty, for example by taking $Q(x,\cdot)=\nu$. The cost is lower semicontinuous, with the convention above. Thus it attains its infimum at some matrix $Q_\star$.
 Since each term in the cost is nonnegative, zero cost forces $D(Q_\star(x,\cdot)\|P(x,\cdot))=0$ for every $x$ such that $\nu(x)>0$. For these $x$, the rows of $Q_\star$ and $P$ coincide. The other rows do not contribute to $\nu Q_\star$, so $\nu P=\nu Q_\star=\nu$. Uniqueness of the invariant probability measure for a finite irreducible matrix gives $\nu=\pi$.
@@ -1047,6 +1047,7 @@ P(n,m)=(1-a_n)\mathbf1_{\{n=m\}}+a_n\nu(m),
 \qquad \pi(n)=2^{-n}.
 $$
 Both $\nu$ and $\pi$ are probability distributions. From state $n$, the chain stays put with probability close to $1$ for large $n$; with probability $a_n$, it draws a new state according to $\nu$.
+
 #### Reversibility and ergodicity
 For $n\ne m$,
 $$
@@ -1055,6 +1056,7 @@ $$
 $$
 which is symmetric in $n,m$. Detailed balance is also immediate on the diagonal. Thus $\pi$ is invariant and $P$ is reversible. Every transition has positive probability; the chain is irreducible and aperiodic. Since it has an invariant probability measure, it is positive recurrent and converges to $\pi$ from every state.
 By Proposition 3.1 of [8], $P^kf\to\pi(f)$ in $L^2(\pi)$ for every fixed $f$.
+
 #### Yet the operator norm does not decrease
 For each $n$, set $f_n=\mathbf1_{\{n\}}-\pi(n)$. Then $\|f_n\|_2^2=\pi(n)(1-\pi(n))$. Using invariance and the covariance formula,
 $$
@@ -1089,7 +1091,6 @@ $$
 The maximizer is the tilted distribution $q_F(x)=p(x)e^{F(x)}/Z$, where $Z=\sum_xp(x)e^{F(x)}$.
 **Proof.**
 
-#### Proof
 Since $p$ is strictly positive, so is $q_F$. For any probability distribution $q$, expand its relative entropy with respect to $q_F$:
 $$
 \begin{aligned}
