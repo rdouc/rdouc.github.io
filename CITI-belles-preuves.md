@@ -981,3 +981,353 @@ The constant $0$ and each constant polynomial $1$ are sums of squares. Hence the
 
 **Why this is a beautiful proof.** Positivity of a measure becomes a semidefinite constraint through the identity $\int p^2\,d\nu=\mathbf p^\top M_k(y)\mathbf p$. For a box, the required compactness certificate is just a sum of completed squares.
 
+### Proof 29 — A change of measure for a rare hitting event
+
+**Available from:** 2026-12-02
+
+**Source.** V. Bansaye, N. Belmabrouk, X. Erny and S. Girel, [*Invasion dynamics with vanishing fitness for a quasi-critical birth-death process*](https://arxiv.org/abs/2609.15269), Proposition 3.1 and Lemma 3.2.
+
+**Assumptions.** Let $N$ be a birth-death chain with rates $\lambda(n)=nb(n/K)$ and $\mu(n)=nd(n/K)$. Set $e=b-d$, $L=\sqrt K\in\mathbb N$, and start from $y\in\{1,\ldots,L-1\}$. Stop at $T=T_0\wedge T_L$, the first hit of $0$ or $L$. Assume the article's hypotheses ensure $e\ge0$ on $[0,L/K]$.
+
+**Statement.** The stopped process
+$$M_{t\wedge T}=\frac{N_{t\wedge T}}y\exp\!\left(-\int_0^{t\wedge T}e(N_s/K)\,ds\right)$$
+is a bounded martingale. Under the measure with density $M_{t\wedge T}$, the interior birth and death rates become $b(n/K)(n+1)$ and $d(n/K)(n-1)$. If $S$ is the hit of $L$ under this new law, then
+$$\mathbb P_y(T_L<T_0)=\frac yL\,\mathbb E^Q_y\!\left[\exp\!\left(\int_0^S e(Y_s/K)\,ds\right)\right].$$
+
+**Proof.** The generator applied to $n$ gives $\mathcal A n=n e(n/K)$. Multiplication by $\exp(-\int_0^t e(N_s/K)\,ds)$ cancels this drift, so $M$ is a local martingale. Before $T$, $N\le L$ and the exponential is at most one; hence the stopped local martingale is bounded and is a true martingale.
+
+For a test function $f$, applying the generator to $nf(n)$ and subtracting the killing term $e(n/K)nf(n)$ gives
+$$\mathcal A^h f(n)=b(n/K)(n+1)[f(n+1)-f(n)]
++d(n/K)(n-1)[f(n-1)-f(n)].$$
+This identifies the rates under $Q$. At $T$, the density is zero on $\{T_0<T_L\}$ and equals $(L/y)\exp(-\int_0^S e(Y_s/K)\,ds)$ on the event of hitting $L$. Changing measure on that event gives the identity. $\square$
+
+**Why this is a beautiful proof.** The function $n$ is harmonic for the killed dynamics after a simple exponential correction. Its Doob transform makes hitting the upper boundary certain, while the rare-event probability becomes the transparent factor $y/L$ times an exponential expectation.
+
+### Proof 30 — Tracking a birth-death process by its deterministic trajectory
+
+**Available from:** 2026-12-02
+
+**Source.** Bansaye, Belmabrouk, Erny and Girel, [*Invasion dynamics with vanishing fitness for a quasi-critical birth-death process*](https://arxiv.org/abs/2609.15269), Proposition 3.8.
+
+**Assumptions and notation.** Let $X=N^K/K$ and let $x'=xe(x)$, with $x(0)=x_K(0)>0$. Assume $e(u)\ge au/2$ for $u\le v$, and that $e$ is $\kappa$-Lipschitz on $[0,(1+\varepsilon)v]$. Set $v_K\le v$, $\tau=\inf\{t:x(t)=v_K\}$ and $\theta=\inf\{t:X_t/x(t)>1+\varepsilon\}$. Let $b+d\le C$ on this interval.
+
+**Statement.** For $\eta,\varepsilon>0$,
+$$\mathbb P\!\left(\sup_{t\le\tau\wedge\theta}\left|\frac{X_t}{x(t)}-1\right|>\eta\right)
+\le C_{\eta,v,\varepsilon}K^{-1/2}\frac1{x_K(0)}
+\left(\frac{v_K}{x_K(0)}\right)^\gamma,\qquad
+\gamma=\frac{2\kappa(1+\varepsilon)}a.$$
+The power $\gamma$ is the direct bound from these assumptions; the source's sharper exponent $1+\varepsilon$ requires a near-sharp choice of local constants.
+
+**Proof.** Put $Z_t=X_t/x(t)$. Compensating the jumps gives
+$$Z_t=1+\int_0^t Z_s[e(X_s)-e(x_s)]\,ds+M_t,$$
+where, up to $\tau\wedge\theta$,
+$$\langle M\rangle_t\le\frac{C'}K\int_0^\tau\frac{ds}{x(s)}.$$
+The stopping rule gives $Z\le1+\varepsilon$, so the Lipschitz property and Grönwall imply
+$$\sup_{t\le\tau\wedge\theta}|Z_t-1|
+\le e^{\kappa(1+\varepsilon)\int_0^\tau x(s)\,ds}
+\sup_{t\le\tau\wedge\theta}|M_t|.$$
+Doob's inequality bounds the expectation of the martingale supremum by $C K^{-1/2}(\int_0^\tau ds/x(s))^{1/2}$. From $x'=xe(x)\ge(a/2)x^2$,
+$$\int_0^\tau x(s)\,ds\le\frac2a\log\frac{v_K}{x_K(0)},\qquad
+\int_0^\tau\frac{ds}{x(s)}\le\frac{2}{a\,x_K(0)^2}.$$
+Markov's inequality now yields the stated bound. $\square$
+
+**Why this is a beautiful proof.** The random-to-deterministic comparison needs only compensation, Grönwall and Doob. The exponential Grönwall factor becomes a power of the ratio of scales, making the error estimate explicit.
+
+### Proof 31 — Symmetry and drift identity for the diffusion matrix
+
+**Available from:** 2026-12-02
+
+**Source.** T. Bodineau and C. Le Bris, [*Linear Landau equation as a limit of a tagged particle in mean field interaction with a free gas*](https://arxiv.org/abs/2602.16440), Lemma 2.6(ii)–(iv), Appendix A.2.
+
+**Assumptions.** Let $d\ge3$, let $\Phi\in C_c^3(\mathbb R^d)$ be even, and let $\gamma$ be the standard Gaussian. Define
+$$D(V)=\int dx\,dv\,\gamma(v+V)\int_{-\infty}^0\nabla\Phi(x)\otimes\nabla\Phi(x+sv)\,ds.$$
+Define $\Lambda$ by the corresponding double integral involving $\operatorname{Hess}\Phi(x)$ and $\nabla\Phi(x+sv)$, as in the article. Assume the integrals and integrations by parts below are justified (the article's integrability estimates are admitted).
+
+**Statement.** $D(V)$ is symmetric positive semidefinite and
+$$\Lambda_i(V)=\sum_j\partial_jD_{ij}(V),\qquad \Lambda(V)=-D(V)V.$$
+
+**Proof.** Evenness of $\Phi$ and the substitution $(x,s)\mapsto(-x,-s)$ let us symmetrize the time integral:
+$$D(V)=\frac12\int dv\,\gamma(v+V)|v|\int_{v^\perp}
+\left(\int_{\mathbb R}\nabla\Phi(x'+uv)\,du\right)^{\otimes2}dx'.$$
+Each integrand is $w\otimes w$, proving symmetry and positivity.
+
+Differentiate under the integral. Since $\partial_k\gamma(v+V)=-(v_k+V_k)\gamma(v+V)$, integration by parts in $v$ and then in $s$ gives the double-integral expression for $\partial_kD_{ij}$. Changing $x$ to $-(x+uv)$ and using the parity of $\Phi$ identifies its divergence with the defining expression for $\Lambda$. For the second identity, use the symmetric full-line expression for $D$ and sum $\partial_jD_{ij}$. The term containing $v_j$ is
+$$\int_{\mathbb R}v\cdot\nabla\Phi(x+sv)\,ds
+=\int_{\mathbb R}\frac{d}{ds}\Phi(x+sv)\,ds=0,$$
+by compact support. The remaining term is $-\sum_jV_jD_{ij}$, as claimed. $\square$
+
+**Why this is a beautiful proof.** Symmetry turns the diffusion matrix into an integral of squares. A directional derivative along a line then removes the velocity contribution and leaves the simple drift identity $\Lambda=-DV$.
+
+### Proof 32 — A second-order Grönwall estimate on a growing time scale
+
+**Available from:** 2026-12-02
+
+**Source.** Bodineau and Le Bris, [*Linear Landau equation as a limit of a tagged particle in mean field interaction with a free gas*](https://arxiv.org/abs/2602.16440), Lemma A.5, estimate (A.24).
+
+**Assumptions.** Let $x:\mathbb R_+\to\mathbb R^d$ be $C^2$ and satisfy $x''(t)=a(t)x(t)+b(t)$, with $\|a(t)\|\le C_A N^{-a}$ for $C_A,a>0$. Put $M_t=\sup_{0\le s\le t}|b(s)|$.
+
+**Statement.** There is $c=c(C_A)$ such that, for $0\le t\le N^{a/2}$,
+$$|x(t)|+t|x'(t)|\le c\,t^2M_t+c\bigl(|x(0)|^2+t^2|x'(0)|^2\bigr)^{1/2}.$$
+
+**Proof.** Fix $t>0$ and rescale time by writing $y(r)=x(tr)$ for $0\le r\le1$. Then
+$$y''(r)=t^2a(tr)y(r)+t^2b(tr),\qquad
+\|t^2a(tr)\|\le C_A,$$
+because $t\le N^{a/2}$. The first-order system for $(y,y')$ therefore has a coefficient matrix bounded by a constant depending only on $C_A$. Its integral equation and Grönwall give
+$$\sup_{0\le r\le1}(|y(r)|+|y'(r)|)
+\le c(C_A)\bigl(|y(0)|+|y'(0)|+t^2M_t\bigr).$$
+Since $y(0)=x(0)$, $y'(0)=tx'(0)$, and $y'(1)=tx'(t)$, this is the desired estimate after combining the two initial terms with the Euclidean norm. The case $t=0$ follows directly. $\square$
+
+**Why this is a beautiful proof.** Rescaling the interval $[0,t]$ to $[0,1]$ makes the small coefficient $N^{-a}$ appear only as $t^2N^{-a}\le1$. A standard first-order Grönwall estimate then gives the sharp time factors without a time-dependent energy trick.
+
+### Proof 33 — Cantelli's inequality gives a lower confidence bound
+
+**Available from:** 2026-12-02
+
+**Source.** A. Cherkaoui, C. Halconruy and E. Petetin, [*When to Transfer: Adaptive Source Selection for Positive Transfer in Linear Models*](https://arxiv.org/abs/2510.16986), Property 5.3, Appendix 14.
+
+**Statement.** Let $Y$ have finite mean $m=\Delta^\star+b$ and variance $v>0$. For $\delta\in(0,1)$, with probability at least $1-\delta$,
+$$\Delta^\star\ge Y-b-\sqrt{v\frac{1-\delta}{\delta}}.$$
+
+**Proof.** For any $t>0$ and $u\ge0$, on $\{Y-m\ge t\}$ one has $Y-m+u\ge t+u$. Hence
+$$\mathbb P(Y-m\ge t)\le\frac{v+u^2}{(t+u)^2}.$$
+Choosing $u=v/t$ gives Cantelli's bound $v/(v+t^2)$. Take $t=\sqrt{v(1-\delta)/\delta}$, for which this ratio is $\delta$. Except on an event of probability at most $\delta$, $Y<m+t$, and therefore $\Delta^\star=m-b>Y-b-t$. This implies the asserted weak inequality. $\square$
+
+**Why this is a beautiful proof.** Optimizing a single shift parameter improves the two-sided Chebyshev bound to the exact one-sided threshold needed for a confidence bound, without assuming any particular distribution for the estimator.
+
+### Proof 34 — The variance of a Gaussian quadratic estimator
+
+**Available from:** 2026-12-02
+
+**Source.** Cherkaoui, Halconruy and Petetin, [*When to Transfer: Adaptive Source Selection for Positive Transfer in Linear Models*](https://arxiv.org/abs/2510.16986), Property 5.1, Appendix 13.
+
+**Assumptions.** Let $z\sim\mathcal N(\mu,\Sigma)$, with $\Sigma$ allowed to be singular, and let $D$ be symmetric. For a deterministic $c$, set $Y=z^\top Dz+c$.
+
+**Statement.**
+$$\operatorname{Var}(Y)=2\operatorname{Tr}((D\Sigma)^2)+4\mu^\top D\Sigma D\mu.$$
+
+**Proof.** Write $z=\mu+\Sigma^{1/2}g$, where $g\sim\mathcal N(0,I)$, and put $A=\Sigma^{1/2}D\Sigma^{1/2}$. Then
+$$Y=\text{constant}+2\mu^\top D\Sigma^{1/2}g+g^\top Ag.$$
+The linear term has variance $4\mu^\top D\Sigma D\mu$. Diagonalizing the symmetric matrix $A$ shows that the quadratic term has variance $2\operatorname{Tr}(A^2)=2\operatorname{Tr}((D\Sigma)^2)$. Their covariance is zero because centered Gaussian third moments vanish. No inverse of $\Sigma$ is used, so singular covariance is covered. $\square$
+
+**Why this is a beautiful proof.** Centering the Gaussian vector separates signal and noise contributions. Diagonalization reduces the remaining calculation to the variance of independent squared standard normals.
+
+### Proof 35 — A geometric contraction with a mixture update
+
+**Available from:** 2026-12-02
+
+**Source.** A. Cherradi, R. Janati El Idrissi, A. Durmus, E. Le Corff, G. Petetin and A. Stoehr, [*Entropic Mirror Monte Carlo*](https://arxiv.org/abs/2602.03165), Proposition 1.
+
+**Assumptions.** Let $\pi$ be the target, $\mu$ equivalent to $\pi$, and $f=d\pi/d\mu$ bounded. For $0<\varepsilon\le1$, let $F_e(\mu)\propto f^\varepsilon\mu$ and $F_K(\mu)\propto f^\varepsilon\mu K_\pi$, where $K_\pi$ leaves $\pi$ invariant. Define $Z_1=\int f^\varepsilon d\mu$ and $Z_2=\int f^\varepsilon d(\mu K_\pi)$.
+
+**Statement.** A weight $\lambda\in(0,1]$ can be chosen so that $\mu'=\lambda F_e(\mu)+(1-\lambda)F_K(\mu)$ satisfies
+$$\mathrm{KL}(\pi\|\mu')\le(1-\varepsilon)\mathrm{KL}(\pi\|\mu).$$
+
+**Proof.** Convexity of relative entropy and the density formula give
+$$\mathrm{KL}(\pi\|F_e(\mu))
+=(1-\varepsilon)\mathrm{KL}(\pi\|\mu)+\log Z_1.$$
+Data processing and $\pi K_\pi=\pi$ similarly give
+$$\mathrm{KL}(\pi\|F_K(\mu))
+\le(1-\varepsilon)\mathrm{KL}(\pi\|\mu)+\log Z_2.$$
+Thus it suffices to arrange $\lambda\log Z_1+(1-\lambda)\log Z_2\le0$. Jensen gives $\log Z_1\le0$. If $\log Z_2\le0$, any positive $\lambda$ works. Otherwise set
+$$\lambda=\frac{\log Z_2}{\log Z_2-\log Z_1}\in(0,1].$$
+This cancels the positive normalization term, proving the contraction. Iterating the step gives the geometric rate. $\square$
+
+**Why this is a beautiful proof.** The kernel update may introduce a positive normalization term, but the mirror update supplies a nonpositive one. Choosing their mixture weight to cancel these terms preserves the full geometric contraction.
+
+### Proof 36 — Contraction to the invariant law of an approximate kernel
+
+**Available from:** 2026-12-02
+
+**Source.** Cherradi, Janati El Idrissi, Durmus, Le Corff, Petetin and Stoehr, [*Entropic Mirror Monte Carlo*](https://arxiv.org/abs/2602.03165), Theorem 2 and Proposition 3.
+
+**Assumptions and admitted result.** Let $R_\gamma$ be the ULA kernel, with invariant law $\pi_\gamma$. Under the paper's log-Sobolev, smoothness and Lyapunov assumptions, admit
+$$\mathrm{KL}(\pi_\gamma\|\pi)\le4\gamma dL^2C_{LS}.$$
+Use the mirror/kernel mixture of the preceding proof, with its weights defined using the target $\pi$.
+
+**Statement.** For the iterates $\mu_t^R$ and $0<\varepsilon\le1$,
+$$\mathrm{KL}(\pi_\gamma\|\mu_t^R)
+\le(1-\varepsilon)^t\mathrm{KL}(\pi_\gamma\|\mu_0^R)
++\mathrm{KL}(\pi_\gamma\|\pi).$$
+Consequently, Pinsker and the triangle inequality give convergence in total variation to $\pi$ up to an $O(\sqrt{\gamma dL^2C_{LS}})$ bias.
+
+**Proof.** Measure the iterates relative to $\pi_\gamma$, not $\pi$. Convexity of $\mathrm{KL}(\pi_\gamma\|\cdot)$ and the same cancellation of normalization terms as above reduce the update to its two component divergences. For the mirror component, the log-density identity gives
+$$\int\log f\,d\pi_\gamma
+=\mathrm{KL}(\pi_\gamma\|\mu)-\mathrm{KL}(\pi_\gamma\|\pi),$$
+so its bound is $(1-\varepsilon)\mathrm{KL}(\pi_\gamma\|\mu)+\varepsilon\mathrm{KL}(\pi_\gamma\|\pi)$. For the kernel component, data processing with $\pi_\gamma R_\gamma=\pi_\gamma$ gives the same bound. Therefore
+$$\mathrm{KL}(\pi_\gamma\|\mu_{t+1}^R)
+\le(1-\varepsilon)\mathrm{KL}(\pi_\gamma\|\mu_t^R)
++\varepsilon\mathrm{KL}(\pi_\gamma\|\pi).$$
+Iteration sums the bias with a geometric series. Pinsker then bounds the distance to $\pi_\gamma$, and a second application bounds the distance between $\pi_\gamma$ and $\pi$. $\square$
+
+**Why this is a beautiful proof.** Changing the reference law to the kernel's own invariant distribution restores the exact contraction argument. The discretization error enters once as a bias and remains bounded under iteration.
+
+### Proof 37 — Stratified descent from projected gradients
+
+**Available from:** 2026-12-02
+
+**Source.** A. Chzhen and M. Schechtman, [*On convergence rates of subgradient descent on semialgebraic functions*](https://arxiv.org/abs/2604.17060), Lemma 3.2.
+
+**Assumptions.** Let $f$ be $G$-Lipschitz on a compact set with a smooth stratification. On a tubular neighborhood of a stratum $X$, assume the projection $\pi_X$ is smooth, its Jacobian has tangential eigenvalues between $\underline\lambda$ and $\bar\lambda$, and the tangent spaces and projected subgradients satisfy the paper's regularity bounds. Let $x^+=x-\gamma v$, $v\in\partial f(x)$, and assume the segment remains in the neighborhood with $\gamma$ satisfying the lemma's step-size bounds.
+
+**Statement.** For $g_X=f\circ\pi_X$, the projected objective decreases up to a squared distance-to-stratum error:
+$$g_X(x^+)-g_X(x)\le-\gamma A_1\|\nabla g_X(x)\|^2
++\gamma A_2\left(\frac{\operatorname{dist}(x,X)}
+{\operatorname{dist}(x,X_{\dim X-1})}\right)^2,$$
+with constants depending on the stated geometric bounds.
+
+**Proof.** Along $c_t=x+t(x^+-x)$, the projected curve has velocity
+$$\dot{\pi_X(c_t)}=-\gamma\,D\pi_X(c_t)P_{\pi_X(c_t)}v.$$
+The eigenvalue bounds make its tangential component a descent direction. The regularity assumptions bound the difference between the projected subgradient and the stratum gradient by a term proportional to the distance from $x$ to $X$, divided by the distance to the lower-dimensional skeleton. The step-size restriction keeps that denominator comparable along the segment. Apply the chain rule, use Young's inequality to absorb the gradient-error cross term into the negative quadratic term, and use the Jacobian bounds to compare the stratum gradient with $\nabla g_X(x)$. The remaining term is the displayed squared distance ratio. $\square$
+
+**Caveat.** The source extraction obscures part of the derivation of the exact constants. The argument and error structure are recorded here; the constants should be checked against the original paper before using them quantitatively.
+
+**Why this is a beautiful proof.** Stratification turns a nonsmooth step into an approximate smooth descent on a single stratum. Geometry controls the tangential error, and Young's inequality isolates the precise penalty for being off the stratum.
+
+### Proof 38 — Counting the cost of stratum switches
+
+**Available from:** 2026-12-02
+
+**Source.** Chzhen and Schechtman, [*On convergence rates of subgradient descent on semialgebraic functions*](https://arxiv.org/abs/2604.17060), Lemmas 3.10 and 3.4(4), and Theorem 3.
+
+**Assumptions.** Use the nested inner and outer neighborhoods of the article, a bounded subgradient norm $\|v_k\|\le G$, and a valid stratum selection whose between-switch conditions guarantee that the iterate leaves the outer neighborhood before the next switch of the same type.
+
+**Statement.** The total switching cost in the descent sum is bounded by
+$$C\,|\mathcal X|G^2K\gamma^{1+\beta-\alpha},$$
+where $\mathcal X$ is the finite stratification and $\alpha<\beta$ are the neighborhood exponents.
+
+**Proof.** A switch from one stratum to another costs at most a constant times $G$ times the distance to the lower-dimensional stratum. At a switch of rank $r$, the inner-neighborhood condition makes this distance $O(\gamma^{(r+1)\beta})$. Between consecutive switches of the same type, the iterate must cross from the inner to the outer neighborhood; their separation is at least a constant times $\gamma^{\alpha+r\beta}$. Since each step moves by at most $G\gamma$, at most $O(GK\gamma^{1-\alpha-r\beta})$ such switches can occur. Multiplying the per-switch cost by this count cancels the rank-dependent factor:
+$$\gamma^{(r+1)\beta}\gamma^{1-\alpha-r\beta}
+=\gamma^{1+\beta-\alpha}.$$
+Sum over ranks and strata, then insert this bound into the descent inequality. $\square$
+
+**Why this is a beautiful proof.** Each switch is cheap but can happen often. The inner/outer buffer controls their number, and the rank-dependent scales cancel exactly in the total cost.
+
+### Proof 39 — A minimax regret lower bound by indistinguishable histories
+
+**Available from:** 2026-12-02
+
+**Source.** J. Reboul, A. Croissant and C. Halconruy, [*Confessions of a Masked MDP*](https://arxiv.org/abs/2610.28360), Theorem 2.1.
+
+**Assumptions.** Let $N=d-1\ge2$ and consider the paper's two-state, horizon-$H$ linear MDP, with $N$ candidate actions at the initial state. For each hidden index $J\in[N]$, exactly action $J$ is valid there; every failed action gives the same observation, independent of $J$, and incurs regret $H$.
+
+**Statement.** For every algorithm,
+$$\sup_{u^\star\in C_0}\mathbb E_{u^\star}R(T)
+\ge\frac H4\min\{T,d-1\}.$$
+
+**Proof.** Choose $J$ uniformly from $[N]$ and fix the algorithm's internal randomness. Consider the counterfactual action sequence $k_1,k_2,\ldots$ obtained if every trial fails. It is independent of $J$, because all failures look identical. If $J$ is not among the first $t$ proposed actions, then the actual history agrees with this counterfactual through episode $t$, and that episode also fails. Thus for $t\le N$,
+$$\mathbb E[\text{regret}_t]\ge H\,\mathbb P(J\notin\{k_1,\ldots,k_t\})
+\ge H\frac{N-t}{N}.$$
+Summing to $m=\min\{T,N\}$ gives
+$$\mathbb E R(T)\ge H\frac{m(2N-m-1)}{2N}
+\ge\frac{Hm}{4},$$
+using $m\le N$ and $N\ge2$. The supremum over parameters is at least this average over $J$. $\square$
+
+**Why this is a beautiful proof.** One counterfactual history captures every algorithm's behavior until it succeeds. The lower bound is then just a count of how many hidden actions can have been ruled out.
+
+### Proof 40 — Exploration regret paid for by dimension reduction
+
+**Available from:** 2026-12-02
+
+**Source.** Reboul, Croissant and Halconruy, [*Confessions of a Masked MDP*](https://arxiv.org/abs/2610.28360), Proposition 3.2.
+
+**Assumptions and notation.** Let $V_t$ be the version space before episode $t$, and let $\Psi_t$ be the dimension of the unresolved feature subspace defined in the article. The nonnegative price $\mathring\lambda_t$ is the auxiliary MDP's cost for reaching an informative state. Admit the paper's auxiliary-planning construction and its measurability assumptions.
+
+**Statement.**
+$$\mathbb E_{u^\star}R(T)\le
+\mathbb E_{u^\star}\sum_{t=1}^T\mathring\lambda_t(\Psi_t-\Psi_{t+1}).$$
+
+**Proof.** By the definition of the equilibrium price, the conditional regret of episode $t$ is at most $\mathring\lambda_t$ times the probability of reaching an informative state. Reaching such a state reveals a feature whose value is constant on the updated version space $V_{t+1}$ but was not constant on $V_t$. Its component in the unresolved feature span therefore adds at least one new direction to the resolved subspace. Hence
+$$\mathbf1\{\text{informative state reached}\}\le\Psi_t-\Psi_{t+1}.$$
+Since $V_{t+1}\subseteq V_t$, the potential is nonincreasing. Taking conditional expectations, multiplying by the measurable price and summing proves the claim by the tower property. $\square$
+
+**Why this is a beautiful proof.** The price converts the cost of exploration into a cost per newly resolved direction. A simple dimension potential telescopes, replacing a worst-case horizon factor by an instance-dependent information measure.
+
+### Proof 41 — The kernel equation for reflected Brownian motion
+
+**Available from:** 2026-12-02
+
+**Source.** S. Franceschi, [*How to Study Reflected Brownian Motion in a Quadrant via Kernel Functional Equations?*](https://arxiv.org/abs/2606.06187), Proposition 6.2, using the basic adjoint relationship in Proposition 4.2.
+
+**Assumptions.** Let $\pi$ be the invariant law in the quadrant, with boundary measures $\pi_1,\pi_2$. Admit the basic adjoint relationship
+$$\int Gf\,d\pi+\sum_{i=1}^2\int R_i\cdot\nabla f\,d\pi_i=0,$$
+where $G=\tfrac12\Delta+\rho\partial_{12}+\mu\cdot\nabla$. Define $\hat\pi(x,y)=\int e^{xz_1+yz_2}\pi(dz)$ and the one-dimensional boundary transforms $\hat\pi_1(y),\hat\pi_2(x)$.
+
+**Statement.** For $\Re x,\Re y<0$,
+$$-K(x,y)\hat\pi(x,y)=k_1(x,y)\hat\pi_1(y)+k_2(x,y)\hat\pi_2(x),$$
+where $K=\tfrac12(x^2+y^2+2\rho xy)+\mu_1x+\mu_2y$, $k_1=x+r_1y$, and $k_2=r_2x+y$.
+
+**Proof.** Test the adjoint relationship with $f(z)=e^{xz_1+yz_2}$. Negative real parts ensure $f$ and its first two derivatives are bounded. Since exponentials are eigenfunctions of the constant-coefficient differential operator, $Gf=K(x,y)f$. On the boundary supporting $\pi_1$, $z_1=0$, so $R_1\cdot\nabla f=(x+r_1y)e^{yz_2}=k_1\ e^{yz_2}$. Similarly, the second boundary term is $k_2\hat\pi_2(x)$. Substitution into the adjoint relationship yields the equation. For complex parameters, apply the identity to real and imaginary parts. $\square$
+
+**Why this is a beautiful proof.** An exponential test function diagonalizes the generator, while each boundary measure removes one coordinate. The reflected diffusion's stationary balance becomes an algebraic kernel equation.
+
+### Proof 42 — Kernel involutions produce a difference equation
+
+**Available from:** 2026-12-02
+
+**Source.** Franceschi, [*How to Study Reflected Brownian Motion in a Quadrant via Kernel Functional Equations?*](https://arxiv.org/abs/2606.06187), Proposition 7.2.
+
+**Assumptions.** Assume the kernel curve $K(x,y)=0$ has the paper's uniformization $(x(s),y(s))$, with $s=e^{i\omega}$ and $\beta=\arccos(-\rho)$. Admit the analytic continuation and overlap properties of the boundary transforms used in the article.
+
+**Statement.** If $\pi_1(\omega)=\hat\pi_1(y(e^{i\omega}))$, then
+$$\pi_1(\omega+2\beta)=
+\frac{k_1(\omega)k_2(\zeta\omega)}
+{k_2(\omega)k_1(\zeta\omega)}\,\pi_1(\omega),$$
+where $\zeta\omega=-\omega+2\pi$ and the $k_i$ are evaluated on the kernel curve.
+
+**Proof.** For fixed $x$, the two roots in $y$ of $K(x,y)=0$ are exchanged by the involution $\zeta(x,y)=(x,-2(\rho x+\mu_2)-y)$. The second root exchange is $\eta(x,y)=(-2(\rho y+\mu_1)-x,y)$. Under the uniformization, $\zeta(s)=1/s$ and $\eta(s)=e^{2i\beta}/s$; thus $\eta\zeta$ translates $\omega$ by $2\beta$.
+
+On the kernel curve, the kernel equation from the preceding proof reduces to $k_1\pi_1+k_2\pi_2=0$. Apply it at $\omega$ and at $\zeta\omega$. Since $\pi_2$ depends only on $x$, it is invariant under $\zeta$; eliminate $\pi_2$ to obtain
+$$\pi_1(\zeta\omega)=
+\frac{k_1(\omega)k_2(\zeta\omega)}
+{k_2(\omega)k_1(\zeta\omega)}\pi_1(\omega).$$
+Finally $\pi_1$ is invariant under $\eta$, so $\pi_1(\eta\zeta\omega)=\pi_1(\zeta\omega)$, giving the stated translation relation wherever the transforms are defined. The admitted continuation extends it to the article's domains. $\square$
+
+**Why this is a beautiful proof.** Two root-swapping symmetries of a quadratic curve compose to a translation. Eliminating one boundary transform turns a two-variable stationary equation into a one-variable difference equation.
+
+### Proof 43 — Majorization by the meet and an extreme point
+
+**Available from:** 2026-12-02
+
+**Source.** A. Stévins, M. G. Jabbour, S. Deside and N. J. Cerf, [*Majorization precursors to supermodularity and subadditivity on the majorization lattice*](https://arxiv.org/abs/2605.30331), Theorem 2.
+
+**Assumptions.** Let $p,q$ be decreasing probability vectors of length $d$. Write $S_k(x)$ for the sum of the $k$ largest coordinates, and let $p\wedge q$ be their meet, so $S_k(p\wedge q)=\min(S_k(p),S_k(q))$.
+
+**Statement.**
+$$p\oplus q\prec(p\wedge q)\oplus e,\qquad e=(1,0,\ldots,0).$$
+
+**Proof.** Put $A=p\oplus q$ and $C=(p\wedge q)\oplus e$. The sum of the $k$ largest coordinates of a concatenation is
+$$S_k(A)=\max_l\{S_l(p)+S_{k-l}(q)\}.$$
+For every admissible $l$, let $a=S_l(p)$ and $b=S_{k-l}(q)$. If $l=0$ or $l=k$, one summand is zero and $a+b\le1$. Otherwise $l,k-l\le k-1$, so
+$$a+b\le1+S_{k-1}(p),\qquad
+a+b\le1+S_{k-1}(q).$$
+Taking the smaller upper bound gives
+$$a+b\le1+\min\{S_{k-1}(p),S_{k-1}(q)\}=S_k(C).$$
+Maximize over $l$; the total sums agree, proving the majorization relation. $\square$
+
+**Why this is a beautiful proof.** A potentially long case analysis collapses to the fact that each partial sum is at most one. The extreme vector $e$ supplies exactly the extra unit needed to control the concatenation.
+
+### Proof 44 — The meet and join are more spread out than the original pair
+
+**Available from:** 2026-12-02
+
+**Source.** Stévins, Jabbour, Deside and Cerf, [*Majorization precursors to supermodularity and subadditivity on the majorization lattice*](https://arxiv.org/abs/2605.30331), Theorem 1.
+
+**Assumptions and admitted fact.** Let $p,q$ be decreasing probability vectors. Write $m=p\wedge q$, $j=p\vee q$, and define
+$$\beta_i=\max(S_i(p),S_i(q))-\max(S_{i-1}(p),S_{i-1}(q)).$$
+Admit the cited relation $j\prec\beta^\downarrow$ and the fact that majorization is preserved under concatenation.
+
+**Statement.**
+$$(p\wedge q)\oplus(p\vee q)\prec p\oplus q.$$
+
+**Proof.** First compare $m\oplus\beta$ with $p\oplus q$. The increment formulas for the meet and $\beta$ give
+$$m_i+\beta_i=p_i+q_i.$$
+Also, each of $m_i$ and $\beta_i$ lies between $\min(p_i,q_i)$ and $\max(p_i,q_i)$. Thus the pair $(m_i,\beta_i)$ is obtained from $(p_i,q_i)$ by a two-coordinate doubly stochastic averaging. Applying these pairwise transformations and concatenating gives $m\oplus\beta\prec p\oplus q$.
+
+Next, $j\prec\beta^\downarrow$. For each $k$, the partial-sum formula for a concatenation yields
+$$S_k(m\oplus j)=\max_l\{S_l(j)+S_{k-l}(m)\}
+\le\max_l\{S_l(\beta^\downarrow)+S_{k-l}(m)\}
+=S_k(m\oplus\beta).$$
+Hence $m\oplus j\prec m\oplus\beta$. Transitivity proves the result. $\square$
+
+**Why this is a beautiful proof.** The majorization comparison factors into two transparent steps: local averaging of each coordinate pair, followed by monotonicity of partial sums under concatenation.
+
