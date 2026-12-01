@@ -751,7 +751,7 @@ Taking expectations proves the claim. $\square$
 
 **Source.** Goujaud, Dieuleveut and Taylor, [*On Fundamental Proof Structures in First-Order Optimization*](https://arxiv.org/abs/2310.02015), Section 4.1.
 
-**Setup.** In a Gram-matrix formulation, let $F$ and $G\succeq0$ satisfy the initial bound $\langle F,v_I\rangle+\langle G,M_I\rangle\le R^2$, class inequalities $\langle F,v_F^{(k)}\rangle+\langle G,M_F^{(k)}\rangle\le0$, and algorithm equalities $\langle F,v_A^{(l)}\rangle+\langle G,M_A^{(l)}\rangle=0$. Suppose $\tau\ge0$, $\lambda_F^{(k)}\ge0$, and
+**Setup.** In a Gram-matrix formulation, let a vector $F$ and a matrix $G\succeq0$ satisfy the initial bound $\langle F,v_I\rangle+\langle G,M_I\rangle\le R^2$, class inequalities $\langle F,v_F^{(k)}\rangle+\langle G,M_F^{(k)}\rangle\le0$, and algorithm equalities $\langle F,v_A^{(l)}\rangle+\langle G,M_A^{(l)}\rangle=0$. Suppose $\tau\ge0$, $\lambda_F^{(k)}\ge0$, and
 $$
 v_P-\tau v_I-\sum_k\lambda_F^{(k)}v_F^{(k)}-\sum_l\lambda_A^{(l)}v_A^{(l)}=0,
 $$
