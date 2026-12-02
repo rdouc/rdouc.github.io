@@ -1298,3 +1298,162 @@ $$
 where $r(Y)$ is bounded by a constant plus a constant times $\|Y\|_F$. Outside a sufficiently large ball, $r(Y)\le 2(1-\alpha_0)\|Y\|_F^2/(dn)$. On that ball, the excess over the desired negative quadratic bound is uniformly bounded. Choosing $C$ accordingly proves the drift inequality.
 
 **Why this is a beautiful proof.** The identity $\sum_lS_{k,l}=I$, obtained by partitioning directions according to the matching, provides both the negative quadratic drift and the bound $S_{k,l}\preceq I$ needed to control the squared-gradient term. The simple Lyapunov function $\|Y\|_F^2$ therefore controls a noisy, nonsmooth, nonconvex scheme despite the sorting permutations in its gradient.
+
+### Proof 33 — Exponential convergence of the Langevin diffusion in total variation
+
+**Available from:** 2026-12-02
+
+**Source:** A. S. Dalalyan, *Theoretical guarantees for approximate sampling from smooth and log-concave densities*, J. R. Stat. Soc. B 79(3), 2017, pp. 651–676. Lemma 1, stated on p. 654, proof in Appendix A.2.1 (pp. 672–673).
+
+**Setting and hypotheses.**
+- $f:\mathbb R^p\to\mathbb R$ is $C^1$ and $m$-strongly convex. This is the first inequality of assumption (1), which I read as $f(\theta')-f(\theta)-\nabla f(\theta)^\top(\theta'-\theta)\ge \tfrac m2\|\theta'-\theta\|_2^2$.
+- $\nabla f$ is Lipschitz, so the SDE $dL_t=-\nabla f(L_t)\,dt+\sqrt2\,dW_t$ has a unique strong solution with semigroup $(P_t)_{t\ge0}$.
+- $\pi\propto e^{-f}$ is invariant for $(P_t)$.
+- $\nu$ is a probability density with $\chi^2(\nu\|\pi)=\int(\nu/\pi-1)^2\,d\pi<\infty$.
+- $\|\mu-\mu'\|_{TV}=\sup_A|\mu(A)-\mu'(A)|$.
+
+**Claim.** For all $t\ge0$,
+$$\|\nu P_t-\pi\|_{TV}\le \tfrac12\,\chi^2(\nu\|\pi)^{1/2}e^{-mt}.$$
+
+**Admitted result.** The strong convexity gives a spectral gap $\ge m$ for the generator of the diffusion (Chen–Wang 1997; Bakry–Émery). Equivalently, for every $\psi\in L^2(\pi)$,
+$$\|P_t\psi-\pi(\psi)\|_{L^2(\pi)}\le e^{-mt}\|\psi-\pi(\psi)\|_{L^2(\pi)}.\tag{$*$}$$
+The paper takes this from the literature and I do not reprove it.
+
+**Proof.** Fix a Borel set $A$ and set $\varphi=\mathbf 1_A-\pi(A)$, so $P_t\varphi(x)=P_t(x,A)-\pi(A)$.
+
+1. By definition, $\nu P_t(A)-\pi(A)=\int \nu(x)\,P_t\varphi(x)\,dx$.
+2. By invariance of $\pi$, $\int P_t\varphi\,d\pi=\pi(P_t\mathbf 1_A)-\pi(A)=0$. Hence
+$$\nu P_t(A)-\pi(A)=\int P_t\varphi(x)\Big(\tfrac{\nu(x)}{\pi(x)}-1\Big)\pi(x)\,dx.$$
+3. By Cauchy–Schwarz in $L^2(\pi)$,
+$$|\nu P_t(A)-\pi(A)|\le \|P_t\varphi\|_{L^2(\pi)}\,\chi^2(\nu\|\pi)^{1/2}.$$
+4. Since $\pi(\varphi)=0$, $(*)$ gives $\|P_t\varphi\|_{L^2(\pi)}\le e^{-mt}\|\varphi\|_{L^2(\pi)}$.
+5. Compute $\|\varphi\|^2_{L^2(\pi)}=\pi(A)(1-\pi(A))\le\frac14$.
+6. Combining 3–5, $|\nu P_t(A)-\pi(A)|\le \frac12 e^{-mt}\chi^2(\nu\|\pi)^{1/2}$. Take the supremum over $A$. $\square$
+
+**Subtle points.**
+- The $\chi^2$ factor in the statement is $\chi^2(\nu\|\pi)^{1/2}$ (square root). The extracted text is garbled here, but the Cauchy–Schwarz computation forces this form.
+- The exponent $e^{-mt}$ matches the Ornstein–Uhlenbeck case $f=\frac m2\|x\|^2$, where $m$ is exactly the spectral gap.
+- Step 2 uses invariance to insert the centring term. Without it, Cauchy–Schwarz would give no decay.
+
+**Why this is a beautiful proof.** A single duality trick reduces total variation to a variance computation. The $\frac12$ comes for free from the Bernoulli variance $\pi(A)(1-\pi(A))\le\frac14$. Spectral information is converted into a sharp $\chi^2\to TV$ bound in four lines.
+
+### Proof 34 — One-step descent for the LMC algorithm and its stationary bias
+
+**Available from:** 2026-12-02
+
+**Source:** A. S. Dalalyan, *Theoretical guarantees for approximate sampling from smooth and log-concave densities*, J. R. Stat. Soc. B 79(3), 2017, pp. 651–676. Proposition 3 (which strengthens Proposition 1, p. 655), proof on pp. 671–672.
+
+**Hypotheses.**
+- $f$ is $C^1$ on $\mathbb R^p$, $m$-strongly convex and $M$-smooth (assumption (1)), with $f^*=\inf f$.
+- $\vartheta^{(k+1)}=\vartheta^{(k)}-h\nabla f(\vartheta^{(k)})+\sqrt{2h}\,\xi^{(k+1)}$, with $\xi^{(k)}$ i.i.d. $\mathcal N(0,I_p)$ independent of $\vartheta^{(0)}$.
+- $\mathbb E f(\vartheta^{(0)})<\infty$.
+- $0<h<2/M$. The paper states $h\le 1/M$, but the argument only uses $h<2/M$.
+
+**Claim.** With $\gamma=mh(2-Mh)$,
+$$\mathbb E[f(\vartheta^{(k)})-f^*]\le(1-\gamma)^k\,\mathbb E[f(\vartheta^{(0)})-f^*]+\frac{Mp}{m(2-Mh)}.$$
+
+**Proof.**
+
+*Step 0: auxiliary inequalities.*
+- (a) Smoothness: $f(y)\le f(x)+\nabla f(x)^\top(y-x)+\frac M2\|y-x\|^2$. To see this, write $f(y)-f(x)-\nabla f(x)^\top(y-x)=\int_0^1(\nabla f(x+s(y-x))-\nabla f(x))^\top(y-x)\,ds$ and bound the integrand by $Ms\|y-x\|^2$.
+- (b) Polyak–Łojasiewicz: strong convexity gives $f(y)\ge f(x)+\nabla f(x)^\top(y-x)+\frac m2\|y-x\|^2$. Minimising the right-hand side over $y$ gives $f^*\ge f(x)-\frac1{2m}\|\nabla f(x)\|^2$, i.e. $\|\nabla f(x)\|^2\ge 2m(f(x)-f^*)$.
+
+*Step 1: one step.* Write $\vartheta=\vartheta^{(k)}$ and $\vartheta^+=\vartheta^{(k+1)}$. Apply (a) with $y-x=-h\nabla f(\vartheta)+\sqrt{2h}\,\xi$:
+$$f(\vartheta^+)\le f(\vartheta)-h\|\nabla f(\vartheta)\|^2+\sqrt{2h}\,\nabla f(\vartheta)^\top\xi+\tfrac M2\|{-h}\nabla f(\vartheta)+\sqrt{2h}\,\xi\|^2.$$
+
+*Step 2: expectation.* Since $\xi$ is independent of $\vartheta$ and centred, the linear term vanishes and the cross term in the square vanishes. Also $\mathbb E\|\xi\|^2=p$. Therefore
+$$\mathbb E f(\vartheta^+)\le\mathbb E f(\vartheta)-h\Big(1-\tfrac{Mh}2\Big)\mathbb E\|\nabla f(\vartheta)\|^2+Mhp.$$
+All expectations are finite because $\nabla f$ is Lipschitz (quadratic growth) and $\vartheta^{(k)}$ has finite second moments by induction.
+
+*Step 3: contraction.* Since $1-Mh/2>0$, apply (b) to get
+$$\mathbb E[f(\vartheta^+)-f^*]\le(1-\gamma)\,\mathbb E[f(\vartheta)-f^*]+Mhp,\qquad \gamma=mh(2-Mh).$$
+Here $m\le M$, which follows from (a) combined with strong convexity. Hence $\gamma\le Mh(2-Mh)\le1$, and $\gamma>0$.
+
+*Step 4: iteration.* Induction gives
+$$\mathbb E[f(\vartheta^{(k)})-f^*]\le(1-\gamma)^k\,\mathbb E[f(\vartheta^{(0)})-f^*]+Mhp\sum_{j<k}(1-\gamma)^j.$$
+Bound the geometric sum by $1/\gamma$. Then $Mhp/\gamma=Mp/(m(2-Mh))$. $\square$
+
+**Subtle points.**
+- Order matters: use the PL bound (b) only after taking expectations in Step 2, and only when the coefficient of $\mathbb E\|\nabla f\|^2$ is non-positive. This needs $Mh<2$.
+- The stationary bias $Mp/(m(2-Mh))$ is of order $\kappa p$ (with $\kappa=M/m$), independent of $h$. The chain does not converge to a minimiser, but it stays in a region of controlled size.
+- I do not reproduce inequality (31) of the paper, since it is unreadable in the extraction.
+
+**Why this is a beautiful proof.** This is the stochastic analogue of the textbook gradient-descent analysis, adapted at no extra cost to the noise. The only differences are the additive $Mhp$, coming from the Gaussian second moment, and the Gaussian cancellation of the linear term. It shows that the unadjusted chain does not blow up as soon as $h<1/M$, with no Metropolis correction.
+
+### Proof 35 — Kullback–Leibler distance between the Langevin diffusion and its Euler discretization
+
+**Available from:** 2026-12-02
+
+**Source:** A. S. Dalalyan, *Theoretical guarantees for approximate sampling from smooth and log-concave densities*, J. R. Stat. Soc. B 79(3), 2017, pp. 651–676. Lemma 2, stated on p. 656, proof on p. 673 (using Corollary 4, p. 672). The constants in the extraction of (12) are unreadable. The explicit constants below are my own reconstruction, and I checked that the last term agrees with the visible $pKM^2h^2/4$.
+
+**Hypotheses.**
+- $f$ is $C^1$, with $\nabla f$ $M$-Lipschitz, and $\theta^*$ is a stationary point ($\nabla f(\theta^*)=0$).
+- $f$ is $m$-strongly convex, so that $f\ge f^*$ (this is used in the one-step descent).
+- $h\le 1/(aM)$ with $a\ge1$, $T=Kh$, and the initial value $\vartheta^{(0)}$ has $\mathbb E\|\vartheta^{(0)}-\theta^*\|^2<\infty$.
+- $D$ is the piecewise-constant-drift diffusion $dD_t=-\nabla f(D_{kh})\,dt+\sqrt2\,dW_t$ on $[kh,(k+1)h)$. Its values at the times $kh$ have the law of the LMC iterates.
+
+**Admitted result (Girsanov, as in formula (11)).** Under the linear-growth condition on the drift, and with the same initial law,
+$$\mathrm{KL}=\tfrac14\int_0^T\mathbb E\big\|\nabla f(D_t)+b_t(D)\big\|^2dt,$$
+the expectation being under the law of $D$. This is the KL of the law of $D$ with respect to that of $L$. For the total-variation application only the symmetric Pinsker bound is used, so the direction does not matter.
+
+**Claim.**
+$$\mathrm{KL}\le \frac{aM^3h^2}{12(2a-1)}\,\mathbb E\|\vartheta^{(0)}-\theta^*\|^2+\frac{aM^3Kh^3p}{6(2a-1)}+\frac{M^2Khp\,h}{4}.$$
+
+**Proof.**
+
+*Step 1: reduce to a path increment.* Here $b_t(D)=-\nabla f(D_{kh})$ on $[kh,(k+1)h)$. By Lipschitz continuity,
+$$\mathrm{KL}\le\frac{M^2}4\sum_{k=0}^{K-1}\int_{kh}^{(k+1)h}\mathbb E\|D_t-D_{kh}\|^2dt.$$
+
+*Step 2: the increment.* For $t\in[kh,(k+1)h)$, $D_t-D_{kh}=-(t-kh)\nabla f(D_{kh})+\sqrt2(W_t-W_{kh})$. The Brownian increment is independent of $D_{kh}$ and centred, so
+$$\mathbb E\|D_t-D_{kh}\|^2=(t-kh)^2\mathbb E\|\nabla f(D_{kh})\|^2+2p(t-kh).$$
+Integrate over $[kh,(k+1)h]$: $\frac{h^3}3\mathbb E\|\nabla f(\vartheta^{(k)})\|^2+ph^2$. Therefore
+$$\mathrm{KL}\le\frac{M^2h^2}{12}\Big(h\sum_{k<K}\mathbb E\|\nabla f(\vartheta^{(k)})\|^2\Big)+\frac{M^2Kph^2}4.$$
+
+*Step 3: bound the gradient sum.* From the one-step inequality of Proof 34 (see Step 2 there),
+$$h\Big(1-\tfrac{Mh}2\Big)\mathbb E\|\nabla f(\vartheta^{(k)})\|^2\le\mathbb E[f(\vartheta^{(k)})-f(\vartheta^{(k+1)})]+Mhp.$$
+Since $h\le1/(aM)$, $1-\frac{Mh}2\ge\frac{2a-1}{2a}$. Summing over $k$ telescopes:
+$$h\sum_{k<K}\mathbb E\|\nabla f(\vartheta^{(k)})\|^2\le\frac{2a}{2a-1}\big(\mathbb E f(\vartheta^{(0)})-f^*+KMhp\big).$$
+(We used $\mathbb E f(\vartheta^{(K)})\ge f^*$.)
+
+*Step 4: initial term.* With $\nabla f(\theta^*)=0$ and smoothness, $f(\vartheta^{(0)})-f^*\le f(\vartheta^{(0)})-f(\theta^*)\le\frac M2\|\vartheta^{(0)}-\theta^*\|^2$. Hence
+$$h\sum\mathbb E\|\nabla f\|^2\le\frac{a}{2a-1}\big(M\,\mathbb E\|\vartheta^{(0)}-\theta^*\|^2+2KMhp\big).$$
+
+*Step 5: conclude.* Substitute into Step 2. $\square$
+
+**Subtle points.**
+- Girsanov is admitted, and the Novikov-type condition is the linear growth of $b$.
+- The factor $\frac{2a-1}{a}$ comes from $2-Mh\ge2-1/a$. For $a=1$ it equals 1; the paper notes that the slightly larger $a$ it recommends makes it close to 2.
+- The two error terms scale differently. The $h^2$ term (path variance) dominates the $h^3$ term (gradient size), which is why the leading rate is $pTM^2h$.
+
+**Why this is a beautiful proof.** Girsanov converts a statement about whole path laws into a one-line moment computation. The gradient-descent descent lemma, already proved for the LMC chain, then controls the accumulated gradients. Two tools, previously unrelated, fit together exactly.
+
+### Proof 36 — Kullback–Leibler distance between log-concave approximations
+
+**Available from:** 2026-12-02
+
+**Source:** A. S. Dalalyan, *Theoretical guarantees for approximate sampling from smooth and log-concave densities*, J. R. Stat. Soc. B 79(3), 2017, pp. 651–676. Lemma 3, p. 660. The extracted statement is garbled (tildes and the direction of the KL are lost). I use the version consistent with the visible proof: the inequality $f\le\tilde f$ and expectations under the target $\pi$.
+
+**Hypotheses.**
+- $f,\tilde f:\mathbb R^p\to\mathbb R$ with $f\le\tilde f$ everywhere.
+- $e^{-f}$ and $e^{-\tilde f}$ are integrable.
+- $\pi\propto e^{-f}$ and $\tilde\pi\propto e^{-\tilde f}$, with normalising constants $Z$ and $\tilde Z$.
+- $g=\tilde f-f\ge0$, with $\mathbb E_\pi g^2<\infty$ (otherwise the bound is trivial).
+
+**Claim.**
+$$\mathrm{KL}(P_\pi\|P_{\tilde\pi})\le\tfrac12\,\mathbb E_\pi[g^2],\qquad\text{hence}\qquad \|P_\pi-P_{\tilde\pi}\|_{TV}\le\tfrac12\big(\mathbb E_\pi g^2\big)^{1/2}.$$
+
+**Proof.**
+
+1. We have $\log\frac{\pi}{\tilde\pi}=g+\log\frac{\tilde Z}{Z}$.
+2. Moreover $\frac{\tilde Z}{Z}=\int e^{-g}\,d\pi=\mathbb E_\pi e^{-g}$. Therefore
+$$\mathrm{KL}(P_\pi\|P_{\tilde\pi})=\mathbb E_\pi g+\log\mathbb E_\pi e^{-g}.$$
+3. Using $\log u\le u-1$ gives $\mathrm{KL}\le\mathbb E_\pi[g+e^{-g}-1]$.
+4. For $g\ge0$, Taylor with Lagrange remainder gives $e^{-g}\le1-g+\frac{g^2}2$ (the remainder $\frac{g^2}2e^{-\xi}\le\frac{g^2}2$). This gives $\mathrm{KL}\le\frac12\mathbb E_\pi g^2$.
+5. Pinsker's inequality $\|\cdot\|_{TV}\le\sqrt{\mathrm{KL}/2}$ gives $\sqrt{\frac14\mathbb E_\pi g^2}$. $\square$
+
+**Subtle points.**
+- Both hypotheses, $g\ge0$ and the direction $\mathrm{KL}(P_\pi\|P_{\tilde\pi})$, matter. The inequality $e^{-g}\le1-g+g^2/2$ fails for $g<0$. The relevant case in the paper is the strongly log-concave approximation $\tilde f=f+$ a nonnegative penalty (formula (18)).
+- The text of Section 4.3 states the lemma only as a bound by $\|f-\tilde f\|_\infty$, a consequence of the $L^2(\pi)$ bound.
+- Normalising constants cancel only up to the term $\log(\tilde Z/Z)$, which is exactly what steps 2–4 control.
+
+**Why this is a beautiful proof.** The proof removes the intractable normalising constants by recognising their ratio as an expectation. Then the elementary inequality $\log u\le u-1$ and a second-order Taylor bound do all the work. The $L^2(\pi)$ bound it produces is what allows a non-strongly log-concave target to be replaced by a strongly log-concave surrogate.
