@@ -143,16 +143,22 @@ test('the CITI page uses its own collection and reveals the first proof only the
   assert.deepEqual(vue.fichiersDemandes, ['CITI-belles-preuves.md']);
   assert.equal(vue.elements['statut-preuve'].textContent, '');
   const premieres = vue.extrairePreuves();
-  assert.equal(premieres.length, 44);
+  assert.equal(premieres.length, 46);
   for (const preuve of premieres) {
     assert.match(preuve.complet, /\*\*Why this is a beautiful proof\.\*\*/);
     assert.doesNotMatch(preuve.enonce, /\*\*Proof\.\*\*|Why this is a beautiful proof/);
+    assert.match(preuve.enonce, /^\*\*Source\.\*\*/m);
+    assert.doesNotMatch(preuve.enonce, /^\*\*Source\.\*\* Same article/im);
   }
   for (const preuve of premieres.filter(({ numero }) => numero >= 15 && numero <= 28)) {
     assert.equal(preuve.disponible, '2026-12-01');
   }
-  for (const preuve of premieres.filter(({ numero }) => numero >= 29)) {
+  for (const preuve of premieres.filter(({ numero }) => numero >= 29 && numero <= 44)) {
     assert.equal(preuve.disponible, '2026-12-02');
+  }
+  for (const preuve of premieres.filter(({ numero }) => numero >= 45)) {
+    assert.equal(preuve.disponible, '2026-12-03');
+    assert.match(preuve.enonce, /https:\/\/arxiv\.org\/abs\/2510\.01807/);
   }
   const premiere = numero(vue.elements['enonce-jour'].innerHTML);
   assert.match(vue.elements['preuve-hier'].innerHTML, /first solution will be available tomorrow/);

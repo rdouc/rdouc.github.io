@@ -529,7 +529,7 @@ Thus $x$ and $\tilde x$ obey the same recurrence. They agree for $0\le t<\ell$ b
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Theorem 3.3.
+**Source.** Goujaud, Dieuleveut and Taylor, [*Counter-examples in first-order optimization: a constructive approach*](https://arxiv.org/abs/2303.10503), Theorem 3.3.
 
 **Framework.** The paper reformulates its problem as minimizing $\langle u,v_{\rm obj}\rangle$ over a closed convex cone $C$ (the positive-semidefinite Gram matrices), subject to homogeneous inequalities $\langle u,v_i\rangle\ge0$ and an affine normalization $\langle u,v_{\rm aff}\rangle\ge1$. The equivalence with the original problem is admitted. The objective is nonnegative and represents a sum of squared cycle gaps.
 
@@ -583,7 +583,7 @@ If column $i$ is not new, express its tail as $\sum_{j<i}\omega_jH_{i+1:N-1,j}$ 
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Proposition 2.4.
+**Source.** Vernimmen, Glineur, Goujaud and Taylor, *Limited-Memory First-Order Methods: Identification, Reconstruction, H-Duality and Application to Optimized Methods*, Proposition 2.4.
 
 **Setup.** A general $r$-memory recurrence has $S_{k+1}=S_kA_k+u_kb_k^\top$ and update $x_{k+1}=x_k-\bar L^{-1}(S_kc_k+d_ku_k)$. Expanding gives
 $$
@@ -649,7 +649,7 @@ Thus (H) holds with $\Lambda=g'(x^*)$, proving the stated criterion. $\square$
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Theorem 5 implying Theorem 1.
+**Source.** Meng, Goujaud, Orvieto and De Sa, [*Gradient Descent on Logistic Regression: Do Large Step-Sizes Work with Data on the Sphere?*](https://arxiv.org/abs/2507.11228), Theorem 5 implying Theorem 1.
 
 **Assumptions.** Let $d=1$, all data satisfy $|x_i|=1$, and the logistic-regression problem be nonseparable. After absorbing labels, suppose there are $m,n\ge1$ observations of signs $+1,-1$. Put $N=m+n$, $p=m/N$, $\sigma(w)=(1+e^{-w})^{-1}$ and use step size $\eta=\gamma/\lambda^*$ with $0<\gamma<2$, where $\lambda^*=L''(w^*)$.
 
@@ -713,7 +713,7 @@ The same bounds apply uniformly in $t$, proving the recurrence. $\square$
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Theorem 5.2, proof in Appendix B.8.
+**Source.** Ferbach, Goujaud, Gidel and Dieuleveut, [*Proving Linear Mode Connectivity of Neural Networks via Optimal Transport*](https://arxiv.org/abs/2310.19103), Theorem 5.2, proof in Appendix B.8.
 
 **Assumptions.** Use the activation approximation from the preceding result at the last hidden layer, with $\bar E_L=1$ and $E_L=\varepsilon^2$. Assume the last layer is linear, its weight moment bound has $C_2=1$, and the loss is convex and 1-Lipschitz in its prediction. The cited approximation lemma and Gaussian initialization estimates are admitted.
 
@@ -776,7 +776,7 @@ since congruence preserves negative semidefiniteness. Recover performance by add
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Section 5; result attributed to De Klerk, Glineur and Taylor, Theorem 1.2.
+**Source.** Goujaud, Dieuleveut and Taylor, [*On Fundamental Proof Structures in First-Order Optimization*](https://arxiv.org/abs/2310.02015), Section 5; result attributed to De Klerk, Glineur and Taylor, Theorem 1.2.
 
 **Assumptions.** Let $0<\mu<L$ and $f\in\mathcal F_{\mu,L}$. Set $x_1=\arg\min_{x\in x_0+\mathbb R\nabla f(x_0)}f(x)$ and $\tau=((L-\mu)/(L+\mu))^2$. The case $\mu=L$ is immediate. We use the necessary smooth/strongly-convex interpolation inequalities of Taylor, Hendrickx and Glineur.
 
@@ -866,7 +866,7 @@ so $4A_N(F(x_N)-F_\star)\le V_N\le\Delta_0^2$. $\square$
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Lemma 1.
+**Source.** Thomsen, Upadhyaya, Goujaud, Dieuleveut and Taylor, [*Finding Simple Proofs for First-Order Optimization*](https://arxiv.org/abs/2607.08753), Lemma 1.
 
 **Assumptions.** Let $H$ be a real Hilbert space, $M:H\rightrightarrows H$ maximal monotone, and $x_\star\in\operatorname{zer}M$. For $\beta>0$, start with $x_0=y_0=y_{-1}$ and iterate
 $$
@@ -943,7 +943,7 @@ Conversely, from any finite positive $\nu$ satisfying $\int q\,d\nu=1$, define $
 
 **Available from:** 2026-12-01
 
-**Source.** Same article, Equations (14)–(20), Section III.
+**Source.** Castella, Pesquet and Marmin, [*Rational Optimization for Nonlinear Reconstruction with Approximate $\ell_0$ Penalization*](https://arxiv.org/abs/1808.00724), Equations (14)–(20), Section III.
 
 **Assumptions.** Let $\nu$ be a finite positive measure supported on the compact semialgebraic set $K=\{x:g_i(x)\ge0\}$. Define moments $y_\alpha=\int_Kx^\alpha\,d\nu$. For a polynomial $p(x)=\sum_{|\alpha|\le k}p_\alpha x^\alpha$, let $\mathbf p$ be its coefficient vector and define
 $$
@@ -1330,4 +1330,123 @@ $$S_k(m\oplus j)=\max_l\{S_l(j)+S_{k-l}(m)\}
 Hence $m\oplus j\prec m\oplus\beta$. Transitivity proves the result. $\square$
 
 **Why this is a beautiful proof.** The majorization comparison factors into two transparent steps: local averaging of each coordinate pair, followed by monotonicity of partial sums under concatenation.
+
+### Proof 45 — Meromorphic continuation and a difference equation from kernel involutions
+
+**Available from:** 2026-12-03
+
+**Source.** T. Dreyfus, J. Flin and S. Franceschi, [*Degenerate systems of three Brownian particles with asymmetric collisions: invariant measure of gaps*](https://arxiv.org/abs/2510.01807), Theorem 21 (Section 2.2, pp. 16–17), using Lemmas 12, 15, 19 and 20 and Propositions 16 and 18.
+
+**Assumptions.** Assume (h1)–(h5): $\sigma_1=\sigma_2=1$, $\mu_1+\mu_2=1$, $\mu_1,\mu_2>0$, and $r_1,r_2\ne-1$. Use the uniformization
+$$
+x(s)=2s(s+\mu_2),\qquad y(s)=2s(s-\mu_1),
+$$
+and involutions $\zeta s=-s-\mu_2$ and $\eta s=-s+\mu_1$. They satisfy $x\circ\zeta=x$, $y\circ\eta=y$, and $\eta\circ\zeta(s)=s+1$. Set $\varphi_1(s)=\phi_1(y(s))$ and $\varphi_2(s)=\phi_2(x(s))$, defined on $\Delta_y=\{\operatorname{Re}y(s)<0\}$ and $\Delta_x=\{\operatorname{Re}x(s)<0\}$. On the kernel curve $K=0$, assume the functional equation
+$$
+k_1(s)\varphi_1(s)+k_2(s)\varphi_2(s)=0,
+\qquad k_i(s)=2(1+r_i)s(s-s_i),
+$$
+where $s_i$ is the nonzero root of the corresponding kernel coefficient, as in the cited paper.
+
+**Statement.** The function $\varphi_1$ extends meromorphically to $\mathbb C$ and satisfies
+$$
+\varphi_1(s+1)=G(s)\varphi_1(s),\qquad
+G(s)=\frac{k_1(s)k_2(\zeta s)}{k_2(s)k_1(\zeta s)}
+=\frac{(s-s_1)(s+s_2+\mu_2)}
+{(s-s_2)(s+s_1+\mu_2)}.
+$$
+
+**Proof.**
+
+*Step 1: the domains.* Write $s=a+ib$, $s_-=-\mu_2/2$ and $s_+=\mu_1/2$. Then
+$$
+\operatorname{Re}x(s)=2a^2-4as_--2b^2
+=2(a-f^+(b))(a-f^-(b)),\qquad
+f^\pm(b)=s_-\pm\sqrt{s_-^2+b^2},
+$$
+and
+$$
+\operatorname{Re}y(s)=2a^2-4as_+-2b^2
+=2(a-g^+(b))(a-g^-(b)),\qquad
+g^\pm(b)=s_+\pm\sqrt{s_+^2+b^2}.
+$$
+Thus $\Delta_x$ and $\Delta_y$ lie between the respective pairs of branches.
+
+*Step 2: the invariances.* The domain $\Delta_y$ is stable under $\eta$, since $y\circ\eta=y$. Hence $\varphi_1(\eta s)=\varphi_1(s)$ on $\Delta_y$. Likewise, $\varphi_2(\zeta s)=\varphi_2(s)$ on $\Delta_x$.
+
+*Step 3: continuation to $\Delta=\Delta_x\cup\Delta_y\cup\{0\}$.* The open set $\delta=\Delta_x\cap\Delta_y$ is nonempty: for $b\ne0$, both intervals $(f^-(b),f^+(b))$ and $(g^-(b),g^+(b))$ contain $0$. On $\delta$, the kernel equation gives $\varphi_1=-\frac{k_2}{k_1}\varphi_2$. The right-hand side is meromorphic on $\Delta_x$, so it continues $\varphi_1$ to $\Delta_x\cup\Delta_y$. The same argument continues $\varphi_2$.
+
+*Step 4: the point $0$ is removable.* Finiteness of the measures makes $\phi_1$ and $\phi_2$ continuous up to $y=0$ and $x=0$. Approaching $0$ in $\Delta_y$ gives a finite limit for $\varphi_1$. Approaching through $\Delta_x$, use $\varphi_1=-\frac{k_2}{k_1}\varphi_2$; the ratio has the finite limit $\frac{(1+r_2)s_2}{(1+r_1)s_1}$. Since $\Delta$ is a neighbourhood of $0$, $\varphi_1$ is bounded there and its singularity is removable.
+
+*Step 5: extend to $\widetilde\Delta=\Delta\cup\eta\Delta\cup\zeta\Delta$.* Define $\varphi_1(s)=\varphi_1(\eta s)$ on $\eta\Delta$. This agrees with the existing function on the overlap $\Delta\cap\eta\Delta=\Delta_y$. Similarly define $\varphi_2(s)=\varphi_2(\zeta s)$ on $\zeta\Delta$. Then extend $\varphi_1$ to $\zeta\Delta$ and $\varphi_2$ to $\eta\Delta$ using the kernel equation, as in Step 3.
+
+*Step 6: the covering.* The domain is
+$$
+\widetilde\Delta=\{-g^+(b)-\mu_2<a<-f^-(b)+\mu_1\}.
+$$
+Since $-g^+(b)-\mu_2\le-1$ and $-f^-(b)+\mu_1\ge1$, it contains the strip $\{|\operatorname{Re}s|<1\}$ (Lemma 19). Therefore $\bigcup_{k\in\mathbb Z}(\widetilde\Delta+k)=\mathbb C$.
+
+*Step 7: the difference equation.* Take $s$ in the open set $\widetilde\Delta\cap\zeta\widetilde\Delta\cap(\zeta\circ\eta)\widetilde\Delta$. It is nonempty because it contains $-\tfrac12$: the points $-\tfrac12$, $\zeta(-\tfrac12)=\tfrac12-\mu_2$, and $(\zeta\eta)^{-1}(-\tfrac12)=\tfrac12$ lie in the strip from Step 6 (Lemma 20). Write the kernel equation at $s$ and $\zeta s$. Using $\varphi_2(\zeta s)=\varphi_2(s)$ and $\varphi_1(\zeta s)=\varphi_1(\eta\zeta s)=\varphi_1(s+1)$, eliminate $\varphi_2(s)$ to obtain
+$$
+\varphi_1(s+1)=
+\frac{k_1(s)k_2(\zeta s)}{k_2(s)k_1(\zeta s)}\varphi_1(s).
+$$
+Substituting $k_i(s)=2(1+r_i)s(s-s_i)$ gives the displayed rational expression for $G$.
+
+*Step 8: continuation to $\mathbb C$.* The two sides of the difference equation are meromorphic on $\widetilde\Delta$ and $\widetilde\Delta-1$. These domains overlap and their union is connected, so the equation continues $\varphi_1$ to their union. Iterating in both directions and using the covering from Step 6 extends it meromorphically to $\mathbb C$. The identities persist by analytic continuation. $\square$
+
+**Delicate points.**
+- The nonempty triple intersection in Step 7 is needed to apply the kernel equation at both $s$ and $\zeta s$.
+- The removable singularity at $0$ uses boundedness on a full neighbourhood, not merely along one approach.
+- The translation arises from $\eta\circ\zeta(s)=s+1$; neither involution alone gives it.
+- The cases $r_i=-1$ are treated separately in Appendix A of the source.
+
+**Why this is a beautiful proof.** Two involutions of the kernel curve compose to a translation. That symmetry first extends the transform to the whole complex plane, then turns the kernel equation into a rational-coefficient difference equation.
+
+### Proof 46 — Polynomial growth forces a periodic meromorphic function to be constant
+
+**Available from:** 2026-12-03
+
+**Source.** T. Dreyfus, J. Flin and S. Franceschi, [*Degenerate systems of three Brownian particles with asymmetric collisions: invariant measure of gaps*](https://arxiv.org/abs/2510.01807), Proposition 36 and Lemma 35 (Section 4.1, pp. 26–28).
+
+**Assumptions.** Let $\mu_1,\mu_2>0$ with $\mu_1+\mu_2=1$, set $B_1=\{s\in\mathbb C:-\mu_2<\operatorname{Re}s<\mu_1\}$, and define
+$$
+w_1(s)=\tan\!\left(\pi\left(s+\mu_2-\tfrac12\right)\right).
+$$
+
+**Statement.** Let $I_1$ be meromorphic on $\mathbb C$, $1$-periodic, holomorphic on a neighbourhood of $B_1$, and of at most polynomial growth as $|s|\to\infty$ in $B_1$. Then $I_1$ is constant. The finite-pole extension is sketched after the proof.
+
+**Proof.**
+
+*Step 1: the gluing map.* The tangent maps $\{|\operatorname{Re}z|<\pi/2\}$ biholomorphically onto
+$$
+\mathbb C\setminus\bigl((-i\infty,-i]\cup[i,+i\infty)\bigr).
+$$
+Thus $w_1$ maps $B_1$ onto this slit plane, with inverse
+$$
+w_1^{-1}(\omega)=\tfrac12-\mu_2+\tfrac1\pi\arctan\omega.
+$$
+The map $w_1$ is $1$-periodic. The boundary lines $d_1=\mu_1+i\mathbb R$ and $d_2=-\mu_2+i\mathbb R=d_1-1$ map to the two sides of the slits, since $\tan(\pm\tfrac\pi2+iy)=i\coth y$.
+
+*Step 2: define $g=I_1\circ w_1^{-1}$.* This function is holomorphic on the slit plane.
+
+*Step 3: continue across the cuts.* Let $\omega_0$ lie on a cut, away from $\pm i$. Approaching from $\operatorname{Re}\omega<0$, the inverse tends to a point $s_0\in d_2$; from $\operatorname{Re}\omega>0$, it tends to $s_0+1\in d_1$. Periodicity gives $I_1(s_0)=I_1(s_0+1)$, so the two boundary values of $g$ agree. Morera's theorem therefore extends $g$ holomorphically across the cuts.
+
+*Step 4: remove the endpoints.* Near $\omega=i$,
+$$
+w_1^{-1}(\omega)=\frac{1}{2\pi i}\ln(\omega-i)+O(1).
+$$
+Polynomial growth of $I_1$ implies $g(\omega)=o(|\omega-i|^{-n\alpha})$ for every $\alpha>0$, where $n$ is a growth degree. Choose $n\alpha<1$; then $(\omega-i)g(\omega)\to0$, so the singularity is removable. The same argument applies at $-i$. Thus $g$ is entire.
+
+*Step 5: control at infinity.* As $|\omega|\to\infty$ in the slit plane, $\arctan\omega$ tends to $\pm\pi/2$ according to the side of the plane. Hence $w_1^{-1}(\omega)$ tends to $\mu_1$ or $-\mu_2$. Periodicity identifies $I_1(\mu_1)=I_1(-\mu_2)$, and holomorphy there gives $g(\omega)\to I_1(\mu_1)$. Thus $g$ is bounded.
+
+*Step 6: apply Liouville's theorem.* The entire bounded function $g$ is constant, and $I_1=g\circ w_1$ is therefore constant. $\square$
+
+**Finite-pole extension (separate variant; sketch, as in the source).** If instead $I_1$ has finitely many poles $p_i\in B_1$ of orders $m_i$, and may have poles at $\mu_1,-\mu_2$ of common order $m_\mu$, subtract the principal parts
+$$
+\sum_i\sum_{j=1}^{m_i}c_{i,j}(\omega-w_1(p_i))^{-j}
+$$
+from $I_1\circ w_1^{-1}$. The remainder extends to an entire function. Since $w_1^{-1}(\omega)-c\sim-1/(\pi\omega)$ at infinity near either boundary point $c$, a pole of order $m_\mu$ there gives polynomial growth of degree at most $m_\mu$. The extended Liouville theorem makes the remainder a polynomial of degree at most $m_\mu$, so $I_1=F_1(w_1)$ for a rational function $F_1$.
+
+**Why this is a beautiful proof.** Periodicity glues the two boundaries of a fundamental strip into a single complex plane. The growth condition then removes the endpoint singularities and makes Liouville's theorem decisive.
 
