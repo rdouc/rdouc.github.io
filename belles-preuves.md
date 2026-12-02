@@ -610,6 +610,7 @@ If, in addition, $T$ is reversible and positive, show that
 $$
 \mathcal E(T^2,f)\ge \mathcal E(T,f).
 $$
+*Hint*: for the last question, use the spectral measure. 
 
 **Proof.**
 
