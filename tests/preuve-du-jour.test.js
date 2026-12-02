@@ -102,8 +102,20 @@ test('admitted results from the articles appear with the relevant statements', a
   }
 });
 
+test('the general edition accepts claim headings in its latest proofs', async () => {
+  const vue = await page(source, '2026-12-02T12:00:00Z');
+  const recentes = Array.from(vue.extrairePreuves()).filter(({ numero: n }) => n >= 33);
+  assert.deepEqual(recentes.map(({ numero: n }) => n), [33, 34, 35, 36]);
+  for (const preuve of recentes) {
+    assert.match(preuve.enonce, /^\*\*Claim\.\*\*/m);
+    assert.doesNotMatch(preuve.enonce, /^\*\*Proof\.\*\*/m);
+    assert.match(preuve.complet, /^\*\*Proof\.\*\*/m);
+  }
+  assert.equal(vue.elements['statut-preuve'].textContent, '');
+});
+
 test('a future addition does not change previously published selections', async () => {
-  const ajout = '\n### Proof 33 — Example\n\n**Available from:** 2026-12-01\n\n**Statement.** Question.\n\n**Proof.** Answer.\n';
+  const ajout = '\n### Proof 37 — Example\n\n**Available from:** 2026-12-01\n\n**Statement.** Question.\n\n**Proof.** Answer.\n';
   const avant = await page(source, '2026-11-30T12:00:00Z');
   const apres = await page(source + ajout, '2026-11-30T12:00:00Z');
   assert.equal(numero(apres.elements['enonce-jour'].innerHTML), numero(avant.elements['enonce-jour'].innerHTML));
@@ -117,7 +129,7 @@ test('a future addition does not change previously published selections', async 
   let nouvellePreuveVue = false;
   for (let jour = 1; jour <= 70; jour++) {
     await apres.avancer(new Date(Date.UTC(2026, 11, jour, 12)).toISOString());
-    nouvellePreuveVue ||= numero(apres.elements['enonce-jour'].innerHTML) === 33;
+    nouvellePreuveVue ||= numero(apres.elements['enonce-jour'].innerHTML) === 37;
   }
   assert.ok(nouvellePreuveVue);
 });

@@ -85,10 +85,10 @@ function extrairePreuves(texte) {
       throw new Error(`Invalid availability date for proof ${numero}.`);
     }
     contenu = contenu.replace(disponibilite[0], '');
-    const enonce = contenu.search(/^\*\*Statement\.\*\*/m);
+    const enonce = contenu.match(/^\*\*(?:Statement|Claim)\.\*\*/m);
     const correction = contenu.search(/^\*\*Proof\.\*\*/m);
-    if (enonce < 0 || correction <= enonce ||
-        !contenu.slice(enonce + '**Statement.**'.length, correction).trim() ||
+    if (!enonce || correction <= enonce.index ||
+        !contenu.slice(enonce.index + enonce[0].length, correction).trim() ||
         !contenu.slice(correction + '**Proof.**'.length).trim()) {
       throw new Error(`Statement or proof missing for proof ${numero}.`);
     }
