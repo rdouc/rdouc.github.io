@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Randal Douc</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
@@ -76,9 +76,16 @@
 
     <section class="daily-section" id="preuve-du-jour" aria-labelledby="titre-preuve">
       <div class="container">
+        <nav class="edition-switch" aria-label="One Day, One Proof editions">
+          <span class="edition-switch-label">Choose an edition</span>
+          <div class="edition-switch-options">
+            <a href="#preuve-du-jour" aria-current="page">General edition <span>Current</span></a>
+            <a href="citi.html">CITI authors edition <span aria-hidden="true">↗</span></a>
+          </div>
+        </nav>
         <div class="daily-heading">
           <div>
-            <p class="eyebrow"><span></span> ONE DAY, ONE PROOF</p>
+            <p class="eyebrow"><span></span> ONE DAY, ONE PROOF / GENERAL EDITION</p>
             <h2 id="titre-preuve">Your turn to prove it without your own hands<span>.</span></h2>
             <p>A problem each day, with its proof the following day.</p>
           </div>
@@ -103,13 +110,13 @@
         </div>
         <p id="statut-preuve" role="status">Loading problems...</p>
         <div class="proof-card" id="carte-aujourdhui">
-          <p class="eyebrow"><span></span> YOUR TURN</p>
+          <p class="eyebrow"><span></span> GENERAL EDITION / YOUR TURN</p>
           <h3 class="proof-card-title">Today's problem</h3>
           <div id="enonce-jour" class="proof-content"></div>
           <noscript>Enable JavaScript to display today's problem.</noscript>
         </div>
         <div class="proof-card" id="carte-hier">
-          <p class="eyebrow"><span></span> THE SOLUTION</p>
+          <p class="eyebrow"><span></span> GENERAL EDITION / THE SOLUTION</p>
           <h3 class="proof-card-title">Yesterday's problem and proof</h3>
           <div id="preuve-hier" class="proof-content"></div>
         </div>

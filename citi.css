@@ -29,7 +29,12 @@
 .citi-orbit-one { transform: rotate(35deg) scaleX(1.38); }
 .citi-orbit-two { transform: rotate(-35deg) scaleX(1.38); }
 .citi-symbol { position: relative; font: 400 8rem/1 Georgia, serif; }
-.citi-daily { padding: 88px 0 100px; }
+.citi-daily { padding: 88px 0 100px; background: #e8eee8; }
+.citi-page .edition-switch { border-color: #c6d6c9; }
+.citi-page .edition-switch-label { color: #355d55; }
+.citi-page .edition-switch-options a { border-color: #a7bdb0; color: #244e46; }
+.citi-page .edition-switch-options a[aria-current="page"] { border-color: var(--citi-teal); background: var(--citi-teal); color: #fff; }
+.citi-page .edition-switch-options a:not([aria-current="page"]):hover { background: #f5faf4; }
 .citi-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
 .citi-section-heading h2 { margin: 0; font: 400 clamp(2.2rem, 4vw, 3.4rem)/1.1 Georgia, serif; letter-spacing: -.04em; }
 .citi-section-heading > p { margin: 0; color: #647575; font-size: .9rem; }

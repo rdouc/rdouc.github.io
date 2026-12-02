@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A daily mathematical problem from papers co-authored by CITI members, with its proof the following day.">
-  <title>One Day, One Proof — CITI</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="citi.css">
+  <title>One Day, One Proof — CITI authors edition</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="citi.css?v=3">
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
@@ -22,6 +22,7 @@
       <a class="citi-brand" href="citi.html"><span class="citi-brand-mark">C</span><span>CITI <small>ONE DAY, ONE PROOF</small></span></a>
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="index.html#preuve-du-jour">General edition</a>
         <a href="#today">Today's question</a>
         <a href="#yesterday">Yesterday's proof</a>
       </nav>
@@ -32,7 +33,7 @@
     <section class="citi-hero">
       <div class="container citi-hero-inner">
         <div>
-          <p class="citi-kicker"><span></span> A DAILY MATHEMATICAL RITUAL</p>
+          <p class="citi-kicker"><span></span> CITI AUTHORS EDITION</p>
           <h1>One day.<br><em>One proof.</em></h1>
           <p class="citi-hero-description">A collection of ideas from papers co-authored by members of the CITI department. Take a moment to reflect on today's problem; discover its proof tomorrow.</p>
           <a class="citi-button" href="#today">Meet today's question <span aria-hidden="true">↘</span></a>
@@ -49,21 +50,28 @@
 
     <section class="citi-daily" aria-labelledby="daily-title">
       <div class="container">
+        <nav class="edition-switch" aria-label="One Day, One Proof editions">
+          <span class="edition-switch-label">Choose an edition</span>
+          <div class="edition-switch-options">
+            <a href="index.html#preuve-du-jour">General edition <span aria-hidden="true">↗</span></a>
+            <a href="#daily-title" aria-current="page">CITI authors edition <span>Current</span></a>
+          </div>
+        </nav>
         <div class="citi-section-heading">
           <div>
-            <p class="citi-kicker"><span></span> TODAY / TOMORROW</p>
+            <p class="citi-kicker"><span></span> CITI AUTHORS EDITION / TODAY &amp; TOMORROW</p>
             <h2 id="daily-title">Your turn.</h2>
           </div>
         </div>
         <p id="statut-preuve" role="status">Loading problems...</p>
         <article class="proof-card citi-card" id="today" aria-labelledby="today-title">
-          <div class="citi-card-top"><span>01 / TODAY</span><span>THE QUESTION</span></div>
+          <div class="citi-card-top"><span>01 / TODAY</span><span>CITI AUTHORS EDITION</span></div>
           <h3 class="proof-card-title" id="today-title">Today's problem</h3>
           <div id="enonce-jour" class="proof-content"></div>
           <noscript>Enable JavaScript to display today's problem.</noscript>
         </article>
         <article class="proof-card citi-card citi-solution" id="yesterday" aria-labelledby="yesterday-title">
-          <div class="citi-card-top"><span>02 / YESTERDAY</span><span>THE PROOF</span></div>
+          <div class="citi-card-top"><span>02 / YESTERDAY</span><span>CITI AUTHORS EDITION</span></div>
           <h3 class="proof-card-title" id="yesterday-title">Yesterday's proof</h3>
           <div id="preuve-hier" class="proof-content"></div>
         </article>
