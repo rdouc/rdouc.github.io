@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An announcement each day, with more details the next day.">
+  <title>The Daily Board</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="tableau.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  <script defer src="tableau.js"></script>
+</head>
+<body class="tableau-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html">Randal Douc</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="#aujourdhui">Today</a>
+        <a href="#hier">Yesterday</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tableau-hero">
+      <div class="container">
+        <p class="eyebrow"><span></span> ONE DAY, ONE ANNOUNCEMENT</p>
+        <h1>The daily<br><em>board.</em></h1>
+        <p>Discover an announcement today. Come back tomorrow for the details.</p>
+        <a class="hero-link" href="#aujourdhui">Discover today's announcement <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="tableau-daily" aria-label="Daily announcements">
+      <div class="container">
+        <p id="statut-tableau" role="status">Loading announcements...</p>
+        <article class="proof-card tableau-card" id="aujourdhui" aria-labelledby="titre-aujourdhui">
+          <p class="eyebrow"><span></span> TODAY</p>
+          <h2 class="proof-card-title" id="titre-aujourdhui">Today's announcement</h2>
+          <div id="annonce-jour" class="proof-content"></div>
+          <noscript>Enable JavaScript to display the announcements.</noscript>
+        </article>
+        <article class="proof-card tableau-card tableau-hier" id="hier" aria-labelledby="titre-hier">
+          <p class="eyebrow"><span></span> YESTERDAY / THE DETAILS</p>
+          <h2 class="proof-card-title" id="titre-hier">Yesterday's announcement</h2>
+          <div id="annonce-hier" class="proof-content"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-name">The Daily Board</p>
+      <a href="index.html">Back to the homepage ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
