@@ -2,7 +2,7 @@
 
 **Available from:** 2026-12-03
 
-*From the M2DS quiz by R. Douc and S. Schechtman.*
+### Statement
 
 Let $\pi(x)=\frac{e^{-x^2/2}}{\sqrt{2\pi}}$ be the density of the standard normal distribution $N(0,1)$.
 Which of the following assertions are true?
@@ -15,11 +15,8 @@ Which of the following assertions are true?
 6. **(f)** If $X\sim N(0,1)$, then $Y=X/2$ has density $y\mapsto 2\pi(2y)$.
 7. **(g)** If $(X,Y)\sim\pi(\mathrm{d}x)\delta_{2x}(\mathrm{d}y)$, then $Y\sim N(0,2)$ and $Y=2X$.
 
-### Statement
-
-The true assertions are **(c), (d), and (f)**.
-
 ### Answer
+The true assertions are **(c), (d), and (f)**.
 
 Under $\pi(\mathrm{d}x)\delta_{2x}(\mathrm{d}y)$, we have $X\sim N(0,1)$ and $Y=2X$ almost surely. Therefore $Y\sim N(0,4)$: **(c)** is true and **(g)** is false.
 
@@ -31,7 +28,7 @@ Both sides of **(d)** are the law of $(X,X)$, so they are equal. Finally, the ch
 
 **Available from:** 2026-12-03
 
-*From the M2DS quiz by R. Douc and S. Schechtman.*
+### Statement
 
 Let $\pi\ne\phi$ be two positive probability densities on $\mathbb R$ such that, for some $\epsilon>0$,
 $$\pi(x)\ge\epsilon\phi(x)\qquad\text{for all }x\in\mathbb R.$$
@@ -56,11 +53,10 @@ Which of the following assertions are true?
 4. **(d)** $P_0$ has a unique invariant probability measure, $\pi$.
 5. **(e)** $\phi$ is an invariant distribution for $P_0$.
 
-### Statement
 
-The true assertions are **(a), (c), and (d)**.
 
 ### Answer
+The true assertions are **(a), (c), and (d)**.
 
 For **(a)**, the off-diagonal part of $\pi(\mathrm{d}x)P_0(x,\mathrm{d}y)$ has density $\epsilon\phi(x)\phi(y)$, which is symmetric. The remaining part is supported on the diagonal, so $P_0$ is $\pi$-reversible.
 
