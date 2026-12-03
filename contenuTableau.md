@@ -1,4 +1,4 @@
-## Annonce — Bidule
+## Annonce
 
 **Available from:** 2026-12-03
 
@@ -12,7 +12,7 @@ This is an example of a detail revealed the following day.
 
 Replace this text with an answer, an explanation, or another detail.
 
-## Annonce — Example 2
+## Annonce
 
 **Available from:** 2026-12-03
 

@@ -49,21 +49,22 @@ async function page(texte, instant) {
   };
 }
 
-function titre(texte) {
-  return texte.match(/^## Announcement[^\r\n]*/m)?.[0];
+function annonce(texte) {
+  if (!/^## Announcement\r?$/m.test(texte)) return undefined;
+  return texte.split('### Statement')[0].trim();
 }
 
 test('the previous announcement and its details appear the next day, not today', async () => {
   const vue = await page(exemples, '2026-12-03T12:00:00Z');
   assert.equal(vue.elements['statut-tableau'].textContent, '');
-  assert.ok(titre(vue.elements['annonce-jour'].innerHTML));
+  assert.ok(annonce(vue.elements['annonce-jour'].innerHTML));
   assert.doesNotMatch(vue.elements['annonce-jour'].innerHTML, /### Statement|### Answer|Available from/);
   assert.match(vue.elements['annonce-hier'].innerHTML, /will appear here/);
   for (let jour = 1; jour <= 70; jour++) {
-    const precedent = titre(vue.elements['annonce-jour'].innerHTML);
+    const precedent = annonce(vue.elements['annonce-jour'].innerHTML);
     await vue.avancer(new Date(Date.UTC(2026, 11, 3 + jour, 12)).toISOString());
-    assert.equal(titre(vue.elements['annonce-hier'].innerHTML), precedent);
-    assert.notEqual(titre(vue.elements['annonce-jour'].innerHTML), precedent);
+    assert.equal(annonce(vue.elements['annonce-hier'].innerHTML), precedent);
+    assert.notEqual(annonce(vue.elements['annonce-jour'].innerHTML), precedent);
     assert.doesNotMatch(vue.elements['annonce-jour'].innerHTML, /### Statement|### Answer/);
     assert.match(vue.elements['annonce-hier'].innerHTML, /### Statement[\s\S]*### Answer/);
   }
@@ -71,26 +72,26 @@ test('the previous announcement and its details appear the next day, not today',
 });
 
 test('an appended future announcement does not change yesterday’s selection', async () => {
-  const ajout = '\n## Annonce — Example 3\n\n**Available from:** 2026-12-05\n\nAnnouncement.\n\n### Statement\n\nDetail.\n\n### Answer\n\nAnswer.\n';
+  const ajout = '\n## Annonce\n\n**Available from:** 2026-12-05\n\nA new announcement.\n\n### Statement\n\nDetail.\n\n### Answer\n\nAnswer.\n';
   const vue = await page(exemples, '2026-12-04T12:00:00Z');
-  const precedent = titre(vue.elements['annonce-jour'].innerHTML);
+  const precedent = annonce(vue.elements['annonce-jour'].innerHTML);
   vue.remplacerSource(exemples + ajout);
   await vue.avancer('2026-12-05T12:00:00Z');
-  assert.equal(titre(vue.elements['annonce-hier'].innerHTML), precedent);
+  assert.equal(annonce(vue.elements['annonce-hier'].innerHTML), precedent);
   let nouvelleVue = false;
   for (let jour = 5; jour <= 75; jour++) {
     await vue.avancer(new Date(Date.UTC(2026, 11, jour, 12)).toISOString());
-    nouvelleVue ||= titre(vue.elements['annonce-jour'].innerHTML) === '## Announcement — Example 3';
+    nouvelleVue ||= annonce(vue.elements['annonce-jour'].innerHTML)?.includes('A new announcement.');
   }
   assert.ok(nouvelleVue);
   assert.equal(vue.erreurs.length, 0);
 });
 
 test('a single announcement does not reveal its own details while it is displayed', async () => {
-  const seule = exemples.slice(0, exemples.indexOf('## Annonce — Example 2'));
+  const seule = exemples.slice(0, exemples.indexOf('\n## Annonce', 1));
   const vue = await page(seule, '2026-12-03T12:00:00Z');
   await vue.avancer('2026-12-04T12:00:00Z');
-  assert.ok(titre(vue.elements['annonce-jour'].innerHTML));
+  assert.ok(annonce(vue.elements['annonce-jour'].innerHTML));
   assert.doesNotMatch(vue.elements['annonce-hier'].innerHTML, /### Statement|### Answer/);
   assert.match(vue.elements['annonce-hier'].innerHTML, /another announcement/);
 });
@@ -119,8 +120,8 @@ test('invalid or incomplete announcements are reported without displaying conten
 
 test('the announcement changes at midnight in Paris, including the daylight-saving transition', async () => {
   const vue = await page(exemples.replace(/\n/g, '\r\n'), '2027-03-27T22:59:00Z');
-  const precedent = titre(vue.elements['annonce-jour'].innerHTML);
+  const precedent = annonce(vue.elements['annonce-jour'].innerHTML);
   await vue.avancer('2027-03-27T23:01:00Z');
-  assert.equal(titre(vue.elements['annonce-hier'].innerHTML), precedent);
-  assert.notEqual(titre(vue.elements['annonce-jour'].innerHTML), precedent);
+  assert.equal(annonce(vue.elements['annonce-hier'].innerHTML), precedent);
+  assert.notEqual(annonce(vue.elements['annonce-jour'].innerHTML), precedent);
 });

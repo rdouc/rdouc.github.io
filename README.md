@@ -48,7 +48,7 @@ entries are examples: replace them with your own announcements before launch.
 Append each new announcement to the end of the file:
 
 ```markdown
-## Annonce — Titre
+## Annonce
 
 **Available from:** 2026-12-10
 
