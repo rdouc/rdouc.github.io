@@ -109,7 +109,7 @@ test('invalid or incomplete announcements are reported without displaying conten
   for (const texte of [
     exemples.replace('2026-12-03', '2026-02-30'),
     exemples.replace('### Answer', '### Autre'),
-    exemples.replace('This is an example of a detail revealed the following day.', '')
+    exemples.replace('The true assertions are **(c), (d), and (f)**.', '')
   ]) {
     const vue = await page(texte, '2026-12-03T12:00:00Z');
     assert.match(vue.elements['statut-tableau'].textContent, /Unable to load/);

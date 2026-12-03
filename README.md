@@ -42,8 +42,7 @@ even before they appear on the page.
 
 `tableau.html` displays an announcement from `contenuTableau.md` each day.
 Only the text under `## Annonce` is displayed that day; the `### Statement`
-and `### Answer` sections appear with it the following day. The two initial
-entries are examples: replace them with your own announcements before launch.
+and `### Answer` sections appear with it the following day.
 
 Append each new announcement to the end of the file:
 
