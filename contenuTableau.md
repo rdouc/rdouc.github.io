@@ -1,4 +1,4 @@
-## Annonce — Example 1
+## Annonce — Bidule
 
 **Available from:** 2026-12-03
 
