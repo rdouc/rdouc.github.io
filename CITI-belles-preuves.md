@@ -1037,7 +1037,7 @@ Markov's inequality now yields the stated bound. $\square$
 
 **Available from:** 2026-12-02
 
-**Source.** T. Bodineau and C. Le Bris, [*Linear Landau equation as a limit of a tagged particle in mean field interaction with a free gas*](https://arxiv.org/abs/2602.16440), Lemma 2.6(ii)–(iv), Appendix A.2.
+**Source.** T. Bodineau and P. Le Bris, [*Linear Landau equation as a limit of a tagged particle in mean field interaction with a free gas*](https://arxiv.org/abs/2602.16440), Lemma 2.6(ii)–(iv), Appendix A.2.
 
 **Assumptions.** Let $d\ge3$, let $\Phi\in C_c^3(\mathbb R^d)$ be even, and let $\gamma$ be the standard Gaussian. Define
 $$D(V)=\int dx\,dv\,\gamma(v+V)\int_{-\infty}^0\nabla\Phi(x)\otimes\nabla\Phi(x+sv)\,ds.$$
