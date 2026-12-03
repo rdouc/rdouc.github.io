@@ -63,15 +63,14 @@ function extraireAnnonces(texte) {
     contenu = contenu.replace(disponibilite[0], '');
     const sections = [...contenu.matchAll(/^### (Statement|Answer)[ \t]*\r?$/gm)];
     if (sections.length !== 2 || sections[0][1] !== 'Statement' || sections[1][1] !== 'Answer' ||
-        !contenu.slice(titre[0].length, sections[0].index).trim() ||
         !contenu.slice(sections[0].index + sections[0][0].length, sections[1].index).trim() ||
         !contenu.slice(sections[1].index + sections[1][0].length).trim()) {
-      throw new Error(`Announcement, Statement or Answer missing for announcement ${index + 1}.`);
+      throw new Error(`Statement or Answer missing for announcement ${index + 1}.`);
     }
     return {
       index,
       disponible: disponibilite[1],
-      annonce: contenu.slice(0, sections[0].index).replace(/^## Annonce(?=[ \t\r\n]|$)/, '## Announcement'),
+      annonce: contenu.slice(0, sections[1].index).replace(/^## Annonce(?=[ \t\r\n]|$)/, '## Announcement'),
       complet: contenu.replace(/^## Annonce(?=[ \t\r\n]|$)/, '## Announcement')
     };
   });

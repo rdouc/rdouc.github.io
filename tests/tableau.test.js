@@ -51,21 +51,23 @@ async function page(texte, instant) {
 
 function annonce(texte) {
   if (!/^## Announcement\r?$/m.test(texte)) return undefined;
-  return texte.split('### Statement')[0].trim();
+  return texte.split('### Answer')[0].trim();
 }
 
 test('the previous announcement and its details appear the next day, not today', async () => {
   const vue = await page(exemples, '2026-12-03T12:00:00Z');
   assert.equal(vue.elements['statut-tableau'].textContent, '');
   assert.ok(annonce(vue.elements['annonce-jour'].innerHTML));
-  assert.doesNotMatch(vue.elements['annonce-jour'].innerHTML, /### Statement|### Answer|Available from/);
+  assert.match(vue.elements['annonce-jour'].innerHTML, /### Statement/);
+  assert.doesNotMatch(vue.elements['annonce-jour'].innerHTML, /### Answer|Available from/);
   assert.match(vue.elements['annonce-hier'].innerHTML, /will appear here/);
   for (let jour = 1; jour <= 70; jour++) {
     const precedent = annonce(vue.elements['annonce-jour'].innerHTML);
     await vue.avancer(new Date(Date.UTC(2026, 11, 3 + jour, 12)).toISOString());
     assert.equal(annonce(vue.elements['annonce-hier'].innerHTML), precedent);
     assert.notEqual(annonce(vue.elements['annonce-jour'].innerHTML), precedent);
-    assert.doesNotMatch(vue.elements['annonce-jour'].innerHTML, /### Statement|### Answer/);
+    assert.match(vue.elements['annonce-jour'].innerHTML, /### Statement/);
+    assert.doesNotMatch(vue.elements['annonce-jour'].innerHTML, /### Answer/);
     assert.match(vue.elements['annonce-hier'].innerHTML, /### Statement[\s\S]*### Answer/);
   }
   assert.equal(vue.erreurs.length, 0);
@@ -109,7 +111,7 @@ test('invalid or incomplete announcements are reported without displaying conten
   for (const texte of [
     exemples.replace('2026-12-03', '2026-02-30'),
     exemples.replace('### Answer', '### Autre'),
-    exemples.replace('The true assertions are **(c), (d), and (f)**.', '')
+    exemples.replace(/(### Statement\r?\n)[\s\S]*?(?=### Answer)/, '$1\n')
   ]) {
     const vue = await page(texte, '2026-12-03T12:00:00Z');
     assert.match(vue.elements['statut-tableau'].textContent, /Unable to load/);

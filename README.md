@@ -41,8 +41,9 @@ even before they appear on the page.
 # The Daily Board
 
 `tableau.html` displays an announcement from `contenuTableau.md` each day.
-Only the text under `## Annonce` is displayed that day; the `### Statement`
-and `### Answer` sections appear with it the following day.
+The announcement and its `### Statement` are displayed that day; the
+`### Answer` section appears with them the following day. Text between
+`## Annonce` and `### Statement` is optional and is also displayed that day.
 
 Append each new announcement to the end of the file:
 
@@ -51,11 +52,9 @@ Append each new announcement to the end of the file:
 
 **Available from:** 2026-12-10
 
-The announcement.
-
 ### Statement
 
-A detail.
+The announcement or question.
 
 ### Answer
 
