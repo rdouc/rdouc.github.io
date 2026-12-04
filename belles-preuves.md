@@ -183,6 +183,7 @@ $$
 P^n(x_\star,\cdot)=\bigl(1-(1-M^{-1})^n\bigr)\pi+(1-M^{-1})^n\delta_{x_\star}.
 $$
 In other words, starting from $x_\star$, the distribution at time $n$ is exactly a mixture of the target and the initial point mass.
+
 **Proof.**
 
 **Step one: calculate the kernel at $x_\star$.** Since $w(y)\le M=w(x_\star)$, the acceptance probability is $\alpha(x_\star,y)=w(y)/M$. Thus the accepted part of the kernel is
@@ -236,6 +237,7 @@ where $\operatorname{osc}(h)=\sup h-\inf h$, and the right spectral gap is the i
 $$
 \mathcal E_Q(f,f)=\frac12\int\nu(dx)Q(x,dy)(f(y)-f(x))^2.
 $$
+
 **Proof.**
 
 Set $m=\inf h$ and $M=\sup h$. Note that $e^m/Z\le d\pi/dq\le e^M/Z$, so the spaces $L^2(q)$ and $L^2(\pi)$ are identical as sets.
@@ -284,6 +286,7 @@ $$
 +Cs^{-\alpha}\operatorname{osc}(g)^2.
 $$
 Then, for every bounded, centered $f$, $\|T^nf\|_2^2=O(n^{-\alpha})$. The result holds without assuming that $T$ is reversible: the energy term is that of $T^*T$.
+
 **Proof.**
 
 Set $B=\operatorname{osc}(f)$. If $B=0$, the centered function is zero and there is nothing to prove. Otherwise, let $v_n=\|T^nf\|_2^2$. The kernel preserves constants and means, so $\pi(T^nf)=0$; it is also an averaging operator, so $\operatorname{osc}(T^nf)\le B$. Applying the assumption to $g=T^nf$ gives
@@ -329,6 +332,7 @@ $$
 \|P^nf-\pi(f)\|_{L^2(\pi)}\longrightarrow0.
 $$
 This is strong convergence: the function $f$ is fixed. It does not assert that $\|P^n-\Pi\|_{2\to2}$ converges to zero.
+
 **Proof.**
 
 First suppose $f$ is bounded. Convergence in total variation implies $P^nf(x)\to\pi(f)$ for $\pi$-almost every $x$. Moreover, $|P^nf(x)-\pi(f)|\le2\|f\|_\infty$. Since $\pi$ is a probability measure, dominated convergence gives
@@ -371,6 +375,7 @@ $$
 \|P_G\|_{2\to2}\le\|P\|_{2\to2}.
 $$
 Thus the multiplicative spectral gap $1-\|P_G\|_{L^2_0\to L^2_0}$ is at least that of $P$.
+
 **Proof.**
 
 Each transformation $U_g$ is unitary: invariance of $\pi$ gives $\|U_gf\|_2=\|f\|_2$. Since $U_g^*=U_{g^{-1}}$ and inversion permutes the elements of $G$, we have $Q^*=Q$. Moreover, the product of two uniformly chosen elements of $G$ is uniform, so
@@ -425,6 +430,7 @@ If the chain is also ergodic, the martingale CLT for stationary ergodic martinga
 $$
 \frac1{\sqrt n}\sum_{k=1}^n D_k\Rightarrow\mathcal N(0,\mathbb E[D_1^2]).
 $$
+
 **Proof.**
 
 With $\mathcal F_k=\sigma(X_0,\ldots,X_k)$, the Markov property gives $\mathbb E[u(X_{k+1})\mid\mathcal F_k]=Pu(X_k)$. Thus $\mathbb E[D_{k+1}\mid\mathcal F_k]=0$. Stationarity and Jensen's inequality ensure that $D_{k+1}\in L^2$.
@@ -492,6 +498,7 @@ The beauty of this identity is that although the acceptance ratio may look compl
 **Conventions.** For a probability measure $\pi$ and a Markov kernel $P$, write $Pf(x)=\int f(y)P(x,dy)$, $\pi(f)=\int f\,d\pi$, and $\langle f,g\rangle_\pi=\int fg\,d\pi$ for real-valued functions. The notation $\Pi f=\pi(f)$ denotes the projection onto the constants, and $L^2_0(\pi)$ is the space of mean-zero functions. A kernel is reversible if $\pi(dx)P(x,dy)=\pi(dy)P(y,dx)$.
 
 **Statement.** On $\mathbb R^d$, suppose $\pi$ and $q$ are continuous, strictly positive densities, with independent proposal $q$. Then the independent Metropolis kernel $P$ maps every bounded continuous function $f$ to a bounded continuous function $Pf$.
+
 **Proof.**
 
 Set $w=\pi/q$. By positivity and continuity, $w$ is continuous and strictly positive; for each $y$, the map $x\mapsto\alpha(x,y)=1\wedge w(y)/w(x)$ is continuous. The kernel satisfies
@@ -518,6 +525,7 @@ The proof separates the two mechanisms of the algorithm: accepted moves and reje
 $$
 \mathbb P_z(Z_\tau=b)\ge\frac{z-a}{b-a}.
 $$
+
 **Proof.**
 
 For every $n$, the submartingale property gives $\mathbb E_z[Z_{n\wedge\tau}]\ge z$. Since $Z_{n\wedge\tau}\in[a,b]$ and $\tau<\infty$ almost surely, dominated convergence allows us to pass to the limit: $\mathbb E_z[Z_\tau]\ge z$. If $p=\mathbb P_z(Z_\tau=b)$, then $Z_\tau$ takes only the values $a$ and $b$, so $\mathbb E_z[Z_\tau]=bp+a(1-p)$. Rearranging gives $p\ge(z-a)/(b-a)$.
@@ -566,6 +574,7 @@ $$
 \quad\text{for every }f\in L^2_0(\pi)\text{ and all }a>0.
 $$
 The conclusion is much more uniform than the assumption: the same function simultaneously controls every $f$.
+
 **Proof.**
 
 Fix $\varepsilon>0$. For $m\in\mathbb N$, consider
@@ -656,6 +665,7 @@ $$
 \|\mu P^n-\nu P^n\|_{\mathrm{TV}}\le(1-\varepsilon)^n\|\mu-\nu\|_{\mathrm{TV}},
 $$
 where $\|\mu-\nu\|_{\mathrm{TV}}=\sup_A|\mu(A)-\nu(A)|$. In particular, with $\nu=\pi$, convergence is geometric uniformly in $\mu$.
+
 **Proof.**
 
 For every $x,y$, since $w(x)\le M$ and $w(y)\le M$,
@@ -682,6 +692,7 @@ This proof can be viewed as regeneration: at each step, a common component of we
 **Conventions.** For a probability measure $\pi$ and a Markov kernel $P$, write $Pf(x)=\int f(y)P(x,dy)$, $\pi(f)=\int f\,d\pi$, and $\langle f,g\rangle_\pi=\int fg\,d\pi$ for real-valued functions. The notation $\Pi f=\pi(f)$ denotes the projection onto the constants, and $L^2_0(\pi)$ is the space of mean-zero functions. A kernel is reversible if $\pi(dx)P(x,dy)=\pi(dy)P(y,dx)$.
 
 **Statement.** If a family of real-valued random variables $(Z_i)_{i\in I}$ is tight, their characteristic functions $\varphi_i(t)=\mathbb E[e^{itZ_i}]$ are uniformly equicontinuous on $\mathbb R$: for every $\varepsilon>0$, the same $\delta>0$ works for all indices and all points $s,t$.
+
 **Proof.**
 
 To establish the bound, split according to the event $\{|Z_i|\le R\}$ and its complement. Since $|e^{ia}-e^{ib}|\le\min(2,|a-b|)$,
@@ -823,6 +834,7 @@ $$
 \le2\exp\left(-\frac{2r^2}{\sum_{i=1}^n c_i^2}\right),
 $$
 with the obvious interpretation if all the constants are zero.
+
 **Proof.**
 
 #### An exponential lemma
@@ -859,6 +871,7 @@ $$
 \ge \Pi(A_L)-\frac{T+1}{L}.
 $$
 The bound may be negative; it is informative when the target places mass on a region $A_L$ that proposals visit too rarely.
+
 **Proof.**
 
 Write $Y_0$ for the initial state and $Y_1,\ldots,Y_T$ for the successive proposals. All these variables have marginal distribution $Q$. By construction, $X_T$ belongs to the set of values $Y_0,\ldots,Y_T$, whether or not any rejections occurred. By the union bound,
@@ -893,6 +906,7 @@ $$
 \qquad b_i=\sum_{j=i}^n c_j\delta^{j-i}.
 $$
 In particular, Young's convolution inequality gives $\sum_i b_i^2\le(1-\delta)^{-2}\sum_i c_i^2$. Independence corresponds to $\delta=0$.
+
 **Proof.**
 
 #### Exponential lemma
@@ -984,6 +998,7 @@ $$
 \bigl(1-\langle f,Kf\rangle_\pi\bigr).
 $$
 Then $\operatorname{Gap}_R(\overline P)\ge\operatorname{Gap}_R(P)$.
+
 **Proof.**
 
 To verify this, fix $f\in L^2_0(\pi)$ with norm $1$. Each $U_g^{-1}f$ remains centered and has norm $1$, since the $U_g$ are unitary and preserve constants. By the definition of the infimum, for each such vector,
@@ -1012,8 +1027,8 @@ I(\nu)=\inf_{Q:\,\nu Q=\nu}
 \sum_{x\in E}\nu(x)D\bigl(Q(x,\cdot)\,\|\,P(x,\cdot)\bigr),
 $$
 where $D$ is relative entropy, infinite if a transition of $Q$ is impossible under $P$. Then $I(\nu)\ge0$ and $I(\nu)=0$ if and only if $\nu=\pi$.
-**Proof.**
 
+**Proof.**
 For two distributions $q,p$ on a finite set, $D(q\|p)=\sum_{y:q(y)>0}q(y)\log(q(y)/p(y))$, with the convention $D=\infty$ if $q(y)>0=p(y)$. The inequality $\log t\le t-1$ implies $D(q\|p)\ge0$; equality holds exactly when $q=p$. It follows immediately that $I(\nu)\ge0$, and that $I(\pi)=0$ by choosing $Q=P$.
 Conversely, suppose $I(\nu)=0$. The set of stochastic matrices $Q$ satisfying $\nu Q=\nu$ is closed in a finite product of simplices, hence compact; it is nonempty, for example by taking $Q(x,\cdot)=\nu$. The cost is lower semicontinuous, with the convention above. Thus it attains its infimum at some matrix $Q_\star$.
 Since each term in the cost is nonnegative, zero cost forces $D(Q_\star(x,\cdot)\|P(x,\cdot))=0$ for every $x$ such that $\nu(x)>0$. For these $x$, the rows of $Q_\star$ and $P$ coincide. The other rows do not contribute to $\nu Q_\star$, so $\nu P=\nu Q_\star=\nu$. Uniqueness of the invariant probability measure for a finite irreducible matrix gives $\nu=\pi$.
@@ -1090,6 +1105,7 @@ $$
 \left\{\sum_xq(x)F(x)-D(q\|p)\right\}.
 $$
 The maximizer is the tilted distribution $q_F(x)=p(x)e^{F(x)}/Z$, where $Z=\sum_xp(x)e^{F(x)}$.
+
 **Proof.**
 
 Since $p$ is strictly positive, so is $q_F$. For any probability distribution $q$, expand its relative entropy with respect to $q_F$:
@@ -1127,6 +1143,7 @@ $$
 \qquad
 \beta(s)=\inf_{s_1s_2=s}\{\beta_1(s_1)+s_1\beta_2(s_2)\}.
 $$
+
 **Proof.**
 
 Indeed, substituting the second inequality into the first immediately gives
