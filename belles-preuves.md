@@ -1474,3 +1474,39 @@ $$\mathrm{KL}(P_\pi\|P_{\tilde\pi})=\mathbb E_\pi g+\log\mathbb E_\pi e^{-g}.$$
 - Normalising constants cancel only up to the term $\log(\tilde Z/Z)$, which is exactly what steps 2–4 control.
 
 **Why this is a beautiful proof.** The proof removes the intractable normalising constants by recognising their ratio as an expectation. Then the elementary inequality $\log u\le u-1$ and a second-order Taylor bound do all the work. The $L^2(\pi)$ bound it produces is what allows a non-strongly log-concave target to be replaced by a strongly log-concave surrogate.
+
+
+### Proof 37 -- Tightness of the normalized sum implies finite variance
+
+**Available from:** 2026-12-06
+
+**Source:** A. Brown, J.S. Rosenthal, and Q. Zhou, *Markov Chain CLTs: Resolving Open Questions*, ArXiv. 
+
+The following is a particular case of their theorem which states necessary and sufficient conditions for a Markov chain CLT to hold. 
+
+**Statement**: Let $X,X_1,X_2,\ldots$ be iid centered random variables such that $\mathbb E|X_1|<\infty$. Assume that $(X_1+\cdots+X_n)/\sqrt{n}$ is tight. Show that $\mathbb E[X^2]<\infty$.
+
+  
+
+**Proof**: Let $X'_1,X'_2,\ldots$ be an independent copy of $X_1,X_2,\ldots$ and define $Y_i=X_i-X'_i$ and $S_n=Y_1+\ldots+Y_n$. Since the normalized sum of the $(X_i)$ is tight, so is $S_n/\sqrt{n}$. Then, Prohorov's theorem implies the existence of a sequence $(n_k)$ such that $S_{n_k}/\sqrt{n_k}\stackrel{\mathcal{L}}{\rightarrow}S$.
+
+Define $\varphi(u)=\mathbb{E}[\mathrm{e}^{iuY_1}]$ and $\psi(u)=\mathbb{E}[\mathrm{e}^{iuS}]$. Since $Y_1$ and $-Y_1$ have the same law, $\varphi(u)= \overline{\varphi(u)}$ and thus, $\varphi$ take values in $\mathbb{R}$.    Then, $\mathbb{E}[\mathrm{e}^{iu S_n/\sqrt{n}}]=\phi(u/\sqrt{n})^n=\mathbb{E}[\cos(uY_1/\sqrt{n})]^n$. Setting $n=n_k$, and letting $k$ goes to infinity, we obtain that $\psi$ takes values in $\mathbb{R}$ and recalling that $\psi$ is continuous at $0$ and $\psi(0)=1$, there exists $u\in \mathbb{R}\setminus\{0\}$ such that $\psi(u)>0$. Then we have 
+$$
+\lim_{k \to \infty}n_k \log \mathbb{E}[\cos(uY_1/\sqrt{n_k})] = \log \psi(u)
+$$
+
+Let $\ell'<\log \psi(u)$. Then, for sufficiently large $k$,
+$$
+\ell' \leq n_k \log \mathbb{E}[\cos(uY_1/\sqrt{n_k})] \leq n_k (\mathbb{E}[\cos(uY_1/\sqrt{n_k})] -1)
+$$
+from which we deduce by Fatou's lemma,
+$$
+\frac{1}{2} u^2 \mathbb{E}[Y_1^2]=\mathbb{E}\left[\liminf_k n_k(1-\cos(uY_1/\sqrt{n_k}))\right] \leq \liminf_k \mathbb{E}\left[ n_k(1-\cos(uY_1/\sqrt{n_k}))\right] \leq -\ell'
+$$
+The proof is concluded by writing
+$$
+2\mathbb E[X_1^2] = \mathbb E[X_1^2 + X_1'^2] = \mathbb E[Y_1^2] + 2\mathbb E[X_1 X'_1] = \mathbb E[Y_1^2] <\infty
+$$
+where we have used that $X_1X'_1$ is integrable and centered.
+
+**Why this is a beautiful proof**. The symmetrisation trick allows to deal with real characteristic functions and to use Fatou's lemma to conclude. The proof is short and elegant, and it is a nice application of Prohorov's theorem.
