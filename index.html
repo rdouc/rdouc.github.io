@@ -3,24 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Randal Douc</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-  <script defer src="preuve-du-jour.js"></script>
+  <title>Randal Douc — Mathematics, Research &amp; Teaching</title>
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="#top">Randal Douc</a>
+      <a class="wordmark" href="#top" aria-label="Randal Douc — home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="14" fill="currentColor"/>
+          <path d="M24 15.5c-5.3-3.1-10.4-3.2-15-1.6v19.2c4.8-1.7 9.9-1.5 15 1.8 5.1-3.3 10.2-3.5 15-1.8V13.9c-4.6-1.6-9.7-1.5-15 1.6Z" fill="none" stroke="#f7f4eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+          <path d="M24 15.5v19.4m-10.2-14c2.4-.2 4.7.3 6.7 1.3m17.7-1.3c-2.4-.2-4.7.3-6.7 1.3" fill="none" stroke="#d7bd85" stroke-linecap="round" stroke-width="1.5"/>
+        </svg>
+        <span class="wordmark-copy">
+          <span class="wordmark-name">Randal Douc</span>
+          <span class="wordmark-tagline">Mathematics · Research · Teaching</span>
+        </span>
+      </a>
       <nav aria-label="Main navigation">
         <a href="#links">Explore</a>
-        <a href="#preuve-du-jour">Today's problem</a>
+        <a href="https://focus.randaldouc.xyz">Today's problem</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -29,16 +31,23 @@
   <main id="top">
     <section class="hero container" aria-labelledby="welcomehere">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> Mathematics · Research · Teaching</p>
-        <h1 id="welcomehere"></h1>
-        <p class="hero-intro">A place for mathematical ideas, research, teaching, and the little tricks that make mathematics beautiful.</p>
-        <a class="hero-link" href="#preuve-du-jour">Discover today's problem <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow"><span></span> Mathematics · Beauty · Discovery</p>
+        <h1 id="welcomehere">Ideas and proofs,<br><em>worth sharing.</em></h1>
+        <p class="hero-intro">Take a journey through ideas and proofs, share their beauty, and uncover connections that open new worlds.</p>
+        <a class="hero-link" href="https://focus.randaldouc.xyz">Discover today's problem <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <span class="art-symbol">∑</span>
-        <span class="art-caption">THE BEAUTY<br>OF A PROOF</span>
+        <span class="art-kicker">THE PLEASURE OF SHARING</span>
+        <span class="art-symbol">∞</span>
+        <svg class="book-illustration" viewBox="0 0 500 360">
+          <path class="book-pages" d="M250 135c-51-35-117-39-190-19v171c72-21 139-16 190 20 51-36 118-41 190-20V116c-73-20-139-16-190 19Z"/>
+          <path class="book-spine" d="M250 135v172"/>
+          <path class="book-detail" d="M91 145c49-9 98-3 135 17m-135 16c49-9 98-3 135 17m-135 16c49-9 98-3 135 17m183-83c-49-9-98-3-135 17m135 16c-49-9-98-3-135 17m135 16c-49-9-98-3-135 17"/>
+          <path class="book-baseline" d="M67 298c69-18 134-13 183 18 49-31 114-36 183-18"/>
+          <text class="book-equation" x="250" y="112" text-anchor="middle">∑ aₙ xⁿ</text>
+        </svg>
+        <span class="art-caption art-caption-left">OPEN A BOOK,<br>READ A PAPER</span>
+        <span class="art-caption art-caption-right">EXPLORE A NEW<br>WORLD</span>
       </div>
     </section>
 
@@ -46,93 +55,45 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow"><span></span> EXPLORE</p>
-          <h2 id="links-title">A few places to begin.</h2>
+          <h2 id="links-title">Where will curiosity lead?</h2>
         </div>
-        <p>Notes, research, and more.</p>
+        <p>Follow an idea wherever it leads.</p>
       </div>
       <div class="link-grid">
         <a class="link-card" href="http://wiki.randaldouc.xyz">
-          <span class="card-number">01 / NOTES</span>
+          <span class="card-number">01 <span>NOTES &amp; IDEAS</span></span>
           <h3>My (Doku)Wiki site <span aria-hidden="true">↗</span></h3>
-          <p>A personal wikimath of magical tricks from my teaching and research experience. Have a tour, and feel free to contribute.</p>
+          <p>A personal wikimath of beautiful tricks from teaching and research. Come explore, and feel free to contribute.</p>
         </a>
         <a class="link-card" href="https://wiki.randaldouc.xyz/doku.php?id=world:homepage">
-          <span class="card-number">02 / RESEARCH</span>
+          <span class="card-number">02 <span>RESEARCH</span></span>
           <h3>Professional homepage <span aria-hidden="true">↗</span></h3>
           <p>Find out more about my professional and research activities.</p>
         </a>
         <a class="link-card" href="https://www.youtube.com/user/rdouc909">
-          <span class="card-number">03 / VIDEO</span>
+          <span class="card-number">03 <span>WATCH &amp; LEARN</span></span>
           <h3>My YouTube channel <span aria-hidden="true">↗</span></h3>
           <p>Explore my videos on YouTube.</p>
         </a>
-        <a class="link-card" href="citi.html">
-          <span class="card-number">04 / CITI</span>
-          <h3>One Day, One Proof: CITI authors <span aria-hidden="true">↗</span></h3>
-          <p>Daily proofs from papers co-authored by members of the CITI department.</p>
+        <a class="link-card" href="https://focus.randaldouc.xyz">
+          <span class="card-number">04 <span>DAILY CURIOSITY</span></span>
+          <h3>Focus: proofs, ideas &amp; events <span aria-hidden="true">↗</span></h3>
+          <p>Discover proofs, ideas, and events from the mathematical community.</p>
         </a>
-        <a class="link-card" href="tableau.html">
-          <span class="card-number">05 / TABLEAU</span>
-          <h3>The Daily Board <span aria-hidden="true">↗</span></h3>
-          <p>An announcement each day, with more details the next day.</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="daily-section" id="preuve-du-jour" aria-labelledby="titre-preuve">
-      <div class="container">
-        <div class="daily-heading">
-          <div>
-            <p class="eyebrow"><span></span> ONE DAY, ONE PROOF / GENERAL EDITION</p>
-            <h2 id="titre-preuve">Your turn to prove it without your own hands<span>.</span></h2>
-            <p>A problem each day, with its proof the following day.</p>
-          </div>
-        </div>
-        <div class="edition-intro" aria-labelledby="edition-title">
-          <h3 id="edition-title">Two editions, one daily ritual.</h3>
-          <p>Both offer a new problem each day and its proof the next day. They differ in how the papers are selected:</p>
-          <div class="edition-grid">
-            <div class="edition-card edition-current">
-              <span class="edition-label">YOU ARE HERE</span>
-              <h4>General edition</h4>
-              <p>Papers on some research topics (no exhaustivity here!) studied at CITI, with no restriction on the authors' affiliations.</p>
-              <a href="#carte-aujourdhui">Explore today's problem <span aria-hidden="true">↓</span></a>
-            </div>
-            <div class="edition-card">
-              <span class="edition-label">THE OTHER EDITION</span>
-              <h4>CITI authors edition</h4>
-              <p>Papers co-authored by one or more members of the CITI department.</p>
-              <a href="citi.html">Visit the CITI edition <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-        <nav class="edition-switch" aria-label="One Day, One Proof editions">
-          <span class="edition-switch-label">Choose an edition</span>
-          <div class="edition-switch-options">
-            <a href="#preuve-du-jour" aria-current="page">General edition <span>Current</span></a>
-            <a href="citi.html">CITI authors edition <span aria-hidden="true">↗</span></a>
-          </div>
-        </nav>
-        <p id="statut-preuve" role="status">Loading problems...</p>
-        <div class="proof-card" id="carte-aujourdhui">
-          <p class="eyebrow"><span></span> GENERAL EDITION / YOUR TURN</p>
-          <h3 class="proof-card-title">Today's problem</h3>
-          <div id="enonce-jour" class="proof-content"></div>
-          <noscript>Enable JavaScript to display today's problem.</noscript>
-        </div>
-        <div class="proof-card" id="carte-hier">
-          <p class="eyebrow"><span></span> GENERAL EDITION / THE SOLUTION</p>
-          <h3 class="proof-card-title">Yesterday's problem and proof</h3>
-          <div id="preuve-hier" class="proof-content"></div>
-        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contact">
     <div class="container footer-inner">
-      <p class="footer-name">Randal Douc</p>
-      <p>My email: randal.douc At telecom-sudparis.eu<br>or randal.douc At polytechnique.edu</p>
+      <div class="footer-signature">
+        <p class="footer-name">Randal Douc</p>
+        <p class="footer-note">Mathematics · Research · Teaching</p>
+      </div>
+      <div class="footer-contact">
+        <span class="footer-label">GET IN TOUCH</span>
+        <p>randal.douc At telecom-sudparis.eu<br>randal.douc At polytechnique.edu</p>
+      </div>
     </div>
   </footer>
 </body>
